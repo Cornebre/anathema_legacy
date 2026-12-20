@@ -186,6 +186,19 @@ public class EssencePoolStrategy implements IEssencePoolStrategy {
   }
 
   @Override
+  public int getComplexPoolTotal(boolean personal) {
+    int total = 0;
+    for (IAdditionalEssencePool pool : additionalRules.getAdditionalEssencePools()) {
+      for (IdentifiedInteger complexPool : pool.getAdditionalComplexPools(traitCollection, magicCollection)) {
+        if (pool.isPersonalComplexPool(complexPool.getId()) == personal) {
+          total += complexPool.getValue();
+        }
+      }
+    }
+    return total;
+  }
+
+  @Override
   public int getAttunementExpenditures() {
     List<IEssencePoolModifier> modifiers = context.getAllRegistered(IEssencePoolModifier.class);
     int expenditure = 0;

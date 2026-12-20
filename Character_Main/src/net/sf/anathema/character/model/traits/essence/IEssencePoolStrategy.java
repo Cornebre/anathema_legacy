@@ -27,6 +27,8 @@ public interface IEssencePoolStrategy {
 
   IdentifiedInteger[] getComplexPools();
 
+  int getComplexPoolTotal(boolean personal);
+
   int getAttunementExpenditures();
 
   void addPoolChangeListener(IChangeListener listener);

@@ -247,6 +247,7 @@ public class AdditionalRulesTemplateParser extends AbstractXmlTemplateParser<Gen
           int poolValue = ElementUtilities.getRequiredIntAttrib(overrideElement, ATTRIB_POOL);
           pool.setFixedValue(traitValue, poolValue);
         }
+        pool.setPersonal("personal".equals(poolElement.attributeValue("target")));
         complexPools.add(pool);
       } catch (CompilationException e) {
         throw new PersistenceException(e);

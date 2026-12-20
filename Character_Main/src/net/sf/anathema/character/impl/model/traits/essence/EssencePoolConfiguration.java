@@ -30,7 +30,7 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
   public String getPersonalPool() {
     Preconditions.checkArgument(isEssenceUser());
     int standard = poolStrategy.getStandardPersonalPool();
-    int extension = poolStrategy.getExtendedPersonalPool() - standard;
+    int extension = poolStrategy.getExtendedPersonalPool() - standard + poolStrategy.getComplexPoolTotal(true);
     return standard + formatConditionalPools(extension, poolStrategy.getOverdrivePersonalPool());
   }
 
@@ -43,17 +43,8 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
   public String getPeripheralPool() {
     Preconditions.checkArgument(hasPeripheralPool());
     int standard = poolStrategy.getStandardPeripheralPool();
-    int extension = poolStrategy.getExtendedPeripheralPool() - standard + getComplexPoolTotal();
+    int extension = poolStrategy.getExtendedPeripheralPool() - standard + poolStrategy.getComplexPoolTotal(false);
     return standard + formatConditionalPools(extension, poolStrategy.getOverdrivePool());
-  }
-
-  /*Named pools (e.g. Immanent Solar Glory) are listed separately on the extended sheet; the simple sheet counts them as extension motes.*/
-  private int getComplexPoolTotal() {
-    int total = 0;
-    for (IdentifiedInteger pool : poolStrategy.getComplexPools()) {
-      total += pool.getValue();
-    }
-    return total;
   }
 
   /*Conditional pools are shown in parentheses: E = extension pools, O = overdrive pool.*/

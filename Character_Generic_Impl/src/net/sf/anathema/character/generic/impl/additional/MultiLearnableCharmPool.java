@@ -50,4 +50,14 @@ public class MultiLearnableCharmPool implements IAdditionalEssencePool {
 	public boolean modifiesBasePool() {
 		return false;
 	}
+
+  @Override
+  public boolean isPersonalComplexPool(String id) {
+    for (ComplexAdditionalEssencePool pool : complexPools) {
+      if (pool.getId().equals(id) && pool.isPersonal()) {
+        return true;
+      }
+    }
+    return false;
+  }
 }

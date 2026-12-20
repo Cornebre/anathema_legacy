@@ -27,3 +27,8 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 - Keep changes small and compile with `gradle classes` before committing; launch the app manually for UI changes (no automated UI tests).
 - User data lives outside the repo (runnable folder `../anathema 5.1.3-java21/`).
 - Do not commit books, PDFs or generated `repository/` data from personal Exalted folders.
+
+## Essence pools on the sheet
+- Simple sheet shows `current (E:x / O:y)` per pool line: `E` = extension pools (additional pools that don't modify the base) plus named "otherPool"s, `O` = overdrive.
+- Named pools (`<otherPool id=... />` in `*AdditionalRules*.template`) count as peripheral by default; add `target="personal"` to route one to the personal line.
+- Charm attributes `Overdrive` (peripheral) and `OverdrivePersonal` (personal) set overdrive motes (default 10, max 25).

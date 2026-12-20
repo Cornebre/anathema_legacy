@@ -17,6 +17,7 @@ public class ComplexAdditionalEssencePool implements Identified {
   private final String id;
   private final CompiledExpression expression;
   private final Map<Integer, Integer> override = new HashMap<>();
+  private boolean personal = false;
   private final ComplexPoolExpressionParameter parameter = new ComplexPoolExpressionParameter();
   private final ExpressionParser parser = new ExpressionParser(new AnathemaExpressionSyntax(),
           parameter);
@@ -41,6 +42,15 @@ public class ComplexAdditionalEssencePool implements Identified {
   @Override
   public String getId() {
     return id;
+  }
+
+  /*Named pools belong to the peripheral pool unless the template says target="personal".*/
+  public boolean isPersonal() {
+    return personal;
+  }
+
+  public void setPersonal(boolean personal) {
+    this.personal = personal;
   }
 
   public void setFixedValue(int value, int pool) {

@@ -13,4 +13,8 @@ public interface IAdditionalEssencePool
   IdentifiedInteger[] getAdditionalComplexPools(IGenericTraitCollection traitCollection, IMagicCollection magicCollection);
   
   boolean modifiesBasePool();
+
+  default boolean isPersonalComplexPool(String id) {
+    return false;
+  }
 }
