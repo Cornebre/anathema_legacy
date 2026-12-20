@@ -322,6 +322,8 @@
 		<duration duration="Instant"/>
 		<charmtype type="Supplemental"/>
 		<charmAttribute attribute="Combo-OK" visualize="true"/>
+		<charmAttribute attribute="Crippling" visualize="true"/>
+		<charmAttribute attribute="Enhanced" visualize="true"/>
 		<source source="SecondEdition" page="190"/>
 		<source source="ScrollErrata" />
 	</charm>
@@ -1349,6 +1351,7 @@
 		<charmAttribute attribute="Combo-OK" visualize="true"/>
 		<charmAttribute attribute="Holy" visualize="true"/>
 		<charmAttribute attribute="Obvious" visualize="true"/>
+		<repurchases limitingTrait="Resistance"/>
 		<source source="SecondEdition" page="205"/>
 		<source source="ScrollErrata" />
 	</charm>
