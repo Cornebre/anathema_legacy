@@ -21,6 +21,8 @@ public class ArbitratorForAlienAndExclusiveCharms implements ICharmGroupArbitrat
 
   public interface AlienAccess {
     boolean isAlienAccessGranted(ICharm charm);
+
+    boolean isHiddenByAccessRestriction(ICharm charm);
   }
 
   public ArbitratorForAlienAndExclusiveCharms(ICharmTemplate template, ICharacterModelContext context, AlienAccess alienAccess) {
@@ -41,6 +43,9 @@ public class ArbitratorForAlienAndExclusiveCharms implements ICharmGroupArbitrat
   private ICharm[] nonExclusiveCharmsAndCharmsForOwnCharacterType(ICharm[] allCharms) {
     List<ICharm> charms = new ArrayList<>();
     for (ICharm charm : allCharms) {
+      if (alienAccess.isHiddenByAccessRestriction(charm)) {
+        continue;
+      }
       boolean isExclusiveCharm = charm.hasAttribute(EXCLUSIVE_ATTRIBUTE);
       if (!isExclusiveCharm || alienAccess.isAlienAccessGranted(charm)) {
         charms.add(charm);

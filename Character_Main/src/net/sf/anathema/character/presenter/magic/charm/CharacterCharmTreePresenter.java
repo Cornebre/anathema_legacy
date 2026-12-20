@@ -1,5 +1,6 @@
 package net.sf.anathema.character.presenter.magic.charm;
 
+import net.sf.anathema.lib.control.IChangeListener;
 import net.sf.anathema.character.generic.magic.charms.GroupCharmTree;
 import net.sf.anathema.character.model.charm.ICharmConfiguration;
 import net.sf.anathema.character.presenter.magic.CharacterAlienCharmPresenter;
@@ -43,6 +44,7 @@ public class CharacterCharmTreePresenter extends AbstractCascadePresenter implem
     this.view = factory.createCharmSelectionView(viewProperties, nodeProperties);
     CharacterCharmGroupChangeListener charmGroupChangeListener =
             new CharacterCharmGroupChangeListener(charmConfiguration, filterSet, view.getCharmTreeRenderer(), displayPropertiesMap);
+    reloadTreeWhenGrantedAccessChanges(charmConfiguration, charmGroupChangeListener);
     CharacterCharmDye dye = new CharacterCharmDye(model, charmGroupChangeListener, presentationProperties.getColor(), view);
     setCharmTypes(new CharacterCharmTypes(charmModel));
     setChangeListener(charmGroupChangeListener);
@@ -54,6 +56,22 @@ public class CharacterCharmTreePresenter extends AbstractCascadePresenter implem
     setAlienCharmPresenter(new CharacterAlienCharmPresenter(model, view));
     setInteractionPresenter(new LearnInteractionPresenter(model, view, viewProperties, dye));
     setCharmGroups(new CharacterGroupCollection(model));
+  }
+
+  private void reloadTreeWhenGrantedAccessChanges(final ICharmConfiguration charmConfiguration, final CharacterCharmGroupChangeListener listener) {
+    final String[] lastSignature = {charmConfiguration.getAlienAccessSignature()};
+    charmConfiguration.addLearnableListener(new IChangeListener() {
+      @Override
+      public void changeOccurred() {
+        String signature = charmConfiguration.getAlienAccessSignature();
+        if (!signature.equals(lastSignature[0])) {
+          lastSignature[0] = signature;
+          if (listener.hasGroupSelected()) {
+            listener.reselect();
+          }
+        }
+      }
+    });
   }
 
   private SpecialCharmViewBuilder createSpecialCharmViewBuilder(Resources resources, ICharmConfiguration charmConfiguration) {

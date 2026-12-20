@@ -127,6 +127,11 @@ public class DummyCharmConfiguration implements ICharmConfiguration {
   }
 
   @Override
+  public String getAlienAccessSignature() {
+    return "";
+  }
+
+  @Override
   public ILearningCharmGroup getGroup(String characterType, String groupName) {
     throw new NotYetImplementedException();
   }

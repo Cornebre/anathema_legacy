@@ -24,6 +24,9 @@ public interface ICharmConfiguration extends CharmFilterContainer, IExtendedChar
 
   boolean hasGrantedAlienAccess();
 
+  /** Changes whenever the set of charms opened up by granting charms changes. */
+  String getAlienAccessSignature();
+
   ICharmIdMap getCharmIdMap();
 
   String getCharmTrueName(String charmName);

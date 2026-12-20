@@ -97,6 +97,11 @@ public class CharmConfiguration implements ICharmConfiguration {
       public boolean isAlienAccessGranted(ICharm charm) {
         return CharmConfiguration.this.isAlienAccessGranted(charm);
       }
+
+      @Override
+      public boolean isHiddenByAccessRestriction(ICharm charm) {
+        return isAlienCharm(charm) && isAccessGrantedToType(charm.getCharacterType()) && !isAlienAccessGranted(charm);
+      }
     });
     this.martialArtsCharmTree = new MartialArtsCharmTree(nativeCharmTemplate);
     this.martialArtsGroups = createGroups(martialArtsCharmTree.getAllCharmGroups());
@@ -407,6 +412,28 @@ public class CharmConfiguration implements ICharmConfiguration {
       }
     }
     return false;
+  }
+
+  @Override
+  public String getAlienAccessSignature() {
+    StringBuilder signature = new StringBuilder();
+    for (ICharm learned : getLearnedCharms(true)) {
+      String grantedType = learned.getAttributeValue(ICharmData.GRANTS_ACCESS_ATTRIBUTE);
+      if (grantedType == null) {
+        continue;
+      }
+      signature.append(learned.getId()).append('>').append(grantedType).append(':');
+      ISpecialCharmConfiguration special = getSpecialCharmConfiguration(learned);
+      if (special instanceof IMultipleEffectCharmConfiguration) {
+        for (ISubeffect effect : ((IMultipleEffectCharmConfiguration) special).getEffects()) {
+          if (effect.isLearned()) {
+            signature.append(effect.getId()).append(',');
+          }
+        }
+      }
+      signature.append(';');
+    }
+    return signature.toString();
   }
 
   @Override
