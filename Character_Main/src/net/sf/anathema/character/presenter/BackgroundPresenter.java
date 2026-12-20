@@ -2,6 +2,8 @@ package net.sf.anathema.character.presenter;
 
 import net.sf.anathema.character.generic.backgrounds.IBackgroundTemplate;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.DedicatedCharacterChangeAdapter;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.framework.resources.BackgroundInternationalizer;
 import net.sf.anathema.character.library.intvalue.IRemovableTraitView;
@@ -23,6 +25,7 @@ import net.sf.anathema.interaction.Command;
 import net.sf.anathema.lib.collection.IdentityMapping;
 import net.sf.anathema.lib.control.ObjectValueListener;
 import net.sf.anathema.lib.file.RelativePath;
+import net.sf.anathema.lib.control.IChangeListener;
 import net.sf.anathema.lib.registry.IIdentificateRegistry;
 import net.sf.anathema.lib.resources.Resources;
 
@@ -69,6 +72,25 @@ public class BackgroundPresenter implements IContentPresenter {
       }
     });
     this.displayer = new Displayer(internationalizer);
+    IAdditionalModel options = context.getAdditionalModel(CharacterOptions.TEMPLATE_ID);
+    if (options != null) {
+      options.addChangeListener(new IChangeListener() {
+        @Override
+        public void changeOccurred() {
+          refreshMaximumValues();
+        }
+      });
+    }
+  }
+
+  /*The maximum background level is a per-character option and may change while the view is open.*/
+  private synchronized void refreshMaximumValues() {
+    for (IBackground background : configuration.getBackgrounds()) {
+      IRemovableTraitView<?> view = viewsByBackground.get(background);
+      if (view != null) {
+        view.setMaximum(background.getMaximalValue());
+      }
+    }
   }
 
   @Override
