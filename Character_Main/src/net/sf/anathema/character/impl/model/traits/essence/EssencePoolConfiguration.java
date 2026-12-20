@@ -29,10 +29,9 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
   @Override
   public String getPersonalPool() {
     Preconditions.checkArgument(isEssenceUser());
-    if (!hasAdditionalPools()) {
-      return String.valueOf(poolStrategy.getStandardPersonalPool());
-    }
-    return poolStrategy.getStandardPersonalPool() + " (" + poolStrategy.getFullPersonalPool() + ")";
+    int standard = poolStrategy.getStandardPersonalPool();
+    int extension = poolStrategy.getExtendedPersonalPool() - standard;
+    return standard + formatConditionalPools(extension, 0);
   }
 
   @Override
@@ -43,10 +42,21 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
   @Override
   public String getPeripheralPool() {
     Preconditions.checkArgument(hasPeripheralPool());
-    if (!hasAdditionalPools()) {
-      return String.valueOf(poolStrategy.getStandardPeripheralPool());
+    int standard = poolStrategy.getStandardPeripheralPool();
+    int extension = poolStrategy.getExtendedPeripheralPool() - standard;
+    return standard + formatConditionalPools(extension, poolStrategy.getOverdrivePool());
+  }
+
+  /*Conditional pools are shown in parentheses: E = extension pools, O = overdrive pool.*/
+  private String formatConditionalPools(int extension, int overdrive) {
+    StringBuilder text = new StringBuilder();
+    if (extension > 0) {
+      text.append("E:").append(extension);
     }
-    return poolStrategy.getStandardPeripheralPool() + " (" + poolStrategy.getFullPeripheralPool() + ")";
+    if (overdrive > 0) {
+      text.append(text.length() > 0 ? " / " : "").append("O:").append(overdrive);
+    }
+    return text.length() == 0 ? "" : " (" + text + ")";
   }
 
   @Override
@@ -72,15 +82,6 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
   @Override
   public int getAttunedPoolValue() {
     return poolStrategy.getAttunementExpenditures();
-  }
-
-  private boolean hasAdditionalPools() {
-    for (IAdditionalEssencePool pool : additionalRules.getAdditionalEssencePools()) {
-      if (!pool.modifiesBasePool()) {
-        return true;
-      }
-    }
-    return false;
   }
 
   @Override
