@@ -174,6 +174,7 @@ public class CreationOverviewPresenter implements Presenter {
     if (casteType.equals(ICasteType.NULL_CASTE_TYPE)) {
       return "";
     }
-    return "Caste." + casteType.getId(); 
+    String shortKey = "Overview.Caste." + casteType.getId();
+    return resources.supportsKey(shortKey) ? shortKey : "Caste." + casteType.getId();
   }
 }
