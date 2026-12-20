@@ -11,6 +11,7 @@ import net.sf.anathema.character.generic.framework.additionaltemplate.model.Cond
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.fairfolk.caste.FairFolkCaste;
+import net.sf.anathema.character.fairfolk.grace.GraceTemplateFactory;
 import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel;
 import net.sf.anathema.character.presenter.overview.IOverviewModel;
@@ -115,8 +116,8 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     IFavorableDefaultTrait grace = getGrace(type);
     IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
     if (grace.getFavorization().isFavored() && !context.getBasicCharacterContext().isExperienced()
-            && grace.getCreationValue() != linked.getCreationValue()) {
-      grace.setCreationValue(linked.getCreationValue());
+            && grace.getCreationValue() != cap(linked.getCreationValue())) {
+      grace.setCreationValue(cap(linked.getCreationValue()));
     }
   }
 
@@ -126,8 +127,13 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     IFavorableDefaultTrait grace = getGrace(type);
     if (previous != null && grace.getFavorization().isFavored() && !context.getBasicCharacterContext().isExperienced()
             && grace.getCreationValue() == previous) {
-      grace.setCreationValue(newVirtueValue);
+      grace.setCreationValue(cap(newVirtueValue));
     }
+  }
+
+  /** The Grace views and limits stop at the maximum rating, whatever the linked trait reaches. */
+  private static int cap(int value) {
+    return Math.min(value, GraceTemplateFactory.MAXIMUM_RATING);
   }
 
   private boolean isLocked() {
@@ -167,14 +173,14 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
         boolean major = grace.getFavorization().isFavored();
         if (major && locked) {
-          if (grace.getCreationValue() != linked.getCreationValue()) {
-            grace.setCreationValue(linked.getCreationValue());
+          if (grace.getCreationValue() != cap(linked.getCreationValue())) {
+            grace.setCreationValue(cap(linked.getCreationValue()));
           }
-          if (grace.getExperiencedValue() != linked.getExperiencedValue()) {
-            grace.setExperiencedValue(linked.getExperiencedValue());
+          if (grace.getExperiencedValue() != cap(linked.getExperiencedValue())) {
+            grace.setExperiencedValue(cap(linked.getExperiencedValue()));
           }
         } else if (grace.getCreationValue() > linked.getCreationValue()) {
-          grace.setCreationValue(linked.getCreationValue());
+          grace.setCreationValue(cap(linked.getCreationValue()));
         }
       }
     } finally {

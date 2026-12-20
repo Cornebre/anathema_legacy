@@ -17,7 +17,7 @@ public class GraceTemplateFactory implements TypedTraitTemplateFactory {
   }
 
   /** Virtues can rise to 7 and Perception even higher; a Grace never exceeds the trait it is tied to. */
-  private static final int MAXIMUM_RATING = 12;
+  public static final int MAXIMUM_RATING = 12;
 
   @Override
   public ITraitTemplate create(ITraitType type) {
