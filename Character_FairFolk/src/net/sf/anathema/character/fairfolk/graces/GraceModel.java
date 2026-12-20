@@ -70,12 +70,14 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       }
     };
     // The Heart is raised freely in play (a pure roleplaying matter) but fixed by the template while creating.
-    getGrace(GraceType.Heart).addCurrentValueListener(new IIntValueChangedListener() {
-      @Override
-      public void valueChanged(int newValue) {
-        synchroniseLater();
-      }
-    });
+    if (fairFolk) {
+      getGrace(GraceType.Heart).addCurrentValueListener(new IIntValueChangedListener() {
+        @Override
+        public void valueChanged(int newValue) {
+          synchroniseLater();
+        }
+      });
+    }
     for (final GraceType type : GraceLinks.PURCHASABLE) {
       IFavorableDefaultTrait grace = getGrace(type);
       grace.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
@@ -156,8 +158,8 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     synchronising = true;
     try {
       boolean locked = isLocked();
-      IFavorableDefaultTrait heart = getGrace(GraceType.Heart);
-      if (!context.getBasicCharacterContext().isExperienced() && heart.getCreationValue() != heart.getMinimalValue()) {
+      IFavorableDefaultTrait heart = fairFolk ? getGrace(GraceType.Heart) : null;
+      if (heart != null && !context.getBasicCharacterContext().isExperienced() && heart.getCreationValue() != heart.getMinimalValue()) {
         heart.setCreationValue(heart.getMinimalValue());
       }
       for (GraceType type : GraceLinks.PURCHASABLE) {
@@ -202,7 +204,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public int getMajorGraceCount() {
-    return MajorGraceChecker.maximum(getGrace(GraceType.Heart).getCurrentValue(), fairFolk);
+    return fairFolk ? MajorGraceChecker.maximum(getGrace(GraceType.Heart).getCurrentValue(), true) : 1;
   }
 
   @Override
