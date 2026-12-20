@@ -54,11 +54,21 @@ public class GenericAnimaEncoder implements ContentEncoder {
       phrase.add(symbolChunk);
       phrase.add(resources.getString(casteResourceKey) + "\n");
     }
+    int committedPeripheral = getCommittedPeripheralMotes(character);
+    if (committedPeripheral > 0) {
+      phrase.add(symbolChunk);
+      phrase.add(resources.getString("Sheet.AnimaPower.CommittedPeripheral") + " " + committedPeripheral + "\n");
+    }
     phrase.add(symbolChunk);
     float yPosition = graphics.createSimpleColumn(bounds).withLeading(lineHeight).andTextPart(phrase).encode().getYLine();
     Position lineStartPosition = new Position((bounds.getMinX() + graphics.getCaretSymbolWidth()), yPosition);
     int lineCount = 1 + (int) ((yPosition - bounds.getMinY()) / lineHeight);
     new HorizontalLineEncoder().encodeLines(graphics, lineStartPosition, bounds.getMinX(), bounds.getMaxX(), lineHeight, lineCount);
+  }
+
+  /*Commitments are paid from the peripheral pool first; only these motes feed the anima banner.*/
+  private int getCommittedPeripheralMotes(IGenericCharacter character) {
+    return Math.min(character.getPeripheralPoolValue(), character.getAttunedPoolValue());
   }
 
   @Override

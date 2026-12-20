@@ -32,7 +32,7 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
     if (!hasAdditionalPools()) {
       return String.valueOf(poolStrategy.getStandardPersonalPool());
     }
-    return poolStrategy.getStandardPersonalPool() + " (" + poolStrategy.getExtendedPersonalPool() + ")";
+    return poolStrategy.getStandardPersonalPool() + " (" + poolStrategy.getFullPersonalPool() + ")";
   }
 
   @Override
@@ -46,7 +46,7 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
     if (!hasAdditionalPools()) {
       return String.valueOf(poolStrategy.getStandardPeripheralPool());
     }
-    return poolStrategy.getStandardPeripheralPool() + " (" + poolStrategy.getExtendedPeripheralPool() + ")";
+    return poolStrategy.getStandardPeripheralPool() + " (" + poolStrategy.getFullPeripheralPool() + ")";
   }
 
   @Override
