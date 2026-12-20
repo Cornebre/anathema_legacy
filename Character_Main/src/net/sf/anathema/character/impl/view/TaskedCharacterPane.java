@@ -3,6 +3,8 @@ package net.sf.anathema.character.impl.view;
 import net.sf.anathema.character.view.overview.OverviewDisplay;
 import net.sf.anathema.framework.presenter.view.MultipleContentView;
 import net.sf.anathema.framework.view.util.ContentProperties;
+import net.sf.anathema.framework.view.util.TabVisibility;
+import net.sf.anathema.lib.control.IChangeListener;
 import net.sf.anathema.framework.swing.IView;
 import net.sf.anathema.lib.gui.action.SmartAction;
 import org.jdesktop.swingx.JXCollapsiblePane;
@@ -49,7 +51,7 @@ public class TaskedCharacterPane implements CharacterPane, OverviewDisplay {
       public void addView(IView view, final ContentProperties tabProperties) {
         final String name = tabProperties.getName();
         viewPanel.add(createContainer(view, name), name);
-        pane.add(new SmartAction() {
+        final Component entry = pane.add(new SmartAction() {
           {
             setNameWithoutMnemonic(name);
           }
@@ -59,6 +61,16 @@ public class TaskedCharacterPane implements CharacterPane, OverviewDisplay {
             viewStack.show(viewPanel, name);
           }
         });
+        final TabVisibility visibility = tabProperties.getVisibility();
+        if (visibility != null) {
+          entry.setVisible(visibility.isVisible());
+          visibility.addChangeListener(new IChangeListener() {
+            @Override
+            public void changeOccurred() {
+              entry.setVisible(visibility.isVisible());
+            }
+          });
+        }
       }
 
       @Override

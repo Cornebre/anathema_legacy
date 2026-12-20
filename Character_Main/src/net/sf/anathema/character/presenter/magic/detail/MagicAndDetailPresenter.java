@@ -5,10 +5,12 @@ import net.sf.anathema.framework.presenter.view.ContentView;
 import net.sf.anathema.framework.presenter.view.SimpleViewContentView;
 import net.sf.anathema.framework.view.CollapsibleView;
 import net.sf.anathema.framework.view.util.ContentProperties;
+import net.sf.anathema.framework.view.util.TabVisibility;
 
 public class MagicAndDetailPresenter implements IContentPresenter {
 
   private String tabTitle;
+  private TabVisibility tabVisibility;
 
   private class OpenCharmDetailListener implements ShowMagicDetailListener {
 
@@ -34,9 +36,15 @@ public class MagicAndDetailPresenter implements IContentPresenter {
     this.mainPresenter = mainPresenter;
   }
 
+  public void setTabVisibility(TabVisibility tabVisibility) {
+    this.tabVisibility = tabVisibility;
+  }
+
   @Override
   public ContentView getTabContent() {
-    return new SimpleViewContentView(new ContentProperties(tabTitle), collapsibleView);
+    ContentProperties properties = new ContentProperties(tabTitle);
+    properties.setVisibility(tabVisibility);
+    return new SimpleViewContentView(properties, collapsibleView);
   }
 
   @Override

@@ -13,14 +13,14 @@ import net.sf.anathema.lib.resources.Resources;
 
 public class SpellContentPresenter implements IContentPresenter {
 
-  public static IContentPresenter ForSorcery(MagicDetailPresenter detailPresenter, ICharacter character, Resources resources,
+  public static MagicAndDetailPresenter ForSorcery(MagicDetailPresenter detailPresenter, ICharacter character, Resources resources,
                                              IMagicViewFactory factory, MagicDescriptionProvider magicDescriptionProvider) {
     String title = resources.getString("CardView.CharmConfiguration.Spells.Title");
     SpellPresenter spellPresenter = SpellPresenter.ForSorcery(character, resources, factory, magicDescriptionProvider);
     return new MagicAndDetailPresenter(title, detailPresenter, spellPresenter);
   }
 
-  public static IContentPresenter ForNecromancy(MagicDetailPresenter detailPresenter, ICharacter character, Resources resources,
+  public static MagicAndDetailPresenter ForNecromancy(MagicDetailPresenter detailPresenter, ICharacter character, Resources resources,
                                                 IMagicViewFactory factory, MagicDescriptionProvider magicDescriptionProvider) {
     String title = resources.getString("CardView.CharmConfiguration.Necromancy.Title");
     SpellPresenter spellPresenter = SpellPresenter.ForNecromancy(character, resources, factory, magicDescriptionProvider);
