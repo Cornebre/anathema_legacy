@@ -44,3 +44,6 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 
 ## Cross-type charm access
 - `<charmAttribute attribute="GrantsAccess" value="<CharacterTypeId>"/>` on a charm opens that type's charms to a character who knows it (like the Eclipse caste). If the charm is a `<subeffects>` charm, only charms whose prerequisites include a trait named like a learned sub-effect (e.g. a Yozi) open.
+
+## Permanent Parry bonus
+- `<charmAttribute attribute="ParryBonus" value="n"/>` adds `n` to the final Parry DV of Melee weapons on the sheet (learned charms are summed).

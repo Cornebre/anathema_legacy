@@ -47,6 +47,7 @@
 		<duration duration="Permanent" />
 		<charmtype type="Permanent" />
 		<charmAttribute attribute="MartialReadyMartialArts" visualize="true" />
+		<charmAttribute attribute="ParryBonus" value="2" />
 		<charmAttribute attribute="Mirror" visualize="true" />
 		<!-- NOTE:  Abyssal Mirror - Death Well-Remembered -->
 		<charmAttribute attribute="Native" visualize="true" />

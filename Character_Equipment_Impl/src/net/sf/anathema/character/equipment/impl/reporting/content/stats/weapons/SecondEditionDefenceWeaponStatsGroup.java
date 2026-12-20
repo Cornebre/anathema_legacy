@@ -6,6 +6,9 @@ import net.sf.anathema.character.equipment.character.model.IEquipmentStatsOption
 import net.sf.anathema.character.generic.character.IGenericCharacter;
 import net.sf.anathema.character.generic.character.IGenericTraitCollection;
 import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
+import net.sf.anathema.character.generic.magic.ICharm;
+import net.sf.anathema.character.generic.magic.ICharmData;
+import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.generic.traits.types.AttributeType;
 import net.sf.anathema.lib.resources.Resources;
 
@@ -34,7 +37,22 @@ public class SecondEditionDefenceWeaponStatsGroup extends AbstractDefenceWeaponS
     } else {
       finalValue = Math.ceil(finalValue / 2);
     }
-    return (int) finalValue;
+    return (int) finalValue + getCharmParryBonus(weapon);
+  }
+
+  /** Permanent Parry DV bonuses of learned charms (attribute ParryBonus, value = bonus), for Melee-derived parries. */
+  private int getCharmParryBonus(IWeaponStats weapon) {
+    if (!AbilityType.Melee.equals(weapon.getTraitType())) {
+      return 0;
+    }
+    int bonus = 0;
+    for (ICharm charm : getCharacter().getLearnedCharms()) {
+      String value = charm.getAttributeValue(ICharmData.PARRY_BONUS_ATTRIBUTE);
+      if (value != null) {
+        bonus += Integer.parseInt(value);
+      }
+    }
+    return bonus;
   }
 
   private int getOptionModifiers(IWeaponStats stats) {
