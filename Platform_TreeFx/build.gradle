@@ -1,5 +1,5 @@
 dependencies {
-    compile project(':Platform_FX')
-    compile project(':Platform_TreeFramework')
-    testCompile testDependencies //includes JUnit etc.
+    api project(':Platform_FX')
+    api project(':Platform_TreeFramework')
+    testImplementation testDependencies //includes JUnit etc.
 }

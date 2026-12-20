@@ -1,6 +1,4 @@
+rootProject.name = 'anathema'
 rootDir.eachDir { folder ->
-    def buildFile = new File(folder, "build.gradle")
-    if (buildFile.exists()){
-        include folder.getName()
-    }
+    if (new File(folder, "build.gradle").exists() && folder.name != 'gradle.orig') include folder.getName()
 }

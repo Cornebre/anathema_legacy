@@ -14,10 +14,10 @@ jar {
 }
 
 dependencies {
-  //For development, all projects need to be on the classpath at runtime.
+  //For development, all projects need to be on the classpath at runtimeOnly.
   project.parent.subprojects.each {
       if (isRelevant(it)){
-        runtime project(":${it.name}")
+        runtimeOnly project(":${it.name}")
       }
   }
 }

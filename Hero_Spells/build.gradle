@@ -1,7 +1,7 @@
 dependencies {
-  compile project(':Hero_Charms')
-  testCompile testDependencies //includes JUnit etc.
-  testCompile project(path: ':Character_Main', configuration: 'tests')
-  testCompile project(path: ':Hero_Charms', configuration: 'tests')
-  testCompile project(path: ':Hero_Spiritual', configuration: 'tests')
+  api project(':Hero_Charms')
+  testImplementation testDependencies //includes JUnit etc.
+  testImplementation project(path: ':Character_Main', configuration: 'tests')
+  testImplementation project(path: ':Hero_Charms', configuration: 'tests')
+  testImplementation project(path: ':Hero_Spiritual', configuration: 'tests')
 }

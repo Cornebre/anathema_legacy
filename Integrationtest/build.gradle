@@ -1,11 +1,11 @@
 dependencies {
-  testCompile testDependencies
-  testCompile integrationTestDependencies
-  testCompile project(path:':Engine_Character', configuration:'tests')
+  testImplementation testDependencies
+  testImplementation integrationTestDependencies
+  testImplementation project(path:':Engine_Character', configuration:'tests')
   //For testing, all projects need to be compiled against.
   project.parent.subprojects.each {
     if (isRelevant(it)) {
-      testCompile project(":${it.name}")
+      testImplementation project(":${it.name}")
     }
   }
 }

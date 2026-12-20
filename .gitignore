@@ -32,3 +32,4 @@ repository.version
 
 #Special Cases
 !/Campaign_Scribe_Conversion/src/test/resources/Input.not
+dist/

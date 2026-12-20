@@ -1,7 +1,7 @@
 dependencies {
 //  Insert your dependencies here like this:
-//  compile project(':Character_Equipment')
-//  compile project(':Character_Main')
-  testCompile testDependencies //includes JUnit etc.
-//  testCompile project(path: ':Platform', templateHolder: 'tests')
+//  api project(':Character_Equipment')
+//  api project(':Character_Main')
+  testImplementation testDependencies //includes JUnit etc.
+//  testImplementation project(path: ':Platform', templateHolder: 'tests')
 }

@@ -1,7 +1,7 @@
 dependencies {
-    compile 'com.miglayout:miglayout-javafx:5.0'
-    compile 'org.jfxtras:jfxtras-controls:8.0-r1'
-    compile 'org.jfxtras:jfxtras-labs:8.0-r1'
-    compile 'org.controlsfx:controlsfx:8.0.6'
-    compile project(':Platform')
+    api 'com.miglayout:miglayout-javafx:11.3'
+    api 'org.jfxtras:jfxtras-controls:17-r1'
+    api 'org.controlsfx:controlsfx:11.1.2'
+    api project(':Compat_Controlsfx8')
+    api project(':Platform')
 }

@@ -54,3 +54,12 @@ Run ``gradlew cucumber``
 JetBrains helps development with a license for IntelliJ IDEA Ultimate.
 ![IntelliJ IDEA logo](https://www.jetbrains.com/idea/docs/logo_intellij_idea.png)
 ej-technologies provides us with a [Java profiler](http://www.ej-technologies.com/products/jprofiler/overview.html) for solving hard performance puzzlers.
+
+
+Java 21 port (experimental)
+===========================
+Build with Gradle 8.x on JDK 17+ (`gradle jar`). Dependencies are resolved from Maven Central; JavaFX comes from OpenJFX 17.
+ControlsFX 8 dialogs and jfxtras-labs `MiniIconButton` are replaced by the small `Compat_Controlsfx8` shim module.
+The old Gradle 2.2.1 release/packaging scripts in `gradle/` are no longer wired into the build.
+To make a runnable folder: `gradle :Anathema:dist`, then from `dist/` run
+`java -cp "lib/*" net.sf.anathema.AnathemaBootLoader`.

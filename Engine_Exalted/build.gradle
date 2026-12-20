@@ -1,5 +1,5 @@
 dependencies {
-    compile project(':Engine_Character')
-    testCompile testDependencies
-    testCompile integrationTestDependencies
+    api project(':Engine_Character')
+    testImplementation testDependencies
+    testImplementation integrationTestDependencies
 }

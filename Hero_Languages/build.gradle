@@ -1,6 +1,6 @@
 dependencies {
-    compile project(':Character_Main')
-    compile project(':Character_Main_FX')
-    compile project(':Hero_Abilities')
-    compile project(':Hero_Sheet')
+    api project(':Character_Main')
+    api project(':Character_Main_FX')
+    api project(':Hero_Abilities')
+    api project(':Hero_Sheet')
 }

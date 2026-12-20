@@ -1,5 +1,5 @@
 dependencies {
-    compile project(':Character_Main')
-    compile project(':Platform_FX')
-    testCompile testDependencies
+    api project(':Character_Main')
+    api project(':Platform_FX')
+    testImplementation testDependencies
 }

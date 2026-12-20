@@ -1,4 +1,4 @@
 dependencies {
-    compile project(':Hero_Sheet')
-    compile project(':Hero_Charms')
+    api project(':Hero_Sheet')
+    api project(':Hero_Charms')
 }

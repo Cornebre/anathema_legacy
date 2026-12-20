@@ -1,8 +1,8 @@
 dependencies {
-    compile project(':Platform')
-    compile project(':Character_Main')
-    compile project(':Character_Equipment')
-    compile project(':Hero_Charms')
-    compile project(':Hero_Spells')
-    compile project(':Hero_Sheet')
+    api project(':Platform')
+    api project(':Character_Main')
+    api project(':Character_Equipment')
+    api project(':Hero_Charms')
+    api project(':Hero_Spells')
+    api project(':Hero_Sheet')
 }

@@ -7,24 +7,18 @@ import net.sf.anathema.framework.environment.fx.DialogFactory;
 import net.sf.anathema.lib.gui.dialog.core.StaticOperationResult;
 import net.sf.anathema.lib.gui.dialog.userdialog.OperationResultHandler;
 import net.sf.anathema.lib.message.Message;
-import org.controlsfx.control.action.AbstractAction;
+import org.controlsfx.control.action.Action;
 import org.controlsfx.dialog.Dialog;
 
 public class FxEditStatsDialog implements EquipmentStatsDialog {
-  private final AbstractAction okayAction = new AbstractAction(Dialog.Actions.OK.textProperty().get()){
-    @Override
-    public void handle(ActionEvent actionEvent) {
-      dialog.hide();
-      handler.handleOperationResult(StaticOperationResult.Confirmed());
-    }
-  };
-  private final AbstractAction cancelAction = new AbstractAction(Dialog.Actions.CANCEL.textProperty().get()){
-    @Override
-    public void handle(ActionEvent actionEvent) {
-      dialog.hide();
-      handler.handleOperationResult(StaticOperationResult.Canceled());
-    }
-  };
+  private final Action okayAction = new Action(Dialog.Actions.OK.textProperty().get(), actionEvent -> {
+      this.dialog.hide();
+      this.handler.handleOperationResult(StaticOperationResult.Confirmed());
+  });
+  private final Action cancelAction = new Action(Dialog.Actions.CANCEL.textProperty().get(), actionEvent -> {
+      this.dialog.hide();
+      this.handler.handleOperationResult(StaticOperationResult.Canceled());
+  });
   private final FxEquipmentStatsView view = new FxEquipmentStatsView();
   private Dialog dialog;
   private String title;

@@ -1,0 +1,1 @@
+dependencies { api 'org.controlsfx:controlsfx:11.1.2' }

@@ -1,6 +1,7 @@
 package net.sf.anathema.platform.fx.dot;
 
-import com.sun.javafx.Utils;
+//import com.sun.javafx.Utils;
+import net.sf.anathema.platform.fx.FxUtils;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
@@ -21,6 +22,8 @@ import jfxtras.scene.control.ListSpinner;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+// import org.jcp.xml.dsig.internal.dom.Utils;
 
 import static javafx.scene.input.MouseEvent.MOUSE_CLICKED;
 import static javafx.scene.input.MouseEvent.MOUSE_DRAGGED;
@@ -52,7 +55,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>> {
     @Override
     public void handle(MouseEvent event) {
       Point2D location = new Point2D(event.getSceneX(), event.getSceneY());
-      double overlayWidth = Utils.clamp(0, dotContainer.sceneToLocal(location).getX(), dotContainer.getWidth() - 2);
+      double overlayWidth = FxUtils.clamp(0, dotContainer.sceneToLocal(location).getX(), dotContainer.getWidth() - 2);
       overlay.setVisible(true);
       overlay.setWidth(overlayWidth);
       overlay.setHeight(Dot.SIZE);
@@ -121,7 +124,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>> {
     if (newRating < 0.4) {
       newRating = 0;
     } else {
-      newRating = Utils.clamp(1, Math.ceil(newRating), getMaximumValue());
+      newRating = FxUtils.clamp(1, Math.ceil(newRating), getMaximumValue());
     }
     return newRating;
   }
@@ -135,7 +138,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>> {
     if (newRating == rating) {
       return;
     }
-    rating = Utils.clamp(0, newRating, getMaximumValue());
+    rating = FxUtils.clamp(0, newRating, getMaximumValue());
     if (!getSkinnable().valueProperty().isBound()) {
       getSkinnable().setValue((T) (Integer) Double.valueOf(rating).intValue());
     }
