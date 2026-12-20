@@ -8,4 +8,6 @@ public interface IMultiLearnableCharmConfiguration extends ISpecialCharmConfigur
   IDefaultTrait getCategory();
 
   void setCurrentLearnCount(int newValue);
+
+  int getRepurchaseExperienceCost();
 }

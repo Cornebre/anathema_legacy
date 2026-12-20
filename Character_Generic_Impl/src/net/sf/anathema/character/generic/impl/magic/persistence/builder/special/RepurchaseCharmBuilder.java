@@ -26,6 +26,7 @@ public class RepurchaseCharmBuilder implements SpecialCharmBuilder {
   private static final String ATTRIB_ABSOLUTE_MAX = "absoluteMax";
   private static final String ATTRIB_LIMITING_TRAIT = "limitingTrait";
   private static final String ATTRIB_LIMIT = "limit";
+  private static final String ATTRIB_EXTRA_XP = "extraXp";
 
   private final TraitTypeFinder traitTypeFinder = new TraitTypeFinder();
 
@@ -51,14 +52,18 @@ public class RepurchaseCharmBuilder implements SpecialCharmBuilder {
       } catch (Exception ignored) {
       }
 
-      return new TraitDependentMultiLearnableCharm(id, absoluteMax, trait, modifier);
+      TraitDependentMultiLearnableCharm charm = new TraitDependentMultiLearnableCharm(id, absoluteMax, trait, modifier);
+      charm.setRepurchaseExperienceCost(readExtraXp(repurchaseElement));
+      return charm;
     }
 
     String limitString = repurchaseElement.attributeValue(ATTRIB_LIMIT);
     if (limitString != null) {
       int limit = Integer.parseInt(limitString);
 
-      return new StaticMultiLearnableCharm(id, limit);
+      StaticMultiLearnableCharm charm = new StaticMultiLearnableCharm(id, limit);
+      charm.setRepurchaseExperienceCost(readExtraXp(repurchaseElement));
+      return charm;
     }
 
     String traitString = repurchaseElement.attributeValue(ATTRIB_TRAIT);
@@ -74,6 +79,11 @@ public class RepurchaseCharmBuilder implements SpecialCharmBuilder {
 
     CharmTier[] tierArray = tiers.toArray(new CharmTier[tiers.size()]);
     return new TieredMultiLearnableCharm(id, tierArray);
+  }
+
+  private int readExtraXp(Element repurchaseElement) {
+    String value = repurchaseElement.attributeValue(ATTRIB_EXTRA_XP);
+    return value == null ? -1 : Integer.parseInt(value);
   }
 
   @Override

@@ -7,6 +7,7 @@ import net.sf.anathema.character.generic.magic.charms.special.LearnRangeContext;
 public abstract class AbstractMultiLearnableCharm implements IMultiLearnableCharm {
 
   private final String charmId;
+  private int repurchaseExperienceCost = -1;
 
   public AbstractMultiLearnableCharm(String charmId) {
     this.charmId = charmId;
@@ -20,6 +21,15 @@ public abstract class AbstractMultiLearnableCharm implements IMultiLearnableChar
   @Override
   public void accept(ISpecialCharmVisitor visitor) {
     visitor.visitMultiLearnableCharm(this);
+  }
+
+  public void setRepurchaseExperienceCost(int repurchaseExperienceCost) {
+    this.repurchaseExperienceCost = repurchaseExperienceCost;
+  }
+
+  @Override
+  public int getRepurchaseExperienceCost() {
+    return repurchaseExperienceCost;
   }
 
   @Override

@@ -1349,6 +1349,7 @@
 		<charmAttribute attribute="Combo-OK" visualize="true"/>
 		<charmAttribute attribute="Holy" visualize="true"/>
 		<charmAttribute attribute="Obvious" visualize="true"/>
+		<repurchases limitingTrait="Resistance" extraXp="2"/>
 		<source source="SecondEdition" page="205"/>
 		<source source="ScrollErrata" />
 	</charm>
