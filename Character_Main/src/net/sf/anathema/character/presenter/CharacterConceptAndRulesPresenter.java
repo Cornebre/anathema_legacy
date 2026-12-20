@@ -202,11 +202,16 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
             character.getCharacterTemplate().getTemplateType());
     final IObjectSelectionView<ICasteType> casteView = view.addObjectSelectionView(
             resources.getString(casteLabelResourceKey), casteTypes, new ObjectUiListCellRenderer(casteUi), false);
+    final boolean[] updatingCasteList = new boolean[1];
     final ITypedDescription<ICasteType> caste = character.getCharacterConcept().getCaste();
     casteView.setSelectedObject(caste.getType());
     casteView.addObjectSelectionChangedListener(new ObjectValueListener<ICasteType>() {
       @Override
       public void valueChanged(ICasteType newValue) {
+        // replacing the list of castes briefly clears the selection
+        if (newValue == null || updatingCasteList[0]) {
+          return;
+        }
         caste.setType(newValue);
       }
     });
@@ -226,8 +231,13 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
           return;
         }
         shown[0] = allowed;
-        casteView.setObjects(allowed.toArray(new ICasteType[allowed.size()]));
-        casteView.setSelectedObject(caste.getType());
+        updatingCasteList[0] = true;
+        try {
+          casteView.setObjects(allowed.toArray(new ICasteType[allowed.size()]));
+          casteView.setSelectedObject(caste.getType());
+        } finally {
+          updatingCasteList[0] = false;
+        }
       }
     });
     character.getCharacterContext().getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
