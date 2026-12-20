@@ -114,8 +114,11 @@ public class IntValueDisplay implements IIntValueDisplay {
   }
 
   private void initializeLabels(int maximumValue) {
-    int previousMaximumValue = imageList.size();
-    for (int imageIndex = previousMaximumValue; imageIndex < maximumValue; imageIndex++) {
+    //Rebuild completely so that the group separators always follow the current maximum.
+    panel.removeAll();
+    imageList.clear();
+    panel.setLayout(new MigLayout(withoutInsets().wrapAfter(maximumValue + maximumValue / 5).gridGap("2", "0")));
+    for (int imageIndex = 0; imageIndex < maximumValue; imageIndex++) {
       JLabel imageLabel = new JLabel(passiveImage);
       panel.add(imageLabel);
       imageList.add(imageLabel);
@@ -128,11 +131,8 @@ public class IntValueDisplay implements IIntValueDisplay {
         panel.add(label);
       }
     }
-    for (int index = previousMaximumValue; index > maximumValue; index--) {
-      JLabel label = imageList.remove(index - 1);
-      panel.remove(label);
-    }
     panel.revalidate();
+    panel.repaint();
   }
 
   @Override
@@ -203,6 +203,10 @@ public class IntValueDisplay implements IIntValueDisplay {
 
   @Override
   public void setMaximum(int maximalValue) {
+    if (maximalValue == getMaximumValue()) {
+      return;
+    }
     initializeLabels(maximalValue);
+    setValue(Math.min(currentValue, maximalValue));
   }
 }

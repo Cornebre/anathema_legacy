@@ -35,7 +35,7 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
               }
             }));
     addRow(leftColumn, 1, resources.getString("Options.MaximumBackgroundLevel"),
-            createSpinner(options.getMaximumBackgroundLevel(), 1, 99, new IntConsumer() {
+            createSpinner(options.getMaximumBackgroundLevel(), 1, 6, new IntConsumer() {
               @Override
               public void accept(int value) {
                 options.setMaximumBackgroundLevel(value);
