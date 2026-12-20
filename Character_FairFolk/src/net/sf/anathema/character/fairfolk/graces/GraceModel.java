@@ -65,11 +65,12 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         synchroniseMajorGraces();
       }
     };
-    for (GraceType type : GraceLinks.PURCHASABLE) {
+    for (final GraceType type : GraceLinks.PURCHASABLE) {
       IFavorableDefaultTrait grace = getGrace(type);
       grace.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
         @Override
         public void favorableStateChanged(FavorableState state) {
+          startMajorGraceAtVirtue(type);
           synchroniseMajorGraces();
         }
       });
@@ -82,8 +83,37 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         }
       });
       IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
-      linked.addCreationPointListener(resync);
+      previousVirtueValue.put(type, linked.getCreationValue());
+      linked.addCreationPointListener(new IIntValueChangedListener() {
+        @Override
+        public void valueChanged(int newValue) {
+          followVirtue(type, newValue);
+          synchroniseMajorGraces();
+        }
+      });
       linked.addCurrentValueListener(resync);
+    }
+  }
+
+  private final java.util.Map<GraceType, Integer> previousVirtueValue = new java.util.EnumMap<>(GraceType.class);
+
+  /** Without the lock a Major Grace starts at its Virtue, then can be changed freely. */
+  private void startMajorGraceAtVirtue(GraceType type) {
+    IFavorableDefaultTrait grace = getGrace(type);
+    IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
+    if (grace.getFavorization().isFavored() && !context.getBasicCharacterContext().isExperienced()
+            && grace.getCreationValue() != linked.getCreationValue()) {
+      grace.setCreationValue(linked.getCreationValue());
+    }
+  }
+
+  /** While creating without the lock, a Major Grace that still equals its Virtue rises with it. */
+  private void followVirtue(GraceType type, int newVirtueValue) {
+    Integer previous = previousVirtueValue.put(type, newVirtueValue);
+    IFavorableDefaultTrait grace = getGrace(type);
+    if (previous != null && grace.getFavorization().isFavored() && !context.getBasicCharacterContext().isExperienced()
+            && grace.getCreationValue() == previous) {
+      grace.setCreationValue(newVirtueValue);
     }
   }
 
@@ -115,16 +145,15 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     synchronising = true;
     try {
       boolean locked = isLocked();
-      boolean experienced = context.getBasicCharacterContext().isExperienced();
       for (GraceType type : GraceLinks.PURCHASABLE) {
         IFavorableDefaultTrait grace = getGrace(type);
         IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
         boolean major = grace.getFavorization().isFavored();
-        if (major && (locked || !experienced)) {
+        if (major && locked) {
           if (grace.getCreationValue() != linked.getCreationValue()) {
             grace.setCreationValue(linked.getCreationValue());
           }
-          if (locked && grace.getExperiencedValue() != linked.getExperiencedValue()) {
+          if (grace.getExperiencedValue() != linked.getExperiencedValue()) {
             grace.setExperiencedValue(linked.getExperiencedValue());
           }
         } else if (grace.getCreationValue() > linked.getCreationValue()) {
