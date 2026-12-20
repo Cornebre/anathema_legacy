@@ -40,9 +40,9 @@ public class SecondEditionDefenceWeaponStatsGroup extends AbstractDefenceWeaponS
     return (int) finalValue + getCharmParryBonus(weapon);
   }
 
-  /** Permanent Parry DV bonuses of learned charms (attribute ParryBonus, value = bonus), for Melee-derived parries. */
+  /** Permanent Parry DV bonuses of learned charms (attribute ParryBonus, value = bonus), for Melee and Martial Arts parries. */
   private int getCharmParryBonus(IWeaponStats weapon) {
-    if (!AbilityType.Melee.equals(weapon.getTraitType())) {
+    if (!AbilityType.Melee.equals(weapon.getTraitType()) && !AbilityType.MartialArts.equals(weapon.getTraitType())) {
       return 0;
     }
     int bonus = 0;
