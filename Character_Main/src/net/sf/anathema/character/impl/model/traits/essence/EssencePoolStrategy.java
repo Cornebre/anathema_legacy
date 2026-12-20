@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.character.IGenericTraitCollection;
 import net.sf.anathema.character.generic.character.IMagicCollection;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.essence.IEssencePoolModifier;
 import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.IExtendedCharmData;
@@ -155,12 +156,9 @@ public class EssencePoolStrategy implements IEssencePoolStrategy {
           }
         }
         overdrive += pool;
-        if (overdrive >= 25) {
-          return 25;
-        }
       }
     }
-    return overdrive;
+    return Math.min(overdrive, CharacterOptions.maximumOverdrive(context));
   }
 
   @Override

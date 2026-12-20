@@ -1,0 +1,50 @@
+package net.sf.anathema.character.options;
+
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersister;
+import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersisterFactory;
+import net.sf.anathema.framework.messaging.IMessaging;
+import net.sf.anathema.lib.exception.PersistenceException;
+import org.dom4j.Element;
+
+public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
+  private static final String TAG_OPTIONS = "Options";
+  private static final String ATTRIB_MAX_OVERDRIVE = "maximumOverdrive";
+  private static final String ATTRIB_MAX_BACKGROUND = "maximumBackgroundLevel";
+
+  @Override
+  public IAdditionalPersister createPersister(IMessaging messaging) {
+    return new IAdditionalPersister() {
+      @Override
+      public void save(Element parent, IAdditionalModel model) {
+        OptionsModel options = (OptionsModel) model;
+        Element element = parent.addElement(TAG_OPTIONS);
+        element.addAttribute(ATTRIB_MAX_OVERDRIVE, String.valueOf(options.getMaximumOverdrive()));
+        element.addAttribute(ATTRIB_MAX_BACKGROUND, String.valueOf(options.getMaximumBackgroundLevel()));
+      }
+
+      @Override
+      public void load(Element parent, IAdditionalModel model) throws PersistenceException {
+        Element element = parent.element(TAG_OPTIONS);
+        if (element == null) {
+          return;
+        }
+        OptionsModel options = (OptionsModel) model;
+        options.setMaximumOverdrive(read(element, ATTRIB_MAX_OVERDRIVE, options.getMaximumOverdrive()));
+        options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
+      }
+
+      private int read(Element element, String attribute, int fallback) {
+        String value = element.attributeValue(attribute);
+        if (value == null) {
+          return fallback;
+        }
+        try {
+          return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+          return fallback;
+        }
+      }
+    };
+  }
+}

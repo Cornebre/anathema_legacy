@@ -1,0 +1,26 @@
+package net.sf.anathema.character.generic.framework.additionaltemplate.model;
+
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+
+/** Null-safe access to the options of a character; defaults apply if the Options model is missing. */
+public final class CharacterOptions {
+  public static final String TEMPLATE_ID = "Options";
+
+  private CharacterOptions() {
+  }
+
+  public static int maximumOverdrive(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    return options == null ? ICharacterOptions.DEFAULT_MAXIMUM_OVERDRIVE : options.getMaximumOverdrive();
+  }
+
+  public static int maximumBackgroundLevel(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    return options == null ? ICharacterOptions.DEFAULT_MAXIMUM_BACKGROUND_LEVEL : options.getMaximumBackgroundLevel();
+  }
+
+  private static ICharacterOptions find(ICharacterModelContext context) {
+    IAdditionalModel model = context.getAdditionalModel(TEMPLATE_ID);
+    return model instanceof ICharacterOptions ? (ICharacterOptions) model : null;
+  }
+}

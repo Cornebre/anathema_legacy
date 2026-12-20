@@ -5,6 +5,7 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
 import com.google.common.collect.Iterables;
 import net.sf.anathema.character.generic.backgrounds.IBackgroundTemplate;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ITraitContext;
 import net.sf.anathema.character.generic.impl.backgrounds.CustomizedBackgroundTemplate;
 import net.sf.anathema.character.generic.template.ITraitTemplateFactory;
@@ -28,10 +29,12 @@ public class BackgroundConfiguration implements IBackgroundConfiguration {
   private final IIdentificateRegistry<IBackgroundTemplate> backgroundRegistry;
   private final ITraitTemplateFactory traitTemplates;
   private final ITraitContext context;
+  private final ICharacterModelContext modelContext;
   private final IBackgroundArbitrator backgroundArbitrator;
 
   public BackgroundConfiguration(IBackgroundArbitrator arbitrator, ITraitTemplateFactory traitTemplates, ITraitContext context,
-                                 IIdentificateRegistry<IBackgroundTemplate> backgroundRegistry) {
+                                 IIdentificateRegistry<IBackgroundTemplate> backgroundRegistry, ICharacterModelContext modelContext) {
+    this.modelContext = modelContext;
     backgroundArbitrator = arbitrator;
     this.context = context;
     this.backgroundRegistry = backgroundRegistry;
@@ -102,6 +105,7 @@ public class BackgroundConfiguration implements IBackgroundConfiguration {
     if (traitTemplate.getTag() != null && !traitTemplate.getTag().equals(description)) {
       traitTemplate = traitTemplates.createDefaultBackgroundTemplate();
     }
+    traitTemplate = new OptionLimitedTraitTemplate(traitTemplate, modelContext);
     TraitRules rules = new TraitRules(backgroundType, traitTemplate, context.getLimitationContext());
     IBackground background = new Background(description, rules, context, new FriendlyValueChangeChecker());
     backgrounds.add(background);

@@ -1,0 +1,4 @@
+dependencies {
+  api project(':Character_Library')
+  api project(':Character_Generic_Framework')
+}
