@@ -8,7 +8,16 @@ import net.sf.anathema.character.generic.backgrounds.IBackgroundTemplate;
 import net.sf.anathema.character.generic.framework.additionaltemplate.IAdditionalViewFactory;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.IAdditionalModelFactory;
 import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersisterFactory;
+import net.sf.anathema.character.fairfolk.caste.FairFolkCaste;
+import net.sf.anathema.character.generic.caste.ICasteType;
+import net.sf.anathema.character.generic.impl.caste.CasteCollection;
+import net.sf.anathema.character.generic.template.ITemplateType;
+import net.sf.anathema.character.generic.template.TemplateType;
+import net.sf.anathema.lib.util.Identifier;
 import net.sf.anathema.lib.registry.IRegistry;
+
+import java.util.HashMap;
+import java.util.Map;
 import net.sf.anathema.character.generic.framework.ICharacterGenerics;
 import net.sf.anathema.character.generic.framework.module.CharacterModule;
 import net.sf.anathema.character.generic.framework.module.CharacterTypeModule;
@@ -24,6 +33,15 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
   public static final String BACKGROUND_ID_GOSSAMER = "Gossamer";
   public static final String BACKGROUND_ID_RETINUE = "RakshaRetinue";
   public static final String BACKGROUND_ID_STYLE = "RakshaStyle";
+
+  @Override
+  public void registerCommonData(ICharacterGenerics characterGenerics) {
+    Map<ITemplateType, ICasteType[]> templateMap = new HashMap<>();
+    templateMap.put(new TemplateType(type, new Identifier("default")), FairFolkCaste.nobleValues());
+    templateMap.put(new TemplateType(type, new Identifier("Commoner")), FairFolkCaste.commonerValues());
+    templateMap.put(new TemplateType(type, new Identifier("HeroicCommoner")), FairFolkCaste.commonerValues());
+    characterGenerics.getCasteCollectionRegistry().register(type, new CasteCollection(FairFolkCaste.values(), templateMap));
+  }
 
   @Override
   public void addAdditionalTemplateData(ICharacterGenerics characterGenerics) {

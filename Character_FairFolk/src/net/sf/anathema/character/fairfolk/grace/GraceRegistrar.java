@@ -11,7 +11,6 @@ import net.sf.anathema.character.library.trait.ITrait;
 import net.sf.anathema.character.impl.model.context.CharacterListening;
 import net.sf.anathema.character.impl.model.traits.RegisteredTrait;
 import net.sf.anathema.character.impl.model.traits.TraitRegistrar;
-import net.sf.anathema.character.impl.model.traits.creation.FavoredIncrementChecker;
 import net.sf.anathema.character.library.trait.favorable.FavorableState;
 import net.sf.anathema.character.library.trait.favorable.IFavorableStateChangedListener;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
@@ -42,15 +41,13 @@ public class GraceRegistrar implements TraitRegistrar {
     this.fairFolk = isFairFolk(template);
     String subType = template.getTemplateType().getSubType().getId();
     int heart = fairFolk ? heartFor(subType) : 0;
-    boolean noble = fairFolk && !(HEROIC_COMMONER.equals(subType) || COMMONER.equals(subType));
-    int majorGraces = noble ? 2 : 1;
     List<GroupedTraitType> grouped = new ArrayList<>();
     for (GraceType grace : GraceType.values()) {
       grouped.add(new GroupedTraitType(grace, GROUP_ID, Collections.<String>emptyList()));
     }
     IIdentifiedCasteTraitTypeGroup[] groups = new GraceTypeGroupFactory().createTraitGroups(template.getCasteCollection(),
             grouped.toArray(new GroupedTraitType[grouped.size()]));
-    IIncrementChecker checker = new FavoredIncrementChecker(majorGraces, GraceLinks.PURCHASABLE, configuration);
+    IIncrementChecker checker = new MajorGraceChecker(configuration, fairFolk);
     configuration.addFavorableTraits(groups, checker, new GraceTemplateFactory(heart, fairFolk));
   }
 

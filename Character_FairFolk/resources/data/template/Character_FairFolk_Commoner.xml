@@ -1,7 +1,7 @@
 <exaltedCharacterTemplate characterType="FairFolk" subtemplate="Commoner">
   <general>
     <edition edition="SecondEdition"/>
-    <abilityGroups uses="trait/DefaultSecondEditionAbilityGroup.template"/>
+    <abilityGroups uses="template/FairFolkAbilityGroup.template"/>
     <attributeGroups uses="trait/DefaultAttributeGroup.template"/>
     <essence uses="template/FairFolkEssence.template"/>
     <traitCollection uses="template/FairFolkCommonerTraitCollection.template"/>

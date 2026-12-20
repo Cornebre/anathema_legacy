@@ -10,6 +10,9 @@ import net.sf.anathema.character.generic.framework.additionaltemplate.model.Char
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.fairfolk.caste.FairFolkCaste;
+import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel;
 import net.sf.anathema.character.presenter.overview.IOverviewModel;
 import net.sf.anathema.character.presenter.overview.OverviewModelProvider;
 import net.sf.anathema.character.generic.traits.ITraitType;
@@ -25,7 +28,7 @@ import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel, OverviewModelProvider {
+public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel, OverviewModelProvider, CasteSuggestingModel {
 
   private static final int MINOR_GRACE_BONUS_COST = 5;
   private static final int MAJOR_GRACE_XP_MULTIPLIER = 3;
@@ -34,7 +37,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   private final ICharacterModelContext context;
   private final GraceTemplate template;
   private final IFavorableDefaultTrait[] allGraces;
-  private final int majorGraceCount;
+
   private final boolean fairFolk;
   private boolean optionsListening = false;
   private final List<IChangeListener> visibilityListeners = new ArrayList<>();
@@ -53,7 +56,6 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     this.allGraces = graces.toArray(new IFavorableDefaultTrait[graces.size()]);
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
     boolean noble = fairFolk && !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
-    this.majorGraceCount = noble ? 2 : 1;
     if (fairFolk) {
       initMajorGraceSynchronisation();
     }
@@ -200,7 +202,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public int getMajorGraceCount() {
-    return majorGraceCount;
+    return MajorGraceChecker.maximum(getGrace(GraceType.Heart).getCurrentValue(), fairFolk);
   }
 
   @Override
@@ -246,6 +248,49 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         });
       }
     }
+  }
+
+  private FairFolkCaste casteOf(GraceType type) {
+    switch (type) {
+      case Cup: return FairFolkCaste.Entertainer;
+      case Staff: return FairFolkCaste.Diplomat;
+      case Sword: return FairFolkCaste.Warrior;
+      case Ring: return FairFolkCaste.Worker;
+      default: return null;
+    }
+  }
+
+  /** The caste follows the Major Graces: the matching commoner caste for one, a noble caste for two. */
+  @Override
+  public String suggestCasteId(String currentCasteId) {
+    if (!fairFolk) {
+      return null;
+    }
+    List<FairFolkCaste> majors = new ArrayList<>();
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      FairFolkCaste caste = casteOf(type);
+      if (caste != null && getGrace(type).getFavorization().isFavored()) {
+        majors.add(caste);
+      }
+    }
+    if (majors.size() == 1 && !isNobleTemplate()) {
+      return majors.get(0).name();
+    }
+    if (majors.size() == 2 && isNobleTemplate()) {
+      List<FairFolkCaste> candidates = FairFolkCaste.noblesOf(majors.get(0), majors.get(1));
+      for (FairFolkCaste candidate : candidates) {
+        if (candidate.name().equals(currentCasteId)) {
+          return currentCasteId;
+        }
+      }
+      return candidates.isEmpty() ? null : candidates.get(0).name();
+    }
+    return null;
+  }
+
+  private boolean isNobleTemplate() {
+    String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
+    return !"Commoner".equals(subType) && !"HeroicCommoner".equals(subType);
   }
 
   @Override

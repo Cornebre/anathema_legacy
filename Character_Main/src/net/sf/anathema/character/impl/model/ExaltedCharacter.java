@@ -1,5 +1,9 @@
 package net.sf.anathema.character.impl.model;
 
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel;
+import net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter;
+import net.sf.anathema.character.generic.caste.ICasteType;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.ICharacterGenerics;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.IAdditionalModelFactory;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
@@ -99,6 +103,7 @@ public class ExaltedCharacter implements ICharacter {
       }
     });
     initExperienceListening();
+    initCasteSuggestions();
     extendedConfiguration.addAdditionalModelChangeListener(new IChangeListener() {
       @Override
       public void changeOccurred() {
@@ -176,6 +181,35 @@ public class ExaltedCharacter implements ICharacter {
       traits[i] = traitConfiguration.getTrait(types[i]);
     }
     return traits;
+  }
+
+  private boolean updatingCaste = false;
+
+  /** Lets additional models (e.g. the Fair Folk Graces) pick the caste while the character is created. */
+  private void initCasteSuggestions() {
+    context.getCharacterListening().addChangeListener(new GlobalCharacterChangeAdapter() {
+      @Override
+      public void characterChanged() {
+        if (updatingCaste || isExperienced() || characterTemplate.getCasteCollection().isEmpty()) {
+          return;
+        }
+        updatingCaste = true;
+        try {
+          for (IAdditionalModel model : extendedConfiguration.getAdditionalModels()) {
+            if (model instanceof CasteSuggestingModel) {
+              ICasteType current = concept.getCaste().getType();
+              String suggested = ((CasteSuggestingModel) model).suggestCasteId(current == null ? null : current.getId());
+              if (suggested != null && !suggested.equals(current == null ? null : current.getId())
+                      && characterTemplate.getCasteCollection().containsCasteType(suggested)) {
+                concept.getCaste().setType(characterTemplate.getCasteCollection().getById(suggested));
+              }
+            }
+          }
+        } finally {
+          updatingCaste = false;
+        }
+      }
+    });
   }
 
   private void initExperienceListening() {

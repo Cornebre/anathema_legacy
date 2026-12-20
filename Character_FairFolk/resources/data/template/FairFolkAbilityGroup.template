@@ -1,0 +1,37 @@
+<abilityGroups>
+  <group id="Diplomat">
+    <trait type="Linguistics" casteId="Diplomat,Courtier,ImperialRaksha,Scribe"/>
+    <trait type="Occult" casteId="Diplomat,Courtier,ImperialRaksha,Scribe"/>
+    <trait type="Ride" casteId="Diplomat,Courtier,ImperialRaksha,Scribe"/>
+    <trait type="Socialize" casteId="Diplomat,Courtier,ImperialRaksha,Scribe"/>
+    <trait type="Thrown" casteId="Diplomat,Courtier,ImperialRaksha,Scribe"/>
+  </group>
+  <group id="Entertainer">
+    <trait type="Investigation" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha"/>
+    <trait type="Larceny" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha"/>
+    <trait type="Medicine" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha"/>
+    <trait type="Performance" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha"/>
+    <trait type="Stealth" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha"/>
+  </group>
+  <group id="Warrior">
+    <trait type="Archery" casteId="Warrior,Anarch,Xia,Cataphract"/>
+    <trait type="MartialArts" casteId="Warrior,Anarch,Xia,Cataphract"/>
+    <trait type="Melee" casteId="Warrior,Anarch,Xia,Cataphract"/>
+    <trait type="Presence" casteId="Warrior,Anarch,Xia,Cataphract"/>
+    <trait type="War" casteId="Warrior,Anarch,Xia,Cataphract"/>
+  </group>
+  <group id="Worker">
+    <trait type="Bureaucracy" casteId="Worker,Panjandrum,Artisan,Strategos"/>
+    <trait type="Craft" casteId="Worker,Panjandrum,Artisan,Strategos"/>
+    <trait type="Integrity" casteId="Worker,Panjandrum,Artisan,Strategos"/>
+    <trait type="Lore" casteId="Worker,Panjandrum,Artisan,Strategos"/>
+    <trait type="Resistance" casteId="Worker,Panjandrum,Artisan,Strategos"/>
+  </group>
+  <group id="Casteless">
+    <trait type="Athletics"/>
+    <trait type="Awareness"/>
+    <trait type="Dodge"/>
+    <trait type="Sail"/>
+    <trait type="Survival"/>
+  </group>
+</abilityGroups>
