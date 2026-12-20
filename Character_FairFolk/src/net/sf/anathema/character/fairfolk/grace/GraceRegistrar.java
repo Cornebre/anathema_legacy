@@ -6,6 +6,8 @@ import net.sf.anathema.character.generic.template.abilities.GroupedTraitType;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.groups.IIdentifiedCasteTraitTypeGroup;
 import net.sf.anathema.character.generic.traits.types.GraceType;
+import net.sf.anathema.character.generic.traits.types.OtherTraitType;
+import net.sf.anathema.character.library.trait.ITrait;
 import net.sf.anathema.character.impl.model.context.CharacterListening;
 import net.sf.anathema.character.impl.model.traits.RegisteredTrait;
 import net.sf.anathema.character.impl.model.traits.TraitRegistrar;
@@ -54,6 +56,9 @@ public class GraceRegistrar implements TraitRegistrar {
 
   @Override
   public void initListening(ICoreTraitConfiguration configuration, final CharacterListening listening) {
+    if (!fairFolk) {
+      keepHeartInSyncWithEssence(configuration);
+    }
     for (final GraceType grace : GraceLinks.PURCHASABLE) {
       final IFavorableTrait graceTrait = configuration.getFavorableTrait(grace);
       listening.addTraitListening(graceTrait);
@@ -83,6 +88,25 @@ public class GraceRegistrar implements TraitRegistrar {
         }
       });
     }
+  }
+
+  /** Sentient Creation-born count as Heart 2, or Heart 3 with Essence 5+ (Fair Folk book, p. 93). */
+  private void keepHeartInSyncWithEssence(ICoreTraitConfiguration configuration) {
+    final IDefaultTrait heart = (IDefaultTrait) configuration.getFavorableTrait(GraceType.Heart);
+    final ITrait essence = configuration.getTrait(OtherTraitType.Essence);
+    updateHeart(heart, essence.getCurrentValue());
+    essence.addCurrentValueListener(new IIntValueChangedListener() {
+      @Override
+      public void valueChanged(int newValue) {
+        updateHeart(heart, newValue);
+      }
+    });
+  }
+
+  private void updateHeart(IDefaultTrait heart, int essence) {
+    int value = CreationBornHeart.forEssence(essence);
+    heart.setCreationValue(value);
+    heart.setExperiencedValue(value);
   }
 
   private void synchronize(GraceType grace, IFavorableTrait graceTrait, IFavorableTrait linkedTrait) {

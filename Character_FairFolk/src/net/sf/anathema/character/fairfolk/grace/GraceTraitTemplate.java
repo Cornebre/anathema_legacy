@@ -21,6 +21,11 @@ public class GraceTraitTemplate extends AbstractTraitTemplate {
     return new GraceTraitTemplate(value, value, new StaticTraitLimitation(value));
   }
 
+  /** A Grace derived from other traits and set by the program, never by the player. */
+  public static GraceTraitTemplate derived(int minimum, int maximum) {
+    return new GraceTraitTemplate(minimum, minimum, new StaticTraitLimitation(maximum));
+  }
+
   private GraceTraitTemplate(int minimum, int startValue, ITraitLimitation limitation) {
     super(startValue, LowerableState.Default, startValue);
     this.minimum = minimum;
