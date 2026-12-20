@@ -256,6 +256,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       case Staff: return FairFolkCaste.Diplomat;
       case Sword: return FairFolkCaste.Warrior;
       case Ring: return FairFolkCaste.Worker;
+      case Way: return FairFolkCaste.Guide;
       default: return null;
     }
   }

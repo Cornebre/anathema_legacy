@@ -8,7 +8,7 @@ import java.util.List;
 /** Commoner castes (one per Grace) and noble castes (ascendant and shadowed commoner caste). */
 public enum FairFolkCaste implements ICasteType {
 
-  Diplomat, Entertainer, Warrior, Worker,
+  Diplomat, Entertainer, Warrior, Worker, Guide,
   Courtier("Diplomat", "Entertainer"),
   ImperialRaksha("Diplomat", "Warrior"),
   Scribe("Diplomat", "Worker"),
@@ -20,7 +20,15 @@ public enum FairFolkCaste implements ICasteType {
   Cataphract("Warrior", "Worker"),
   Panjandrum("Worker", "Diplomat"),
   Artisan("Worker", "Entertainer"),
-  Strategos("Worker", "Warrior");
+  Strategos("Worker", "Warrior"),
+  Harbinger("Way", "Diplomat"),
+  Vagabond("Way", "Entertainer"),
+  Nomad("Way", "Warrior"),
+  Ferryman("Way", "Worker"),
+  Herald("Diplomat", "Way"),
+  Skald("Entertainer", "Way"),
+  Dragoon("Warrior", "Way"),
+  Attendant("Worker", "Way");
 
   private final String ascendant;
   private final String shadowed;
@@ -44,7 +52,7 @@ public enum FairFolkCaste implements ICasteType {
   }
 
   public static FairFolkCaste[] commonerValues() {
-    return new FairFolkCaste[]{Diplomat, Entertainer, Warrior, Worker};
+    return new FairFolkCaste[]{Diplomat, Entertainer, Warrior, Worker, Guide};
   }
 
   public static FairFolkCaste[] nobleValues() {
@@ -57,13 +65,17 @@ public enum FairFolkCaste implements ICasteType {
     return result.toArray(new FairFolkCaste[result.size()]);
   }
 
+  private static String graceName(FairFolkCaste commoner) {
+    return commoner == Guide ? "Way" : commoner.name();
+  }
+
   /** The noble castes combining the two commoner castes, ascendant one first. */
   public static List<FairFolkCaste> noblesOf(FairFolkCaste first, FairFolkCaste second) {
     List<FairFolkCaste> result = new ArrayList<>();
     for (FairFolkCaste caste : nobleValues()) {
-      if (caste.ascendant.equals(first.name()) && caste.shadowed.equals(second.name())) {
+      if (caste.ascendant.equals(graceName(first)) && caste.shadowed.equals(graceName(second))) {
         result.add(0, caste);
-      } else if (caste.ascendant.equals(second.name()) && caste.shadowed.equals(first.name())) {
+      } else if (caste.ascendant.equals(graceName(second)) && caste.shadowed.equals(graceName(first))) {
         result.add(caste);
       }
     }
