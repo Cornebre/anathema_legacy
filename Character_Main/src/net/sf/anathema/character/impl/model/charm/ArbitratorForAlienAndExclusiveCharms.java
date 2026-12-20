@@ -17,9 +17,16 @@ public class ArbitratorForAlienAndExclusiveCharms implements ICharmGroupArbitrat
   private final ICharmTemplate template;
   private final ICharacterModelContext context;
 
-  public ArbitratorForAlienAndExclusiveCharms(ICharmTemplate template, ICharacterModelContext context) {
+  private final AlienAccess alienAccess;
+
+  public interface AlienAccess {
+    boolean isAlienAccessGranted(ICharm charm);
+  }
+
+  public ArbitratorForAlienAndExclusiveCharms(ICharmTemplate template, ICharacterModelContext context, AlienAccess alienAccess) {
     this.template = template;
     this.context = context;
+    this.alienAccess = alienAccess;
   }
 
   @Override
@@ -35,7 +42,7 @@ public class ArbitratorForAlienAndExclusiveCharms implements ICharmGroupArbitrat
     List<ICharm> charms = new ArrayList<>();
     for (ICharm charm : allCharms) {
       boolean isExclusiveCharm = charm.hasAttribute(EXCLUSIVE_ATTRIBUTE);
-      if (!isExclusiveCharm) {
+      if (!isExclusiveCharm || alienAccess.isAlienAccessGranted(charm)) {
         charms.add(charm);
       }
       boolean isCharmForCharacterType = new CharmHasSameTypeAsCharacter(context).apply(charm);

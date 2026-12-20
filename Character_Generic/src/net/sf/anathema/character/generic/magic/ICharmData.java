@@ -22,6 +22,8 @@ public interface ICharmData extends IMagicData {
   Identified NO_STYLE_ATTRIBUTE = new Identifier("NoStyle");
   Identified NATIVE = new Identifier("Native");
   String FAVORED_CASTE_PREFIX = "FavoredCaste.";
+  /** Attribute (value = character type id) of a charm that opens the charms of that type to its owner. */
+  Identified GRANTS_ACCESS_ATTRIBUTE = new Identifier("GrantsAccess");
 
   ICharacterType getCharacterType();
 

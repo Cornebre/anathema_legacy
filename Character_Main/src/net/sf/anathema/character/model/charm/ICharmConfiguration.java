@@ -19,6 +19,11 @@ public interface ICharmConfiguration extends CharmFilterContainer, IExtendedChar
 
   ICharacterType[] getCharacterTypes(boolean includeAlienTypes);
 
+  /** Whether a learned charm of this character gives access to the (alien) charm. */
+  boolean isAlienAccessGranted(ICharm charm);
+
+  boolean hasGrantedAlienAccess();
+
   ICharmIdMap getCharmIdMap();
 
   String getCharmTrueName(String charmName);

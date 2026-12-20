@@ -117,6 +117,16 @@ public class DummyCharmConfiguration implements ICharmConfiguration {
   }
 
   @Override
+  public boolean isAlienAccessGranted(ICharm charm) {
+    return false;
+  }
+
+  @Override
+  public boolean hasGrantedAlienAccess() {
+    return false;
+  }
+
+  @Override
   public ILearningCharmGroup getGroup(String characterType, String groupName) {
     throw new NotYetImplementedException();
   }

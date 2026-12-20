@@ -12,6 +12,8 @@ import net.sf.anathema.character.generic.impl.magic.charm.MartialArtsCharmTree;
 import net.sf.anathema.character.generic.impl.template.magic.ICharmProvider;
 import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.ICharmData;
+import net.sf.anathema.character.generic.magic.charms.special.ISubeffect;
+import net.sf.anathema.character.generic.traits.IGenericTrait;
 import net.sf.anathema.character.generic.magic.charms.ICharmGroup;
 import net.sf.anathema.character.generic.magic.charms.ICharmIdMap;
 import net.sf.anathema.character.generic.magic.charms.ICharmTree;
@@ -90,7 +92,12 @@ public class CharmConfiguration implements ICharmConfiguration {
     this.characterTypes = characterTypes;
     List<ICharacterType> allCharacterTypes = new ArrayList<>();
     ICharmTemplate nativeCharmTemplate = getNativeCharmTemplate(registry);
-    this.arbitrator = new ArbitratorForAlienAndExclusiveCharms(nativeCharmTemplate, context);
+    this.arbitrator = new ArbitratorForAlienAndExclusiveCharms(nativeCharmTemplate, context, new ArbitratorForAlienAndExclusiveCharms.AlienAccess() {
+      @Override
+      public boolean isAlienAccessGranted(ICharm charm) {
+        return CharmConfiguration.this.isAlienAccessGranted(charm);
+      }
+    });
     this.martialArtsCharmTree = new MartialArtsCharmTree(nativeCharmTemplate);
     this.martialArtsGroups = createGroups(martialArtsCharmTree.getAllCharmGroups());
     initCharacterType(nativeCharmTemplate, getNativeCharacterType());
@@ -366,6 +373,53 @@ public class CharmConfiguration implements ICharmConfiguration {
   }
 
   @Override
+  public boolean isAlienAccessGranted(ICharm charm) {
+    return isAccessGranted(charm.getCharacterType(), charm);
+  }
+
+  private boolean isAccessGrantedToType(ICharacterType type) {
+    return isAccessGranted(type, null);
+  }
+
+  /** A learned charm opens a character type; if it is a multi-effect charm, only to the charms of the Yozi (or other trait) its learned effects name. */
+  private boolean isAccessGranted(ICharacterType type, ICharm charm) {
+    for (ICharm learned : getLearnedCharms(true)) {
+      if (!type.getId().equals(learned.getAttributeValue(ICharmData.GRANTS_ACCESS_ATTRIBUTE))) {
+        continue;
+      }
+      ISpecialCharmConfiguration special = getSpecialCharmConfiguration(learned);
+      if (!(special instanceof IMultipleEffectCharmConfiguration)) {
+        return true;
+      }
+      for (ISubeffect effect : ((IMultipleEffectCharmConfiguration) special).getEffects()) {
+        if (effect.isLearned() && (charm == null || hasPrerequisiteTrait(charm, effect.getId()))) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  private boolean hasPrerequisiteTrait(ICharm charm, String traitId) {
+    for (IGenericTrait prerequisite : charm.getPrerequisites()) {
+      if (prerequisite.getType().getId().equals(traitId)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  @Override
+  public boolean hasGrantedAlienAccess() {
+    for (ICharacterType type : types) {
+      if (!type.equals(getNativeCharacterType()) && isAccessGrantedToType(type)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  @Override
   public void unlearnAllAlienCharms() {
     for (ILearningCharmGroup[] groups : nonMartialArtsGroupsByType.values()) {
       for (ILearningCharmGroup group : groups) {
@@ -393,7 +447,14 @@ public class CharmConfiguration implements ICharmConfiguration {
   @Override
   public ICharacterType[] getCharacterTypes(boolean includeAlienTypes) {
     if (!includeAlienTypes) {
-      return new ICharacterType[]{getNativeCharacterType()};
+      List<ICharacterType> accessible = new ArrayList<>();
+      accessible.add(getNativeCharacterType());
+      for (ICharacterType type : types) {
+        if (!type.equals(getNativeCharacterType()) && isAccessGrantedToType(type)) {
+          accessible.add(type);
+        }
+      }
+      return accessible.toArray(new ICharacterType[accessible.size()]);
     }
     return types;
 
@@ -457,7 +518,7 @@ public class CharmConfiguration implements ICharmConfiguration {
   public final boolean isLearnable(ICharm charm) {
     if (isAlienCharm(charm)) {
       ICasteType casteType = context.getBasicCharacterContext().getCasteType();
-      if (!getCharmTemplateForCharacterType().isAllowedAlienCharms(casteType)) {
+      if (!getCharmTemplateForCharacterType().isAllowedAlienCharms(casteType) && !isAlienAccessGranted(charm)) {
         return false;
       }
       if (charm.hasAttribute(ICharmData.NATIVE)) {

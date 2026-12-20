@@ -39,6 +39,7 @@
           <charmtype type="Permanent" />
           <charmAttribute attribute="Avatar1" visualize="true" />
           <charmAttribute attribute="Mirror" visualize="true" />
+          <charmAttribute attribute="GrantsAccess" value="Abyssal" />
           <source source="GloriesUCS" />
      </charm>
      <charm id="Solar.PrimordialPrincipleEmulation" exalt="Solar" group="Occult">
@@ -52,7 +53,15 @@
           </cost>
           <duration duration="Permanent" />
           <charmtype type="Permanent" />
-          <repurchases limit="10" />
+          <charmAttribute attribute="GrantsAccess" value="Infernal" />
+          <subeffects bpCost="4">
+               <subeffect name="Malfeas" />
+               <subeffect name="Cecelyne" />
+               <subeffect name="SheWhoLivesInHerName" />
+               <subeffect name="Adorjan" />
+               <subeffect name="EbonDragon" />
+               <subeffect name="Kimbery" />
+          </subeffects>
           <source source="GloriesUCS" />
      </charm>
 </charmlist>

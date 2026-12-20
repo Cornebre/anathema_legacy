@@ -41,3 +41,6 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 
 ## Charm repurchases
 - `<repurchases limitingTrait="X"/>` or `limit="n"` makes a charm multi-purchasable; add `extraXp="n"` for a flat experience cost per purchase after the first (default: full charm cost each time).
+
+## Cross-type charm access
+- `<charmAttribute attribute="GrantsAccess" value="<CharacterTypeId>"/>` on a charm opens that type's charms to a character who knows it (like the Eclipse caste). If the charm is a `<subeffects>` charm, only charms whose prerequisites include a trait named like a learned sub-effect (e.g. a Yozi) open.
