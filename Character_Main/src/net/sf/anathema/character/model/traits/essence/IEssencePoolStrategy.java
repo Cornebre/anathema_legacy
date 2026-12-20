@@ -23,6 +23,8 @@ public interface IEssencePoolStrategy {
 
   int getOverdrivePool();
 
+  int getOverdrivePersonalPool();
+
   IdentifiedInteger[] getComplexPools();
 
   int getAttunementExpenditures();

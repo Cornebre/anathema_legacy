@@ -18,6 +18,8 @@ public interface IExtendedCharmData extends ICharmData {
   Identified MANDATE_ATTRIBUTE = new Identifier("Mandate");
   Identified OBVIOUS_ATTRIBUTE = new Identifier("Obvious");
   Identified OVERDRIVE_ATTRIBUTE = new Identifier("Overdrive");
+  /*Same as Overdrive, but the motes belong to the personal pool.*/
+  Identified OVERDRIVE_PERSONAL_ATTRIBUTE = new Identifier("OverdrivePersonal");
   Identified POISON_ATTRIBUTE = new Identifier("Poison");
   Identified SERVITUDE_ATTRIBUTE = new Identifier("Servitude");
   Identified SHAPING_ATTRIBUTE = new Identifier("Shaping");

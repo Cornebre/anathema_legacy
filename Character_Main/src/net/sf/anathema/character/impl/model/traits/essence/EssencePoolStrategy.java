@@ -18,6 +18,7 @@ import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.character.generic.traits.types.VirtueType;
 import net.sf.anathema.character.model.traits.essence.IEssencePoolStrategy;
 import net.sf.anathema.lib.control.IChangeListener;
+import net.sf.anathema.lib.util.Identified;
 import net.sf.anathema.lib.util.IdentifiedInteger;
 import org.jmock.example.announcer.Announcer;
 
@@ -131,11 +132,20 @@ public class EssencePoolStrategy implements IEssencePoolStrategy {
 
   @Override
   public int getOverdrivePool() {
+    return getOverdrive(IExtendedCharmData.OVERDRIVE_ATTRIBUTE);
+  }
+
+  @Override
+  public int getOverdrivePersonalPool() {
+    return getOverdrive(IExtendedCharmData.OVERDRIVE_PERSONAL_ATTRIBUTE);
+  }
+
+  private int getOverdrive(Identified attribute) {
     int overdrive = 0;
     for (ICharm charm : charmConfiguration.getLearnedCharms()) {
-      if (charm.hasAttribute(IExtendedCharmData.OVERDRIVE_ATTRIBUTE)) {
+      if (charm.hasAttribute(attribute)) {
         int pool = 10;
-        String value = charm.getAttributeValue(IExtendedCharmData.OVERDRIVE_ATTRIBUTE);
+        String value = charm.getAttributeValue(attribute);
         if (value != null) {
           try {
             pool = Integer.valueOf(value);

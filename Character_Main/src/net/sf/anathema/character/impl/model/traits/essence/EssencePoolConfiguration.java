@@ -31,7 +31,7 @@ public class EssencePoolConfiguration implements IEssencePoolConfiguration {
     Preconditions.checkArgument(isEssenceUser());
     int standard = poolStrategy.getStandardPersonalPool();
     int extension = poolStrategy.getExtendedPersonalPool() - standard;
-    return standard + formatConditionalPools(extension, 0);
+    return standard + formatConditionalPools(extension, poolStrategy.getOverdrivePersonalPool());
   }
 
   @Override
