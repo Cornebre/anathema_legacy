@@ -19,6 +19,7 @@ import net.sf.anathema.character.library.trait.favorable.IFavorableStateChangedL
 import net.sf.anathema.lib.control.IChangeListener;
 import net.sf.anathema.lib.control.IIntValueChangedListener;
 
+import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -72,7 +73,14 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
           synchroniseMajorGraces();
         }
       });
-      grace.addCurrentValueListener(resync);
+      // A direct edit of a Major Grace is undone after the edit has been fully processed; undoing it
+      // while the edit is still being announced would make view and trait overwrite each other forever.
+      grace.addCurrentValueListener(new IIntValueChangedListener() {
+        @Override
+        public void valueChanged(int newValue) {
+          synchroniseLater();
+        }
+      });
       IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
       linked.addCreationPointListener(resync);
       linked.addCurrentValueListener(resync);
@@ -84,6 +92,21 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   }
 
   private boolean synchronising = false;
+  private boolean synchronisationPending = false;
+
+  private void synchroniseLater() {
+    if (synchronising || synchronisationPending) {
+      return;
+    }
+    synchronisationPending = true;
+    SwingUtilities.invokeLater(new Runnable() {
+      @Override
+      public void run() {
+        synchronisationPending = false;
+        synchroniseMajorGraces();
+      }
+    });
+  }
 
   private void synchroniseMajorGraces() {
     if (synchronising) {
