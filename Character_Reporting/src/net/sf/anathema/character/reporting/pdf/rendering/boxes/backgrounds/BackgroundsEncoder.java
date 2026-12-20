@@ -1,5 +1,8 @@
 package net.sf.anathema.character.reporting.pdf.rendering.boxes.backgrounds;
 
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterOptions;
 import com.itextpdf.text.DocumentException;
 import net.sf.anathema.character.generic.backgrounds.IBackgroundInfo;
 import net.sf.anathema.character.generic.framework.configuration.AnathemaCharacterPreferences;
@@ -15,7 +18,6 @@ import net.sf.anathema.lib.resources.Resources;
 import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.LINE_HEIGHT;
 
 public class BackgroundsEncoder implements ContentEncoder {
-  public static final int Maximum_Number_Of_Background_Dots = 6;
   // TODO: Give this and PdfIntimacyEncoder a common base class, which may be more broadly useful.
 
   private final Resources resources;
@@ -29,6 +31,7 @@ public class BackgroundsEncoder implements ContentEncoder {
   @Override
   public void encode(SheetGraphics graphics, ReportSession reportSession, Bounds bounds) throws DocumentException {
     float yPosition = bounds.getMaxY() - LINE_HEIGHT;
+    int maximumDots = getMaximumDots(reportSession);
     boolean printZeroBackgrounds = AnathemaCharacterPreferences.getDefaultPreferences().printZeroBackgrounds();
     for (IGenericTrait background : reportSession.getCharacter().getBackgrounds()) {
       if (yPosition < bounds.getMinY()) {
@@ -40,10 +43,16 @@ public class BackgroundsEncoder implements ContentEncoder {
       String backgroundName = getBackgroundName((IBackgroundInfo) background);
       Position position = new Position(bounds.x, yPosition);
       int value = background.getCurrentValue();
-      traitEncoder.encodeWithText(graphics, backgroundName, position, bounds.width, value, Maximum_Number_Of_Background_Dots);
+      traitEncoder.encodeWithText(graphics, backgroundName, position, bounds.width, value, maximumDots);
       yPosition -= LINE_HEIGHT;
     }
-    encodeEmptyLines(graphics, bounds, yPosition);
+    encodeEmptyLines(graphics, bounds, yPosition, maximumDots);
+  }
+
+  private int getMaximumDots(ReportSession reportSession) {
+    IAdditionalModel model = reportSession.getCharacter().getAdditionalModel(CharacterOptions.TEMPLATE_ID);
+    int maximum = model instanceof ICharacterOptions ? ((ICharacterOptions) model).getMaximumBackgroundLevel() : ICharacterOptions.DEFAULT_MAXIMUM_BACKGROUND_LEVEL;
+    return Math.max(maximum, 1);
   }
 
   private String getBackgroundName(IBackgroundInfo background) {
@@ -52,10 +61,10 @@ public class BackgroundsEncoder implements ContentEncoder {
     return backgroundName + (description != null ? " (" + description + ")" : "");
   }
 
-  private void encodeEmptyLines(SheetGraphics graphics, Bounds bounds, float yPosition) {
+  private void encodeEmptyLines(SheetGraphics graphics, Bounds bounds, float yPosition, int maximumDots) {
     while (yPosition > bounds.getMinY()) {
       Position position = new Position(bounds.x, yPosition);
-      traitEncoder.encodeWithLine(graphics, position, bounds.width, 0, Maximum_Number_Of_Background_Dots);
+      traitEncoder.encodeWithLine(graphics, position, bounds.width, 0, maximumDots);
       yPosition -= LINE_HEIGHT;
     }
   }
