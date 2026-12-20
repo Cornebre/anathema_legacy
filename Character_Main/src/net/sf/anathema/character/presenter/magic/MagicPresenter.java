@@ -1,9 +1,11 @@
 package net.sf.anathema.character.presenter.magic;
 
+import com.google.common.base.Predicate;
 import com.google.common.collect.Iterables;
 import net.sf.anathema.character.generic.framework.CharacterGenericsExtractor;
 import net.sf.anathema.character.generic.framework.ICharacterGenerics;
 import net.sf.anathema.character.generic.framework.magic.view.CharmDescriptionProviderExtractor;
+import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.description.MagicDescriptionProvider;
 import net.sf.anathema.character.generic.template.ICharacterTemplate;
 import net.sf.anathema.character.generic.template.ITemplateRegistry;
@@ -18,6 +20,7 @@ import net.sf.anathema.character.presenter.magic.detail.MagicDetailPresenter;
 import net.sf.anathema.character.presenter.magic.detail.MagicDetailPresenterFactory;
 import net.sf.anathema.character.presenter.magic.detail.NullMagicDetailPresenter;
 import net.sf.anathema.character.presenter.magic.detail.RegisteredMagicDetailPresenterFactory;
+import net.sf.anathema.character.presenter.magic.spells.KnownCharmTabVisibility;
 import net.sf.anathema.character.presenter.magic.spells.SpellContentPresenter;
 import net.sf.anathema.character.view.magic.IMagicViewFactory;
 import net.sf.anathema.charmtree.presenter.view.CharmDisplayPropertiesMap;
@@ -53,13 +56,28 @@ public class MagicPresenter implements IContentPresenter {
   }
 
   private void addSpellPresenter(ICharacter character, IMagicViewFactory factory, Resources resources) {
-    ISpellMagicTemplate spellMagic = character.getCharacterTemplate().getMagicTemplate().getSpellMagic();
+    final ISpellMagicTemplate spellMagic = character.getCharacterTemplate().getMagicTemplate().getSpellMagic();
     if (spellMagic.canLearnSorcery()) {
-      subPresenters.add(SpellContentPresenter.ForSorcery(createMagicDetailPresenter(), character, resources, factory, getMagicDescriptionProvider()));
+      MagicAndDetailPresenter sorcery =
+              SpellContentPresenter.ForSorcery(createMagicDetailPresenter(), character, resources, factory, getMagicDescriptionProvider());
+      sorcery.setTabVisibility(new KnownCharmTabVisibility(character, new Predicate<ICharm[]>() {
+        @Override
+        public boolean apply(ICharm[] knownCharms) {
+          return spellMagic.knowsSorcery(knownCharms);
+        }
+      }));
+      subPresenters.add(sorcery);
     }
     if (spellMagic.canLearnNecromancy()) {
-      subPresenters
-              .add(SpellContentPresenter.ForNecromancy(createMagicDetailPresenter(), character, resources, factory, getMagicDescriptionProvider()));
+      MagicAndDetailPresenter necromancy =
+              SpellContentPresenter.ForNecromancy(createMagicDetailPresenter(), character, resources, factory, getMagicDescriptionProvider());
+      necromancy.setTabVisibility(new KnownCharmTabVisibility(character, new Predicate<ICharm[]>() {
+        @Override
+        public boolean apply(ICharm[] knownCharms) {
+          return spellMagic.knowsNecromancy(knownCharms);
+        }
+      }));
+      subPresenters.add(necromancy);
     }
   }
 
