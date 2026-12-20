@@ -42,21 +42,19 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
                 options.setMaximumBackgroundLevel(value);
               }
             }));
-    final JCheckBox graces = new JCheckBox(resources.getString("Options.GracesEnabled"), options.isGracesEnabled());
-    graces.addActionListener(new java.awt.event.ActionListener() {
+    addCheckBox(leftColumn, 2, resources.getString("Options.GracesEnabled"), options.isGracesEnabled(), new BooleanConsumer() {
       @Override
-      public void actionPerformed(java.awt.event.ActionEvent event) {
-        options.setGracesEnabled(graces.isSelected());
+      public void accept(boolean value) {
+        options.setGracesEnabled(value);
       }
     });
-    GridBagConstraints gracesConstraints = new GridBagConstraints();
-    gracesConstraints.gridx = 0;
-    gracesConstraints.gridy = 2;
-    gracesConstraints.gridwidth = 2;
-    gracesConstraints.insets = new Insets(8, 8, 0, 8);
-    gracesConstraints.anchor = GridBagConstraints.WEST;
-    leftColumn.add(graces, gracesConstraints);
-    addFiller(leftColumn, 3);
+    addCheckBox(leftColumn, 3, resources.getString("Options.MajorGraceLocked"), options.isMajorGraceLocked(), new BooleanConsumer() {
+      @Override
+      public void accept(boolean value) {
+        options.setMajorGraceLocked(value);
+      }
+    });
+    addFiller(leftColumn, 4);
     addFiller(rightColumn, 0);
     final JPanel panel = new JPanel(new GridLayout(1, 2));
     panel.add(leftColumn);
@@ -67,6 +65,23 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
         return panel;
       }
     };
+  }
+
+  private void addCheckBox(JPanel panel, int row, String label, boolean selected, final BooleanConsumer consumer) {
+    final JCheckBox box = new JCheckBox(label, selected);
+    box.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent event) {
+        consumer.accept(box.isSelected());
+      }
+    });
+    GridBagConstraints constraints = new GridBagConstraints();
+    constraints.gridx = 0;
+    constraints.gridy = row;
+    constraints.gridwidth = 2;
+    constraints.insets = new Insets(8, 8, 0, 8);
+    constraints.anchor = GridBagConstraints.WEST;
+    panel.add(box, constraints);
   }
 
   private void addFiller(JPanel panel, int row) {
@@ -103,6 +118,10 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
       }
     });
     return spinner;
+  }
+
+  private interface BooleanConsumer {
+    void accept(boolean value);
   }
 
   private interface IntConsumer {

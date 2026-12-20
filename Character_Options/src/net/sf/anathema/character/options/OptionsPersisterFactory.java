@@ -12,6 +12,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
   private static final String ATTRIB_MAX_OVERDRIVE = "maximumOverdrive";
   private static final String ATTRIB_MAX_BACKGROUND = "maximumBackgroundLevel";
   private static final String ATTRIB_GRACES = "gracesEnabled";
+  private static final String ATTRIB_GRACE_LOCK = "majorGraceLocked";
 
   @Override
   public IAdditionalPersister createPersister(IMessaging messaging) {
@@ -23,6 +24,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         element.addAttribute(ATTRIB_MAX_OVERDRIVE, String.valueOf(options.getMaximumOverdrive()));
         element.addAttribute(ATTRIB_MAX_BACKGROUND, String.valueOf(options.getMaximumBackgroundLevel()));
         element.addAttribute(ATTRIB_GRACES, String.valueOf(options.isGracesEnabled()));
+        element.addAttribute(ATTRIB_GRACE_LOCK, String.valueOf(options.isMajorGraceLocked()));
       }
 
       @Override
@@ -35,6 +37,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         options.setMaximumOverdrive(read(element, ATTRIB_MAX_OVERDRIVE, options.getMaximumOverdrive()));
         options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
         options.setGracesEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_GRACES)));
+        String locked = element.attributeValue(ATTRIB_GRACE_LOCK);
+        options.setMajorGraceLocked(locked == null ? options.isMajorGraceLocked() : Boolean.parseBoolean(locked));
       }
 
       private int read(Element element, String attribute, int fallback) {

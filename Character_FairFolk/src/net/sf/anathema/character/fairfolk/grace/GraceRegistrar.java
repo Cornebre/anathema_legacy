@@ -62,28 +62,9 @@ public class GraceRegistrar implements TraitRegistrar {
     for (final GraceType grace : GraceLinks.PURCHASABLE) {
       final IFavorableTrait graceTrait = configuration.getFavorableTrait(grace);
       listening.addTraitListening(graceTrait);
-      final ITraitType linked = GraceLinks.linkedTrait(grace);
-      final IFavorableTrait linkedTrait = configuration.getFavorableTrait(linked);
-      final Runnable sync = new Runnable() {
-        @Override
-        public void run() {
-          synchronize(grace, graceTrait, linkedTrait);
-        }
-      };
-      if (fairFolk) {
-        linkedTrait.addCreationPointListener(new IIntValueChangedListener() {
-          @Override
-          public void valueChanged(int newValue) {
-            sync.run();
-          }
-        });
-      }
       graceTrait.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
         @Override
         public void favorableStateChanged(FavorableState state) {
-          if (fairFolk) {
-            sync.run();
-          }
           listening.fireCharacterChanged();
         }
       });
@@ -107,16 +88,6 @@ public class GraceRegistrar implements TraitRegistrar {
     int value = CreationBornHeart.forEssence(essence);
     heart.setCreationValue(value);
     heart.setExperiencedValue(value);
-  }
-
-  private void synchronize(GraceType grace, IFavorableTrait graceTrait, IFavorableTrait linkedTrait) {
-    IDefaultTrait modifiable = (IDefaultTrait) graceTrait;
-    int linkedValue = ((IDefaultTrait) linkedTrait).getCreationValue();
-    if (graceTrait.getFavorization().isFavored()) {
-      modifiable.setCreationValue(linkedValue);
-    } else if (modifiable.getCreationValue() > linkedValue) {
-      modifiable.setCreationValue(linkedValue);
-    }
   }
 
   private boolean isFairFolk(ICharacterTemplate template) {

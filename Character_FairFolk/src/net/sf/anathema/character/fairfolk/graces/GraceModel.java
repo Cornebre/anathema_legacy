@@ -13,7 +13,11 @@ import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
+import net.sf.anathema.character.library.trait.visitor.IDefaultTrait;
+import net.sf.anathema.character.library.trait.favorable.FavorableState;
+import net.sf.anathema.character.library.trait.favorable.IFavorableStateChangedListener;
 import net.sf.anathema.lib.control.IChangeListener;
+import net.sf.anathema.lib.control.IIntValueChangedListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +51,66 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
     boolean noble = fairFolk && !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
     this.majorGraceCount = noble ? 2 : 1;
+    if (fairFolk) {
+      initMajorGraceSynchronisation();
+    }
+  }
+
+  /** A Major Grace equals the Virtue it is tied to; always with the lock option, otherwise only while creating. */
+  private void initMajorGraceSynchronisation() {
+    final IIntValueChangedListener resync = new IIntValueChangedListener() {
+      @Override
+      public void valueChanged(int newValue) {
+        synchroniseMajorGraces();
+      }
+    };
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      IFavorableDefaultTrait grace = getGrace(type);
+      grace.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
+        @Override
+        public void favorableStateChanged(FavorableState state) {
+          synchroniseMajorGraces();
+        }
+      });
+      grace.addCurrentValueListener(resync);
+      IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
+      linked.addCreationPointListener(resync);
+      linked.addCurrentValueListener(resync);
+    }
+  }
+
+  private boolean isLocked() {
+    return fairFolk && CharacterOptions.majorGraceLocked(context);
+  }
+
+  private boolean synchronising = false;
+
+  private void synchroniseMajorGraces() {
+    if (synchronising) {
+      return;
+    }
+    synchronising = true;
+    try {
+      boolean locked = isLocked();
+      boolean experienced = context.getBasicCharacterContext().isExperienced();
+      for (GraceType type : GraceLinks.PURCHASABLE) {
+        IFavorableDefaultTrait grace = getGrace(type);
+        IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
+        boolean major = grace.getFavorization().isFavored();
+        if (major && (locked || !experienced)) {
+          if (grace.getCreationValue() != linked.getCreationValue()) {
+            grace.setCreationValue(linked.getCreationValue());
+          }
+          if (locked && grace.getExperiencedValue() != linked.getExperiencedValue()) {
+            grace.setExperiencedValue(linked.getExperiencedValue());
+          }
+        } else if (grace.getCreationValue() > linked.getCreationValue()) {
+          grace.setCreationValue(linked.getCreationValue());
+        }
+      }
+    } finally {
+      synchronising = false;
+    }
   }
 
   @Override
@@ -98,6 +162,10 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public void addChangeListener(IChangeListener listener) {
     visibilityListeners.add(listener);
+    listenToOptions();
+  }
+
+  private void listenToOptions() {
     if (!optionsListening) {
       IAdditionalModel options = CharacterOptions.model(context);
       if (options != null) {
@@ -105,6 +173,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         options.addChangeListener(new IChangeListener() {
           @Override
           public void changeOccurred() {
+            synchroniseMajorGraces();
             for (IChangeListener visibilityListener : new ArrayList<>(visibilityListeners)) {
               visibilityListener.changeOccurred();
             }
@@ -116,6 +185,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public boolean isTabVisible() {
+    listenToOptions();
     return fairFolk || CharacterOptions.gracesEnabled(context);
   }
 
@@ -162,6 +232,9 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         int cost = 0;
         for (GraceType type : GraceLinks.PURCHASABLE) {
           IFavorableDefaultTrait grace = getGrace(type);
+          if (grace.getFavorization().isFavored() && isLocked()) {
+            continue; //raised through the Virtue
+          }
           int multiplier = grace.getFavorization().isFavored() ? MAJOR_GRACE_XP_MULTIPLIER : MINOR_GRACE_XP_MULTIPLIER;
           for (int rating = grace.getCreationValue(); rating < grace.getCurrentValue(); rating++) {
             cost += Math.max(rating, 1) * multiplier;

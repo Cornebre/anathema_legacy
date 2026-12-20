@@ -24,6 +24,11 @@ public final class CharacterOptions {
     return options != null && options.isGracesEnabled();
   }
 
+  public static boolean majorGraceLocked(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    return options == null ? ICharacterOptions.DEFAULT_MAJOR_GRACE_LOCKED : options.isMajorGraceLocked();
+  }
+
   /** @return the options model, or null if the character has none. */
   public static IAdditionalModel model(ICharacterModelContext context) {
     return context.getAdditionalModel(TEMPLATE_ID);

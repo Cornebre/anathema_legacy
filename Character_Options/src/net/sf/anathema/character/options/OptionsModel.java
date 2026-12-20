@@ -13,6 +13,7 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private int maximumOverdrive = DEFAULT_MAXIMUM_OVERDRIVE;
   private int maximumBackgroundLevel = DEFAULT_MAXIMUM_BACKGROUND_LEVEL;
   private boolean gracesEnabled = false;
+  private boolean majorGraceLocked = DEFAULT_MAJOR_GRACE_LOCKED;
 
   @Override
   public String getTemplateId() {
@@ -56,6 +57,18 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   public void setGracesEnabled(boolean value) {
     if (value != gracesEnabled) {
       gracesEnabled = value;
+      fireChange();
+    }
+  }
+
+  @Override
+  public boolean isMajorGraceLocked() {
+    return majorGraceLocked;
+  }
+
+  public void setMajorGraceLocked(boolean value) {
+    if (value != majorGraceLocked) {
+      majorGraceLocked = value;
       fireChange();
     }
   }
