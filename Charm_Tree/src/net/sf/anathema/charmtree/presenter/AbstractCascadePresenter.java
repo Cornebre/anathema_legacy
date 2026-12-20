@@ -191,19 +191,32 @@ public abstract class AbstractCascadePresenter implements ICascadeSelectionPrese
   }
 
   private void handleTypeSelectionChange(Identified cascadeType) {
+    if (fillCharmGroups(cascadeType)) {
+      specialCharmPresenter.showSpecialViews();
+    }
+  }
+
+  /** Re-reads the groups of the selected type, e.g. after the charms that may be shown have changed. */
+  protected void refreshCharmGroups() {
+    if (currentType != null) {
+      fillCharmGroups(currentType);
+    }
+  }
+
+  private boolean fillCharmGroups(Identified cascadeType) {
     if (cascadeType == null) {
       view.fillCharmGroupBox(new Identified[0]);
-      return;
+      return false;
     }
     GroupCharmTree charmTree = getCharmTree(cascadeType);
     if (charmTree == null) {
       view.fillCharmGroupBox(new Identified[0]);
-      return;
+      return false;
     }
     ICharmGroup[] allCharmGroups = charmTree.getAllCharmGroups();
     ICharmGroup[] sortedCharmGroups = sortCharmGroups(allCharmGroups);
     view.fillCharmGroupBox(sortedCharmGroups);
-    specialCharmPresenter.showSpecialViews();
+    return true;
   }
 
   protected abstract GroupCharmTree getCharmTree(Identified type);

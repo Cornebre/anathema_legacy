@@ -63,26 +63,30 @@ public abstract class AbstractCascadeSelectionView implements ICascadeSelectionV
 
   @Override
   public void fillCharmGroupBox(Identified[] charmGroups) {
-    groupComboBox.setObjects(charmGroups);
+    updateEntries(groupComboBox, charmGroups);
   }
 
   @Override
   public void fillCharmTypeBox(Identified[] charmGroups) {
-    Identified selected = typeComboBox.getSelectedObject();
-    if (selected == null || !containsId(charmGroups, selected.getId())) {
-      typeComboBox.setObjects(charmGroups);
+    updateEntries(typeComboBox, charmGroups);
+  }
+
+  /** Keeps a still-valid selection untouched, otherwise the displayed tree is reloaded and loses its position. */
+  private void updateEntries(IChangeableJComboBox<Identified> comboBox, Identified[] entries) {
+    Identified selected = comboBox.getSelectedObject();
+    if (selected == null || !containsId(entries, selected.getId())) {
+      comboBox.setObjects(entries);
       return;
     }
-    //Keep the selected type untouched, otherwise the displayed tree is reloaded and loses its position.
-    MutableComboBoxModel model = (MutableComboBoxModel) typeComboBox.getComponent().getModel();
+    MutableComboBoxModel model = (MutableComboBoxModel) comboBox.getComponent().getModel();
     for (int index = model.getSize() - 1; index >= 0; index--) {
-      if (!containsId(charmGroups, ((Identified) model.getElementAt(index)).getId())) {
+      if (!containsId(entries, ((Identified) model.getElementAt(index)).getId())) {
         model.removeElementAt(index);
       }
     }
-    for (int index = 0; index < charmGroups.length; index++) {
-      if (!containsId(model, charmGroups[index].getId())) {
-        model.insertElementAt(charmGroups[index], Math.min(index, model.getSize()));
+    for (int index = 0; index < entries.length; index++) {
+      if (!containsId(model, entries[index].getId())) {
+        model.insertElementAt(entries[index], Math.min(index, model.getSize()));
       }
     }
   }

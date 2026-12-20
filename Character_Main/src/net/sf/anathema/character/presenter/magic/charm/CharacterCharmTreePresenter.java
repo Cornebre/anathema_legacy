@@ -66,6 +66,7 @@ public class CharacterCharmTreePresenter extends AbstractCascadePresenter implem
         String signature = charmConfiguration.getAlienAccessSignature();
         if (!signature.equals(lastSignature[0])) {
           lastSignature[0] = signature;
+          refreshCharmGroups();
           if (listener.hasGroupSelected()) {
             listener.reselect();
           }
