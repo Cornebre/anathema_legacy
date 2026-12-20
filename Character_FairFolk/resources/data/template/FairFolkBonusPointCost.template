@@ -1,0 +1,35 @@
+<bonusPointCost uses="RevisedDefaultBonusPointCost.template">
+  <abilities>
+    <maximumFreeAbilityRank rank="3" />
+    <generalAbility>
+      <fixedCost cost="2" />
+    </generalAbility>
+    <favoredAbility>
+      <fixedCost cost="1" />
+    </favoredAbility>
+    <specialties>
+      <generalDotsPerPoint dots="1" />
+      <favoredDotsPerPoint dots="1" />
+    </specialties>
+  </abilities>
+  <advantages>
+    <virtues>
+      <fixedCost cost="1" />
+      <maximumFreeVirtueRank rank="5"/>
+    </virtues>
+    <willpower>
+      <fixedCost cost="1" />
+    </willpower>
+    <essence>
+      <fixedCost cost="10" />
+    </essence>
+  </advantages>
+  <charms>
+    <generalCharms>
+      <fixedCost cost="7" />
+    </generalCharms>
+    <favoredCharms>
+      <fixedCost cost="7" />
+    </favoredCharms>
+  </charms>
+</bonusPointCost>

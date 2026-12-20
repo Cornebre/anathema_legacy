@@ -1,0 +1,52 @@
+package net.sf.anathema.character.fairfolk;
+
+import net.sf.anathema.character.fairfolk.graces.GraceModelFactory;
+import net.sf.anathema.character.fairfolk.graces.GracePersisterFactory;
+import net.sf.anathema.character.fairfolk.graces.GraceTemplate;
+import net.sf.anathema.character.fairfolk.graces.GraceViewFactory;
+import net.sf.anathema.character.generic.backgrounds.IBackgroundTemplate;
+import net.sf.anathema.character.generic.framework.additionaltemplate.IAdditionalViewFactory;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.IAdditionalModelFactory;
+import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersisterFactory;
+import net.sf.anathema.lib.registry.IRegistry;
+import net.sf.anathema.character.generic.framework.ICharacterGenerics;
+import net.sf.anathema.character.generic.framework.module.CharacterModule;
+import net.sf.anathema.character.generic.framework.module.CharacterTypeModule;
+import net.sf.anathema.character.generic.impl.backgrounds.CharacterTypeBackgroundTemplate;
+import net.sf.anathema.character.generic.type.ICharacterType;
+import net.sf.anathema.lib.registry.IIdentificateRegistry;
+
+@CharacterModule
+public class FairFolkCharacterModule extends CharacterTypeModule {
+  public static final ICharacterType type = new FairFolkCharacterType();
+  public static final String BACKGROUND_ID_BIRTH = "RakshaBirth";
+  public static final String BACKGROUND_ID_FREEHOLD = "Freehold";
+  public static final String BACKGROUND_ID_GOSSAMER = "Gossamer";
+  public static final String BACKGROUND_ID_RETINUE = "RakshaRetinue";
+  public static final String BACKGROUND_ID_STYLE = "RakshaStyle";
+
+  @Override
+  public void addAdditionalTemplateData(ICharacterGenerics characterGenerics) {
+    IRegistry<String, IAdditionalModelFactory> models = characterGenerics.getAdditionalModelFactoryRegistry();
+    IRegistry<String, IAdditionalViewFactory> views = characterGenerics.getAdditionalViewFactoryRegistry();
+    IRegistry<String, IAdditionalPersisterFactory> persisters = characterGenerics.getAdditonalPersisterFactoryRegistry();
+    models.register(GraceTemplate.ID, new GraceModelFactory());
+    views.register(GraceTemplate.ID, new GraceViewFactory());
+    persisters.register(GraceTemplate.ID, new GracePersisterFactory());
+  }
+
+  @Override
+  public void addBackgroundTemplates(ICharacterGenerics generics) {
+    IIdentificateRegistry<IBackgroundTemplate> registry = generics.getBackgroundRegistry();
+    registry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_BIRTH, type));
+    registry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_FREEHOLD, type));
+    registry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_GOSSAMER, type));
+    registry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_RETINUE, type));
+    registry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_STYLE, type));
+  }
+
+  @Override
+  protected ICharacterType getType() {
+    return type;
+  }
+}

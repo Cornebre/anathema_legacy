@@ -1,0 +1,154 @@
+package net.sf.anathema.character.fairfolk.graces;
+
+import net.sf.anathema.character.fairfolk.grace.GraceLinks;
+import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
+import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModelBonusPointCalculator;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModelExperienceCalculator;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
+import net.sf.anathema.character.generic.traits.ITraitType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
+import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
+import net.sf.anathema.lib.control.IChangeListener;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel {
+
+  private static final int MINOR_GRACE_BONUS_COST = 5;
+  private static final int MAJOR_GRACE_XP_MULTIPLIER = 3;
+  private static final int MINOR_GRACE_XP_MULTIPLIER = 6;
+
+  private final ICharacterModelContext context;
+  private final GraceTemplate template;
+  private final IFavorableDefaultTrait[] allGraces;
+  private final int majorGraceCount;
+
+  public GraceModel(GraceTemplate template, ICharacterModelContext context) {
+    this.template = template;
+    this.context = context;
+    List<IFavorableDefaultTrait> graces = new ArrayList<>();
+    for (GraceType type : GraceType.values()) {
+      graces.add((IFavorableDefaultTrait) context.getTraitCollection().getTrait(type));
+    }
+    this.allGraces = graces.toArray(new IFavorableDefaultTrait[graces.size()]);
+    String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
+    boolean noble = !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
+    this.majorGraceCount = noble ? 2 : 1;
+  }
+
+  @Override
+  public String getTemplateId() {
+    return template.getId();
+  }
+
+  @Override
+  public AdditionalModelType getAdditionalModelType() {
+    return AdditionalModelType.Advantages;
+  }
+
+  @Override
+  public IFavorableDefaultTrait[] getAllGraces() {
+    return allGraces;
+  }
+
+  @Override
+  public ICharacterModelContext getContext() {
+    return context;
+  }
+
+  @Override
+  public int getMajorGraceCount() {
+    return majorGraceCount;
+  }
+
+  @Override
+  public int getChosenMajorGraces() {
+    int count = 0;
+    for (IFavorableDefaultTrait grace : allGraces) {
+      if (grace.getFavorization().isFavored()) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  @Override
+  public boolean isMajorGrace(ITraitType grace) {
+    return getGrace(grace).getFavorization().isFavored();
+  }
+
+  @Override
+  public void setMajorGrace(ITraitType grace, boolean major) {
+    getGrace(grace).getFavorization().setFavored(major);
+  }
+
+  @Override
+  public void addChangeListener(IChangeListener listener) {
+    // Costs are read on demand from the traits; nothing to track here.
+  }
+
+  @Override
+  public IAdditionalModelBonusPointCalculator getBonusPointCalculator() {
+    return new IAdditionalModelBonusPointCalculator() {
+      @Override
+      public void recalculate() {
+      }
+
+      @Override
+      public int getBonusPointCost() {
+        int cost = 0;
+        for (GraceType type : GraceLinks.PURCHASABLE) {
+          IFavorableDefaultTrait grace = getGrace(type);
+          if (grace.getFavorization().isFavored()) {
+            continue; //a Major Grace equals the Virtue it is tied to
+          }
+          int start = type == GraceType.Way ? 0 : 1;
+          cost += Math.max(0, grace.getCreationValue() - start) * MINOR_GRACE_BONUS_COST;
+        }
+        return cost;
+      }
+
+      @Override
+      public int getBonusPointsGranted() {
+        return 0;
+      }
+    };
+  }
+
+  @Override
+  public IAdditionalModelExperienceCalculator getExperienceCalculator() {
+    return new IAdditionalModelExperienceCalculator() {
+      @Override
+      public int calculateCost() {
+        if (!context.getBasicCharacterContext().isExperienced()) {
+          return 0;
+        }
+        int cost = 0;
+        for (GraceType type : GraceLinks.PURCHASABLE) {
+          IFavorableDefaultTrait grace = getGrace(type);
+          int multiplier = grace.getFavorization().isFavored() ? MAJOR_GRACE_XP_MULTIPLIER : MINOR_GRACE_XP_MULTIPLIER;
+          for (int rating = grace.getCreationValue(); rating < grace.getCurrentValue(); rating++) {
+            cost += Math.max(rating, 1) * multiplier;
+          }
+        }
+        return cost;
+      }
+
+      @Override
+      public int calculateGain() {
+        return 0;
+      }
+    };
+  }
+
+  private IFavorableDefaultTrait getGrace(ITraitType type) {
+    for (IFavorableDefaultTrait grace : allGraces) {
+      if (grace.getType().equals(type)) {
+        return grace;
+      }
+    }
+    throw new IllegalArgumentException("Unknown grace: " + type.getId());
+  }
+}

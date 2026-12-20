@@ -1,0 +1,18 @@
+<experiencePointCost uses="experience/DefaultExperienceCost.template">
+  <abilities>
+    <generalCosts>
+      <currentRating multiplier="3" initialCosts="3"/>
+    </generalCosts>
+    <favoredCosts>
+      <currentRating multiplier="2" initialCosts="2"/>
+    </favoredCosts>
+    <specialties>
+      <fixedCost cost="5" />
+    </specialties>
+  </abilities>
+  <magic>
+    <charms favored="6" general="6">
+    	<highLevelMartialArts favored="6" general="6"/>
+    </charms>
+  </magic>
+</experiencePointCost>

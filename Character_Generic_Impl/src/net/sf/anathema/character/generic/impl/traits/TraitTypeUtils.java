@@ -3,6 +3,7 @@ package net.sf.anathema.character.generic.impl.traits;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.generic.traits.types.AttributeType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.character.generic.traits.types.VirtueType;
 import net.sf.anathema.character.generic.traits.types.YoziType;
@@ -20,6 +21,7 @@ public class TraitTypeUtils {
     addAll(allPrerequisiteTypeList, AttributeType.values());
     addAll(allPrerequisiteTypeList, VirtueType.values());
     addAll(allPrerequisiteTypeList, YoziType.values());
+    addAll(allPrerequisiteTypeList, GraceType.values());
     addAll(allPrerequisiteTypeList, OtherTraitType.values());
   }
 

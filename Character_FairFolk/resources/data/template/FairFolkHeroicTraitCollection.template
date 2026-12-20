@@ -1,0 +1,6 @@
+<traitTemplates uses="template/FairFolkCommonerTraitCollection.template">
+  <essence startValue="2" lowerableState="Default">
+    <limitation type="Static" value="10"/>
+    <minimum value="2"/>
+  </essence>
+</traitTemplates>
