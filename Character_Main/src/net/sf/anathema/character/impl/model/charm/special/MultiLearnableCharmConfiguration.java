@@ -55,6 +55,11 @@ public class MultiLearnableCharmConfiguration implements IMultiLearnableCharmCon
   }
 
   @Override
+  public int getRepurchaseExperienceCost() {
+    return specialCharm.getRepurchaseExperienceCost();
+  }
+
+  @Override
   public void forget() {
     trait.setCurrentValue(0);
   }

@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfi
 import net.sf.anathema.character.impl.model.advance.IPointCostCalculator;
 import net.sf.anathema.character.model.ICharacter;
 import net.sf.anathema.character.model.charm.ICharmConfiguration;
+import net.sf.anathema.character.model.charm.special.IMultiLearnableCharmConfiguration;
 import net.sf.anathema.character.model.charm.special.ISubeffectCharmConfiguration;
 import net.sf.anathema.character.model.charm.special.IUpgradableCharmConfiguration;
 import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
@@ -57,6 +58,13 @@ public class CharmExperienceModel extends AbstractIntegerValueModel {
       if (specialCharm instanceof IUpgradableCharmConfiguration) {
         return (costsExperience(charmConfiguration, charm, charmsCalculated) ? charmCost : 0) +
                 ((IUpgradableCharmConfiguration) specialCharm).getUpgradeXPCost();
+      }
+      if (specialCharm instanceof IMultiLearnableCharmConfiguration) {
+        int repurchaseCost = ((IMultiLearnableCharmConfiguration) specialCharm).getRepurchaseExperienceCost();
+        if (repurchaseCost >= 0 && timesLearnedWithExperience > 0) {
+          boolean firstPurchase = specialCharm.getCreationLearnCount() == 0;
+          return firstPurchase ? charmCost + (timesLearnedWithExperience - 1) * repurchaseCost : timesLearnedWithExperience * repurchaseCost;
+        }
       }
       if (!(specialCharm instanceof ISubeffectCharmConfiguration)) {
         return specialCharmCost;
