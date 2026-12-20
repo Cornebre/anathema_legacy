@@ -20,6 +20,7 @@ import java.awt.Insets;
 
 public class OptionsViewFactory implements IAdditionalViewFactory {
 
+  private static final String FAIR_FOLK_ID = "FairFolk";
   private static final Dimension SPINNER_SIZE = new Dimension(70, new JSpinner().getPreferredSize().height);
 
   @Override
@@ -42,19 +43,24 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
                 options.setMaximumBackgroundLevel(value);
               }
             }));
-    addCheckBox(leftColumn, 2, resources.getString("Options.GracesEnabled"), options.isGracesEnabled(), new BooleanConsumer() {
-      @Override
-      public void accept(boolean value) {
-        options.setGracesEnabled(value);
-      }
-    });
-    addCheckBox(leftColumn, 3, resources.getString("Options.MajorGraceLocked"), options.isMajorGraceLocked(), new BooleanConsumer() {
-      @Override
-      public void accept(boolean value) {
-        options.setMajorGraceLocked(value);
-      }
-    });
-    addFiller(leftColumn, 4);
+    int row = 2;
+    if (FAIR_FOLK_ID.equals(type.getId())) {
+      //Fair Folk always have Graces; whether Major Graces follow their Virtue is up to the player.
+      addCheckBox(leftColumn, row++, resources.getString("Options.MajorGraceLocked"), options.isMajorGraceLocked(), new BooleanConsumer() {
+        @Override
+        public void accept(boolean value) {
+          options.setMajorGraceLocked(value);
+        }
+      });
+    } else {
+      addCheckBox(leftColumn, row++, resources.getString("Options.GracesEnabled"), options.isGracesEnabled(), new BooleanConsumer() {
+        @Override
+        public void accept(boolean value) {
+          options.setGracesEnabled(value);
+        }
+      });
+    }
+    addFiller(leftColumn, row);
     addFiller(rightColumn, 0);
     final JPanel panel = new JPanel(new GridLayout(1, 2));
     panel.add(leftColumn);

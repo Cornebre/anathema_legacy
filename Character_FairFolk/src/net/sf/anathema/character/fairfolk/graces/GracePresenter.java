@@ -5,7 +5,6 @@ import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICha
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.library.intvalue.IIconToggleButtonProperties;
 import net.sf.anathema.character.library.intvalue.IToggleButtonTraitView;
-import net.sf.anathema.character.library.overview.IOverviewCategory;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
 import net.sf.anathema.character.library.trait.IModifiableCapTrait;
 import net.sf.anathema.character.library.trait.favorable.FavorableState;
@@ -16,7 +15,6 @@ import net.sf.anathema.lib.collection.IdentityMapping;
 import net.sf.anathema.lib.control.IBooleanValueChangedListener;
 import net.sf.anathema.lib.gui.Presenter;
 import net.sf.anathema.lib.resources.Resources;
-import net.sf.anathema.lib.workflow.labelledvalue.ILabelledAlotmentView;
 
 import static net.sf.anathema.character.presenter.FavorableTraitConfigurationPresenter.updateView;
 
@@ -37,9 +35,6 @@ public class GracePresenter implements Presenter {
 
   @Override
   public void initPresentation() {
-    IOverviewCategory overview = view.createOverview(resources.getString("FairFolk.Graces.Overview.Title"));
-    view.setOverview(overview);
-    final ILabelledAlotmentView majorView = overview.addAlotmentView(resources.getString("FairFolk.Graces.Overview.Major"), 1);
     view.startGroup(resources.getString("Graces"));
     for (final IFavorableDefaultTrait grace : model.getAllGraces()) {
       String name = resources.getString(grace.getType().getId());
@@ -58,13 +53,11 @@ public class GracePresenter implements Presenter {
         @Override
         public void favorableStateChanged(FavorableState state) {
           updateView(graceView, state);
-          setOverviewData(majorView);
         }
       });
       viewsByGrace.put(grace, graceView);
       updateView(graceView, grace.getFavorization().getFavorableState());
     }
-    setOverviewData(majorView);
     context.getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
       @Override
       public void experiencedChanged(boolean experienced) {
@@ -80,10 +73,5 @@ public class GracePresenter implements Presenter {
       boolean isHeart = grace.getType() == GraceType.Heart;
       viewsByGrace.get(grace).setButtonState(model.isMajorGrace(grace.getType()), !experienced && !isHeart);
     }
-  }
-
-  private void setOverviewData(ILabelledAlotmentView majorView) {
-    majorView.setValue(model.getChosenMajorGraces());
-    majorView.setAlotment(model.getMajorGraceCount());
   }
 }

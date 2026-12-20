@@ -10,6 +10,8 @@ import net.sf.anathema.character.generic.framework.additionaltemplate.model.Char
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.presenter.overview.IOverviewModel;
+import net.sf.anathema.character.presenter.overview.OverviewModelProvider;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
@@ -23,7 +25,7 @@ import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel {
+public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel, OverviewModelProvider {
 
   private static final int MINOR_GRACE_BONUS_COST = 5;
   private static final int MAJOR_GRACE_XP_MULTIPLIER = 3;
@@ -65,6 +67,13 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         synchroniseMajorGraces();
       }
     };
+    // The Heart is raised freely in play (a pure roleplaying matter) but fixed by the template while creating.
+    getGrace(GraceType.Heart).addCurrentValueListener(new IIntValueChangedListener() {
+      @Override
+      public void valueChanged(int newValue) {
+        synchroniseLater();
+      }
+    });
     for (final GraceType type : GraceLinks.PURCHASABLE) {
       IFavorableDefaultTrait grace = getGrace(type);
       grace.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
@@ -145,6 +154,10 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     synchronising = true;
     try {
       boolean locked = isLocked();
+      IFavorableDefaultTrait heart = getGrace(GraceType.Heart);
+      if (!context.getBasicCharacterContext().isExperienced() && heart.getCreationValue() != heart.getMinimalValue()) {
+        heart.setCreationValue(heart.getMinimalValue());
+      }
       for (GraceType type : GraceLinks.PURCHASABLE) {
         IFavorableDefaultTrait grace = getGrace(type);
         IDefaultTrait linked = (IDefaultTrait) context.getTraitCollection().getTrait(GraceLinks.linkedTrait(type));
@@ -233,6 +246,11 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         });
       }
     }
+  }
+
+  @Override
+  public IOverviewModel[] getOverviewModels() {
+    return fairFolk ? new IOverviewModel[]{new MajorGraceOverviewModel(this)} : new IOverviewModel[0];
   }
 
   @Override

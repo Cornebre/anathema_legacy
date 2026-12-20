@@ -23,7 +23,7 @@ public class GraceTemplateFactory implements TypedTraitTemplateFactory {
       if (!fairFolk) {
         return GraceTraitTemplate.derived(CreationBornHeart.MINIMUM, CreationBornHeart.MAXIMUM);
       }
-      return GraceTraitTemplate.fixed(heartRating);
+      return GraceTraitTemplate.derived(heartRating, CreationBornHeart.MAXIMUM_FOR_RAKSHA);
     }
     // Raksha start with 1 dot in every Grace but the Way (gained in play); Creation-born start without Graces.
     int start = fairFolk && grace != GraceType.Way ? 1 : 0;
