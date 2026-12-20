@@ -24,6 +24,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.ListCellRenderer;
+import javax.swing.MutableComboBoxModel;
 import javax.swing.border.TitledBorder;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -67,7 +68,41 @@ public abstract class AbstractCascadeSelectionView implements ICascadeSelectionV
 
   @Override
   public void fillCharmTypeBox(Identified[] charmGroups) {
-    typeComboBox.setObjects(charmGroups);
+    Identified selected = typeComboBox.getSelectedObject();
+    if (selected == null || !containsId(charmGroups, selected.getId())) {
+      typeComboBox.setObjects(charmGroups);
+      return;
+    }
+    //Keep the selected type untouched, otherwise the displayed tree is reloaded and loses its position.
+    MutableComboBoxModel model = (MutableComboBoxModel) typeComboBox.getComponent().getModel();
+    for (int index = model.getSize() - 1; index >= 0; index--) {
+      if (!containsId(charmGroups, ((Identified) model.getElementAt(index)).getId())) {
+        model.removeElementAt(index);
+      }
+    }
+    for (int index = 0; index < charmGroups.length; index++) {
+      if (!containsId(model, charmGroups[index].getId())) {
+        model.insertElementAt(charmGroups[index], Math.min(index, model.getSize()));
+      }
+    }
+  }
+
+  private boolean containsId(Identified[] types, String id) {
+    for (Identified type : types) {
+      if (type.getId().equals(id)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private boolean containsId(MutableComboBoxModel model, String id) {
+    for (int index = 0; index < model.getSize(); index++) {
+      if (((Identified) model.getElementAt(index)).getId().equals(id)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @Override
