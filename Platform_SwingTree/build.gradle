@@ -1,6 +1,6 @@
 dependencies {
-  compile project(':Platform_TreeFramework')
-  testCompile testDependencies
+  api project(':Platform_TreeFramework')
+  testImplementation testDependencies
 }
 
 sourceSets {

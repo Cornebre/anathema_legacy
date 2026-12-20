@@ -3,9 +3,9 @@ configurations {
 }
 
 dependencies {
-    compile project(':Character_Main')
-    compile project(':Platform_FX')
-    testCompile parent.ext.testDependencies
+    api project(':Character_Main')
+    api project(':Platform_FX')
+    testImplementation parent.ext.testDependencies
 }
 
 artifacts {

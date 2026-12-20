@@ -19,9 +19,20 @@ public class Anathema {
   @SuppressWarnings("UnusedDeclaration")
   public void startApplication() throws Exception {
     Logger.getLogger(Anathema.class).info("Launching Anathema");
+    initJavaFxToolkit();
     IInitializationPreferences initializationPreferences = loadPreferences();
     prepareEnvironment(initializationPreferences);
     showMainFrame(initializationPreferences);
+  }
+
+  /*Modern JavaFX requires the toolkit before any control is created; the old runtime did this implicitly.*/
+  private void initJavaFxToolkit() {
+    javafx.application.Platform.setImplicitExit(false);
+    try {
+      javafx.application.Platform.startup(() -> { });
+    } catch (IllegalStateException alreadyStarted) {
+      //toolkit already running
+    }
   }
 
   private IInitializationPreferences loadPreferences() {

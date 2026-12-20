@@ -1,8 +1,8 @@
 dependencies {
-    compile 'org.apache.commons:commons-lang3:3.1'
-    compile 'com.google.guava:guava:12.0'
-    testCompile parent.ext.testDependencies
-    testCompile parent.ext.integrationTestDependencies
+    api 'org.apache.commons:commons-lang3:3.1'
+    api 'com.google.guava:guava:12.0'
+    testImplementation parent.ext.testDependencies
+    testImplementation parent.ext.integrationTestDependencies
 }
 
 configurations {

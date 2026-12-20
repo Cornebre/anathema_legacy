@@ -1,12 +1,12 @@
 dependencies {
-    compile project(':Character_Equipment')
-    compile project(':Character_Library')
-    compile project(':Character_Generic_Impl')
-    compile project(':Character_Reporting')
-    testCompile parent.ext.testDependencies
-    testCompile project(path: ':Platform', configuration: 'tests')
-    testCompile project(path: ':Character_Generic', configuration: 'tests')
-    testCompile project(path: ':Character_Generic_Impl', configuration: 'tests')
+    api project(':Character_Equipment')
+    api project(':Character_Library')
+    api project(':Character_Generic_Impl')
+    api project(':Character_Reporting')
+    testImplementation parent.ext.testDependencies
+    testImplementation project(path: ':Platform', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic_Impl', configuration: 'tests')
 }
 
 configurations {

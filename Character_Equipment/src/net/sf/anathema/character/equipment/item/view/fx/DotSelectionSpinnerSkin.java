@@ -1,8 +1,7 @@
 package net.sf.anathema.character.equipment.item.view.fx;
 
-import com.sun.javafx.Utils;
-import com.sun.javafx.scene.control.skin.SkinBase;
 import javafx.animation.KeyFrame;
+import javafx.scene.control.SkinBase;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.collections.ObservableList;
@@ -19,8 +18,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
-import jfxtras.labs.internal.scene.control.behavior.ListSpinnerBehavior;
-import jfxtras.labs.scene.control.ListSpinner;
+import jfxtras.scene.control.ListSpinner;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,7 +32,7 @@ import static javafx.scene.input.MouseEvent.MOUSE_RELEASED;
  * A heavily modified version of Jonathan Giles's RatingSkin from the ControlsFX project
  */
 @SuppressWarnings("UnusedDeclaration")
-public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpinnerBehavior<T>> {
+public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>> {
 
   public static final String FILLED = "filled";
   public static final String EMPTY = "empty";
@@ -58,7 +56,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
     @Override
     public void handle(MouseEvent event) {
       Point2D location = new Point2D(event.getSceneX(), event.getSceneY());
-      double overlayWidth = Utils.clamp(0, dotContainer.sceneToLocal(location).getX(), dotContainer.getWidth()-2);
+      double overlayWidth = clamp(0, dotContainer.sceneToLocal(location).getX(), dotContainer.getWidth()-2);
       overlay.setVisible(true);
       overlay.setWidth(overlayWidth);
       overlay.setHeight(Dot.SIZE);
@@ -72,13 +70,13 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
   };
 
   public DotSelectionSpinnerSkin(ListSpinner<T> control) {
-    super(control, new ListSpinnerBehavior<>(control));
-    getStyleClass().add(INVISIBLECONTAINER);
+    super(control);
+    control.getStyleClass().add(INVISIBLECONTAINER);
     createOuterContainer();
     createOverlay();
     createButtons();
     updateRating((Integer) getSkinnable().getValue());
-    registerChangeListener(control.valueProperty(), RATING_PROPERTY);
+    control.valueProperty().addListener((o, old, now) -> updateRating());
   }
 
   private void createOuterContainer() {
@@ -93,14 +91,6 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
     outerContainer.getChildren().add(overlay);
   }
 
-
-  @Override
-  protected void handleControlPropertyChanged(String p) {
-    super.handleControlPropertyChanged(p);
-    if (p.equals(RATING_PROPERTY)) {
-      updateRating();
-    }
-  }
 
   private void createButtons() {
     dotContainer.setPadding(new Insets(1,0,0,0));
@@ -124,7 +114,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
     if (newRating < 0.4) {
       newRating = 0;
     } else {
-      newRating = Utils.clamp(1, Math.ceil(newRating), getMaximumValue());
+      newRating = clamp(1, Math.ceil(newRating), getMaximumValue());
     }
     return newRating;
   }
@@ -137,7 +127,7 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
     if (newRating == rating) {
       return;
     }
-    rating = Utils.clamp(0, newRating, getMaximumValue());
+    rating = clamp(0, newRating, getMaximumValue());
     if (!getSkinnable().valueProperty().isBound()) {
       getSkinnable().setValue((T) (Integer) Double.valueOf(rating).intValue());
     }
@@ -183,6 +173,10 @@ public class DotSelectionSpinnerSkin<T> extends SkinBase<ListSpinner<T>, ListSpi
     KeyFrame keyFrame1 = new KeyFrame(Duration.millis(50), keyValue2);
     timeline.getKeyFrames().addAll(keyFrame, keyFrame1);
     timeline.play();
+  }
+
+  private static double clamp(double min, double value, double max) {
+    return Math.max(min, Math.min(value, max));
   }
 
   private int getMaximumValue() {

@@ -1,13 +1,13 @@
 dependencies {
-    compile project(':Charm_Tree')
-    compile project(':Character_Library')
-    compile project(':Namegenerator')
-    compile project(':Platform')
-    compile project(':Engine_Exalted')
-    testCompile parent.ext.testDependencies
-    testCompile project(path: ':Character_Generic', configuration: 'tests')
-    testCompile project(path: ':Character_Generic_Impl', configuration: 'tests')
-    testCompile project(path: ':Character_Generic_Framework', configuration: 'tests')
+    api project(':Charm_Tree')
+    api project(':Character_Library')
+    api project(':Namegenerator')
+    api project(':Platform')
+    api project(':Engine_Exalted')
+    testImplementation parent.ext.testDependencies
+    testImplementation project(path: ':Character_Generic', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic_Impl', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic_Framework', configuration: 'tests')
 }
 
 configurations {

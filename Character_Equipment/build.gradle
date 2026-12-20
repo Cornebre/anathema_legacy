@@ -1,5 +1,5 @@
 dependencies {
-  compile project(':Platform')
-  compile project(':Character_Generic_Framework')
-  compile project(':Platform_FX')
+  api project(':Platform')
+  api project(':Character_Generic_Framework')
+  api project(':Platform_FX')
 }

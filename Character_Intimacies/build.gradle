@@ -1,6 +1,6 @@
 dependencies {
-  compile project(':Character_Library')
-  compile project(':Character_Reporting')
+  api project(':Character_Library')
+  api project(':Character_Reporting')
 }
 
 configurations {

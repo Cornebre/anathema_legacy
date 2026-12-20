@@ -1,4 +1,4 @@
 dependencies {
-    compile project(':Platform')
-    testCompile parent.ext.testDependencies
+    api project(':Platform')
+    testImplementation parent.ext.testDependencies
 }

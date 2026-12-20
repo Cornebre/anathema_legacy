@@ -1,10 +1,10 @@
 dependencies {
-    compile project(':Charm_Tree')
-    compile project(':Character_Generic')
-    testCompile parent.ext.testDependencies
-    testCompile project(path: ':Platform', configuration: 'tests')
-    testCompile project(path: ':Character_Generic', configuration: 'tests')
-    testCompile project(path: ':Character_Generic_Impl', configuration: 'tests')
+    api project(':Charm_Tree')
+    api project(':Character_Generic')
+    testImplementation parent.ext.testDependencies
+    testImplementation project(path: ':Platform', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic', configuration: 'tests')
+    testImplementation project(path: ':Character_Generic_Impl', configuration: 'tests')
 }
 
 configurations {

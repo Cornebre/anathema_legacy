@@ -1,10 +1,5 @@
 archivesBaseName= 'anathema'
 
-task(run, dependsOn: compileJava, type: JavaExec) {
-  main = "net.sf.anathema.AnathemaBootLoader"
-  classpath = sourceSets.main.runtimeClasspath
-}
-
 jar {
   manifest {
     attributes(
@@ -19,11 +14,17 @@ dependencies {
   //For development, all projects need to be on the classpath at runtime.
   project.parent.subprojects.each {
       if (isNotSelf(it)){
-        runtime project(":${it.name}")
+        runtimeOnly project(":${it.name}")
       }
   }
 }
 
 private boolean isNotSelf(project) {
     return project.name != "Anathema"
+}
+
+task dist(type: Copy) {
+  from configurations.runtimeClasspath
+  from jar
+  into "${findProperty('distDir') ?: "$rootDir/dist"}/lib"
 }

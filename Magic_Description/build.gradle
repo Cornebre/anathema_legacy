@@ -1,6 +1,6 @@
 dependencies {
-    compile project(':Character_Main')
-    compile project(':Character_Main_Impl')
-    compile project(':Character_Generic')
-    testCompile parent.ext.testDependencies
+    api project(':Character_Main')
+    api project(':Character_Main_Impl')
+    api project(':Character_Generic')
+    testImplementation parent.ext.testDependencies
 }

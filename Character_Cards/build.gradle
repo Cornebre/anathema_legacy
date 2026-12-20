@@ -1,9 +1,9 @@
 dependencies {
-  compile project(':Platform')
-  compile project(':Character_Generic')
-  compile project(':Character_Generic_Impl')
-  compile project(':Character_Main')
-  compile project(':Character_Main_Impl')
-  compile project(':Character_Equipment')
-  compile project(':Character_Reporting')
+  api project(':Platform')
+  api project(':Character_Generic')
+  api project(':Character_Generic_Impl')
+  api project(':Character_Main')
+  api project(':Character_Main_Impl')
+  api project(':Character_Equipment')
+  api project(':Character_Reporting')
 }

@@ -1,7 +1,5 @@
 package net.sf.anathema.lib.gui.ui;
 
-import sun.swing.DefaultLookup;
-
 import javax.swing.CellRendererPane;
 import javax.swing.JComboBox;
 import javax.swing.JList;
@@ -56,7 +54,7 @@ public class ComboBoxPainter {
       }
       else {
         c.setForeground(disabledForegroundColor);
-        c.setBackground(DefaultLookup.getColor(comboBox, ui, "ComboBox.disabledBackground", null));
+        c.setBackground(UIManager.getColor("ComboBox.disabledBackground"));
       }
     }
     // Fix for 4238829: should lay out the JPanel.

@@ -1,8 +1,8 @@
 dependencies {
-  compile project(':Character_Generic_Framework')
-  compile project(':Character_Main')
-  compile project(':Character_Main_Impl')
-  compile project(':Character_Equipment')
-  testCompile parent.ext.testDependencies
-  testCompile project(path: ':Character_Generic', configuration: 'tests')
+  api project(':Character_Generic_Framework')
+  api project(':Character_Main')
+  api project(':Character_Main_Impl')
+  api project(':Character_Equipment')
+  testImplementation parent.ext.testDependencies
+  testImplementation project(path: ':Character_Generic', configuration: 'tests')
 }

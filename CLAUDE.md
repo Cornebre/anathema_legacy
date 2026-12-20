@@ -1,0 +1,29 @@
+# Anathema (Exalted 2.5 character generator) — Java 21 port of v5.1.3
+
+Port of upstream tag `v5.1.3` (the last full release: all Exalt types + book add-ons) to modern Java.
+Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older attempt on the unfinished 6.x `master`, which only has Mortal/Solar — do not use.)
+
+## Build & run
+- Needs JDK 17+ (tested on 21) and Gradle 8.x (the `gradlew` wrapper is still the old 2.2.1 — don't use it; use system Gradle or `gradle wrapper`).
+- Compile: `gradle classes` — Jars: `gradle jar` — Runnable folder: `gradle :Anathema:dist` (output in `dist/lib`, run from `dist/`).
+- Run: `cd dist && java -cp "lib/*" net.sf.anathema.AnathemaBootLoader`
+- Data (`repository/`, `runtime.log`, preferences) is created in the current working directory.
+- No test run has been verified; test dependencies are declared but tests are not part of CI.
+
+## Layout
+- 80 Gradle modules, one folder each, with `src/`, `test/`, `resources/` at module level (set in the root build). Data-only modules (`Book_*`, `Blog_*`, `Box_*`) have no build.gradle and are listed explicitly in `settings.gradle`.
+- Entry point: `Anathema/` -> `net.sf.anathema.AnathemaBootLoader` -> `net.sf.anathema.Anathema` (Swing main frame with embedded JavaFX).
+- PDF sheets use iText 5.3.2 (do not upgrade: later versions drop `MultiColumnText`).
+
+## Port notes (what differs from upstream v5.1.3)
+- Root `build.gradle` rewritten: `java-library`, Java 17 target, OpenJFX 17 (`org.openjfx:*:17.0.13:linux` — change the classifier for Windows/macOS), duplicate-resource handling, `-PdistDir` for the `Anathema:dist` task. Old release/packaging scripts are no longer used.
+- `Anathema.startApplication` starts the JavaFX toolkit first (old JavaFX did it implicitly).
+- jfxtras-labs 2.2 replaced by jfxtras-controls 17 (`jfxtras.scene.control.ListSpinner`); `DotSelectionSpinnerSkin` ported to the public `SkinBase` API; `MiniIconButton` re-implemented in `Platform_FX/src/jfxtras/labs/scene/control/`.
+- `FxAcceleratorMap` uses `new KeyCodeCombination(...)`.
+- Windows-only combo box UI (`ColoredWindowsComboBoxUI`, `sun.swing.DefaultLookup`) removed.
+
+## Conventions
+- Files use LF line endings (`core.autocrlf=input`); upstream history had CRLF in some working trees.
+- Keep changes small and compile with `gradle classes` before committing; launch the app manually for UI changes (no automated UI tests).
+- User data lives outside the repo (runnable folder `../anathema 5.1.3-java21/`).
+- Do not commit books, PDFs or generated `repository/` data from personal Exalted folders.

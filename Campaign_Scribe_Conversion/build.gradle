@@ -1,8 +1,8 @@
 dependencies {
-  compile project(':Campaign_Scribe')
-  compile project(':Campaign_Plot')
-  testCompile parent.ext.testDependencies
-  testCompile parent.ext.integrationTestDependencies
+  api project(':Campaign_Scribe')
+  api project(':Campaign_Plot')
+  testImplementation parent.ext.testDependencies
+  testImplementation parent.ext.integrationTestDependencies
 }
 
 sourceSets.main.java.setSrcDirs(['src/main/java'])

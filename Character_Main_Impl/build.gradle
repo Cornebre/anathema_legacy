@@ -1,15 +1,15 @@
 dependencies {
-  compile 'com.miglayout:miglayout-javafx:4.2'
-  compile project(':Character_Generic')
-  compile project(':Character_Main')
-  compile project(':Character_Main_FX')
-  compile project(':Character_Main_Swing')
-  compile project(':Engine_Exalted')
-  testCompile parent.ext.testDependencies
-  testCompile project(path: ':Character_Generic', configuration: 'tests')
-  testCompile project(path: ':Character_Generic_Framework', configuration: 'tests')
-  testCompile project(path: ':Character_Generic_Impl', configuration: 'tests')
-  testCompile project(path: ':Character_Main', configuration: 'tests')
+  api 'com.miglayout:miglayout-javafx:4.2'
+  api project(':Character_Generic')
+  api project(':Character_Main')
+  api project(':Character_Main_FX')
+  api project(':Character_Main_Swing')
+  api project(':Engine_Exalted')
+  testImplementation parent.ext.testDependencies
+  testImplementation project(path: ':Character_Generic', configuration: 'tests')
+  testImplementation project(path: ':Character_Generic_Framework', configuration: 'tests')
+  testImplementation project(path: ':Character_Generic_Impl', configuration: 'tests')
+  testImplementation project(path: ':Character_Main', configuration: 'tests')
 }
 
 configurations {

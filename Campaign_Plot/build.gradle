@@ -1,4 +1,4 @@
 dependencies {
-  compile project(':Platform_Swing')
-  testCompile parent.ext.testDependencies
+  api project(':Platform_Swing')
+  testImplementation parent.ext.testDependencies
 }

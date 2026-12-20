@@ -1,6 +1,6 @@
 dependencies {
-  compile project(':Character_Main')
-  compile project(':Character_Main_FX')
-  compile project(':Platform')
-  compile project(':Platform_Swing')
+  api project(':Character_Main')
+  api project(':Character_Main_FX')
+  api project(':Platform')
+  api project(':Platform_Swing')
 }

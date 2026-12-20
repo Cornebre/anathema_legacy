@@ -1,5 +1,5 @@
 dependencies {
-  compile project(':Platform')
-  compile project(':Platform_FX')
-  compile project(':Platform_Swing')
+  api project(':Platform')
+  api project(':Platform_FX')
+  api project(':Platform_Swing')
 }

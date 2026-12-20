@@ -1,8 +1,6 @@
 package net.sf.anathema.lib.gui.widgets;
 
-import com.sun.java.swing.plaf.windows.WindowsComboBoxUI;
 import net.sf.anathema.lib.gui.ui.ColoredMetalComboBoxUI;
-import net.sf.anathema.lib.gui.ui.ColoredWindowsComboBoxUI;
 
 import javax.swing.ComboBoxModel;
 import javax.swing.JComboBox;
@@ -22,8 +20,6 @@ public class ColoredJComboBox extends JComboBox {
 		ComboBoxUI comboBoxUI = (ComboBoxUI) UIManager.getUI(this);
 		if (comboBoxUI instanceof MetalComboBoxUI) {
 			comboBoxUI = new ColoredMetalComboBoxUI(Color.DARK_GRAY);
-		} else if (comboBoxUI instanceof WindowsComboBoxUI) {
-			comboBoxUI = new ColoredWindowsComboBoxUI(Color.DARK_GRAY);
 		}
 		setUI(comboBoxUI);
 	}
