@@ -27,7 +27,7 @@
     <trait type="Lore" casteId="Worker,Panjandrum,Artisan,Strategos"/>
     <trait type="Resistance" casteId="Worker,Panjandrum,Artisan,Strategos"/>
   </group>
-  <group id="Casteless">
+  <group id="Life">
     <trait type="Athletics"/>
     <trait type="Awareness"/>
     <trait type="Dodge"/>
