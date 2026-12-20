@@ -11,9 +11,6 @@
       <willpowerVirtueBased value="false"/>
       <revisedIntimacies value="true"/>
     </additionalRules>
-    <additionalTemplates>
-      <template id="FairFolk.Graces.Template"/>
-    </additionalTemplates>
     <healthTemplate>
       <toughnessControllingTrait type="Stamina"/>
     </healthTemplate>

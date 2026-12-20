@@ -9,7 +9,7 @@ import net.sf.anathema.lib.resources.Resources;
 public class GraceViewFactory implements IAdditionalViewFactory {
   @Override
   public IView createView(IAdditionalModel model, Resources resources, ICharacterType type) {
-    GraceView view = new GraceView();
+    GraceView view = new GraceView(type);
     new GracePresenter(resources, view, (IGraceModel) model).initPresentation();
     return view;
   }

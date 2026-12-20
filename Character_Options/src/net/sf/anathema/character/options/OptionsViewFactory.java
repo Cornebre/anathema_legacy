@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.framework.swing.IView;
 import net.sf.anathema.lib.resources.Resources;
 
+import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -41,7 +42,21 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
                 options.setMaximumBackgroundLevel(value);
               }
             }));
-    addFiller(leftColumn, 2);
+    final JCheckBox graces = new JCheckBox(resources.getString("Options.GracesEnabled"), options.isGracesEnabled());
+    graces.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent event) {
+        options.setGracesEnabled(graces.isSelected());
+      }
+    });
+    GridBagConstraints gracesConstraints = new GridBagConstraints();
+    gracesConstraints.gridx = 0;
+    gracesConstraints.gridy = 2;
+    gracesConstraints.gridwidth = 2;
+    gracesConstraints.insets = new Insets(8, 8, 0, 8);
+    gracesConstraints.anchor = GridBagConstraints.WEST;
+    leftColumn.add(graces, gracesConstraints);
+    addFiller(leftColumn, 3);
     addFiller(rightColumn, 0);
     final JPanel panel = new JPanel(new GridLayout(1, 2));
     panel.add(leftColumn);

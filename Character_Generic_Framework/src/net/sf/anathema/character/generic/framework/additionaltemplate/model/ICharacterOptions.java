@@ -8,4 +8,7 @@ public interface ICharacterOptions {
   int getMaximumOverdrive();
 
   int getMaximumBackgroundLevel();
+
+  /** Whether characters of any type may have Graces (Fair Folk characters always do). */
+  boolean isGracesEnabled();
 }

@@ -23,11 +23,13 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Adds the Graces as favorable traits (favored = Major Grace) to Fair Folk characters.
- * A Major Grace follows the Virtue it is tied to while the character is created.
+ * Adds the Graces as favorable traits (favored = Major Grace) to every character, so charms can require them.
+ * For Fair Folk a Major Grace follows the Virtue it is tied to while the character is created.
  */
 @RegisteredTrait
 public class GraceRegistrar implements TraitRegistrar {
+
+  private boolean fairFolk;
 
   private static final String GROUP_ID = "Graces";
   private static final String HEROIC_COMMONER = "HeroicCommoner";
@@ -35,12 +37,11 @@ public class GraceRegistrar implements TraitRegistrar {
 
   @Override
   public void addTraits(ICoreTraitConfiguration configuration, ICharacterTemplate template) {
-    if (!isFairFolk(template)) {
-      return;
-    }
+    this.fairFolk = isFairFolk(template);
     String subType = template.getTemplateType().getSubType().getId();
-    int heart = heartFor(subType);
-    int majorGraces = (HEROIC_COMMONER.equals(subType) || COMMONER.equals(subType)) ? 1 : 2;
+    int heart = fairFolk ? heartFor(subType) : 0;
+    boolean noble = fairFolk && !(HEROIC_COMMONER.equals(subType) || COMMONER.equals(subType));
+    int majorGraces = noble ? 2 : 1;
     List<GroupedTraitType> grouped = new ArrayList<>();
     for (GraceType grace : GraceType.values()) {
       grouped.add(new GroupedTraitType(grace, GROUP_ID, Collections.<String>emptyList()));
@@ -48,18 +49,13 @@ public class GraceRegistrar implements TraitRegistrar {
     IIdentifiedCasteTraitTypeGroup[] groups = new GraceTypeGroupFactory().createTraitGroups(template.getCasteCollection(),
             grouped.toArray(new GroupedTraitType[grouped.size()]));
     IIncrementChecker checker = new FavoredIncrementChecker(majorGraces, GraceLinks.PURCHASABLE, configuration);
-    configuration.addFavorableTraits(groups, checker, new GraceTemplateFactory(heart));
+    configuration.addFavorableTraits(groups, checker, new GraceTemplateFactory(heart, fairFolk));
   }
 
   @Override
   public void initListening(ICoreTraitConfiguration configuration, final CharacterListening listening) {
     for (final GraceType grace : GraceLinks.PURCHASABLE) {
-      final IFavorableTrait graceTrait;
-      try {
-        graceTrait = configuration.getFavorableTrait(grace);
-      } catch (UnsupportedOperationException e) {
-        return; //not a Fair Folk template
-      }
+      final IFavorableTrait graceTrait = configuration.getFavorableTrait(grace);
       listening.addTraitListening(graceTrait);
       final ITraitType linked = GraceLinks.linkedTrait(grace);
       final IFavorableTrait linkedTrait = configuration.getFavorableTrait(linked);
@@ -69,16 +65,20 @@ public class GraceRegistrar implements TraitRegistrar {
           synchronize(grace, graceTrait, linkedTrait);
         }
       };
-      linkedTrait.addCreationPointListener(new IIntValueChangedListener() {
-        @Override
-        public void valueChanged(int newValue) {
-          sync.run();
-        }
-      });
+      if (fairFolk) {
+        linkedTrait.addCreationPointListener(new IIntValueChangedListener() {
+          @Override
+          public void valueChanged(int newValue) {
+            sync.run();
+          }
+        });
+      }
       graceTrait.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
         @Override
         public void favorableStateChanged(FavorableState state) {
-          sync.run();
+          if (fairFolk) {
+            sync.run();
+          }
           listening.fireCharacterChanged();
         }
       });

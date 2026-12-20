@@ -12,6 +12,7 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private final List<IChangeListener> listeners = new ArrayList<>();
   private int maximumOverdrive = DEFAULT_MAXIMUM_OVERDRIVE;
   private int maximumBackgroundLevel = DEFAULT_MAXIMUM_BACKGROUND_LEVEL;
+  private boolean gracesEnabled = false;
 
   @Override
   public String getTemplateId() {
@@ -43,6 +44,18 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   public void setMaximumBackgroundLevel(int value) {
     if (value != maximumBackgroundLevel) {
       maximumBackgroundLevel = value;
+      fireChange();
+    }
+  }
+
+  @Override
+  public boolean isGracesEnabled() {
+    return gracesEnabled;
+  }
+
+  public void setGracesEnabled(boolean value) {
+    if (value != gracesEnabled) {
+      gracesEnabled = value;
       fireChange();
     }
   }

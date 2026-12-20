@@ -19,6 +19,16 @@ public final class CharacterOptions {
     return options == null ? ICharacterOptions.DEFAULT_MAXIMUM_BACKGROUND_LEVEL : options.getMaximumBackgroundLevel();
   }
 
+  public static boolean gracesEnabled(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    return options != null && options.isGracesEnabled();
+  }
+
+  /** @return the options model, or null if the character has none. */
+  public static IAdditionalModel model(ICharacterModelContext context) {
+    return context.getAdditionalModel(TEMPLATE_ID);
+  }
+
   private static ICharacterOptions find(ICharacterModelContext context) {
     IAdditionalModel model = context.getAdditionalModel(TEMPLATE_ID);
     return model instanceof ICharacterOptions ? (ICharacterOptions) model : null;

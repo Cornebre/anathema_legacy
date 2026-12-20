@@ -5,7 +5,11 @@ import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalMo
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModelBonusPointCalculator;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModelExperienceCalculator;
+import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
@@ -14,7 +18,7 @@ import net.sf.anathema.lib.control.IChangeListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel {
+public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel {
 
   private static final int MINOR_GRACE_BONUS_COST = 5;
   private static final int MAJOR_GRACE_XP_MULTIPLIER = 3;
@@ -24,17 +28,24 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   private final GraceTemplate template;
   private final IFavorableDefaultTrait[] allGraces;
   private final int majorGraceCount;
+  private final boolean fairFolk;
+  private boolean optionsListening = false;
+  private final List<IChangeListener> visibilityListeners = new ArrayList<>();
 
   public GraceModel(GraceTemplate template, ICharacterModelContext context) {
     this.template = template;
     this.context = context;
+    this.fairFolk = FairFolkCharacterType.ID.equals(context.getBasicCharacterContext().getCharacterType().getId());
     List<IFavorableDefaultTrait> graces = new ArrayList<>();
     for (GraceType type : GraceType.values()) {
+      if (type == GraceType.Heart && !fairFolk) {
+        continue; //Creation-born never have a Heart Grace
+      }
       graces.add((IFavorableDefaultTrait) context.getTraitCollection().getTrait(type));
     }
     this.allGraces = graces.toArray(new IFavorableDefaultTrait[graces.size()]);
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
-    boolean noble = !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
+    boolean noble = fairFolk && !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
     this.majorGraceCount = noble ? 2 : 1;
   }
 
@@ -86,7 +97,26 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public void addChangeListener(IChangeListener listener) {
-    // Costs are read on demand from the traits; nothing to track here.
+    visibilityListeners.add(listener);
+    if (!optionsListening) {
+      IAdditionalModel options = CharacterOptions.model(context);
+      if (options != null) {
+        optionsListening = true;
+        options.addChangeListener(new IChangeListener() {
+          @Override
+          public void changeOccurred() {
+            for (IChangeListener visibilityListener : new ArrayList<>(visibilityListeners)) {
+              visibilityListener.changeOccurred();
+            }
+          }
+        });
+      }
+    }
+  }
+
+  @Override
+  public boolean isTabVisible() {
+    return fairFolk || CharacterOptions.gracesEnabled(context);
   }
 
   @Override
@@ -101,6 +131,10 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         int cost = 0;
         for (GraceType type : GraceLinks.PURCHASABLE) {
           IFavorableDefaultTrait grace = getGrace(type);
+          if (!fairFolk) {
+            cost += creationBornCost(grace);
+            continue;
+          }
           if (grace.getFavorization().isFavored()) {
             continue; //a Major Grace equals the Virtue it is tied to
           }
@@ -141,6 +175,16 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         return 0;
       }
     };
+  }
+
+  /** Creation-born pay 1 bonus point for a one-dot Grace, then raise it as a commoner raksha would. */
+  private int creationBornCost(IFavorableDefaultTrait grace) {
+    int dots = grace.getCreationValue();
+    if (dots <= 0) {
+      return 0;
+    }
+    int raiseCost = grace.getFavorization().isFavored() ? 3 : MINOR_GRACE_BONUS_COST;
+    return 1 + (dots - 1) * raiseCost;
   }
 
   private IFavorableDefaultTrait getGrace(ITraitType type) {

@@ -9,9 +9,11 @@ import net.sf.anathema.character.impl.model.traits.creation.TypedTraitTemplateFa
 public class GraceTemplateFactory implements TypedTraitTemplateFactory {
 
   private final int heartRating;
+  private final boolean fairFolk;
 
-  public GraceTemplateFactory(int heartRating) {
+  public GraceTemplateFactory(int heartRating, boolean fairFolk) {
     this.heartRating = heartRating;
+    this.fairFolk = fairFolk;
   }
 
   @Override
@@ -20,8 +22,8 @@ public class GraceTemplateFactory implements TypedTraitTemplateFactory {
     if (grace == GraceType.Heart) {
       return GraceTraitTemplate.fixed(heartRating);
     }
-    // Way starts at 0 (it is gained in play); the four others start at 1.
-    int start = grace == GraceType.Way ? 0 : 1;
+    // Raksha start with 1 dot in every Grace but the Way (gained in play); Creation-born start without Graces.
+    int start = fairFolk && grace != GraceType.Way ? 1 : 0;
     return GraceTraitTemplate.limitedBy(new GraceTraitTemplate.ITraitLimitationSource() {
       @Override
       public ITraitLimitation create() {

@@ -11,6 +11,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
   private static final String TAG_OPTIONS = "Options";
   private static final String ATTRIB_MAX_OVERDRIVE = "maximumOverdrive";
   private static final String ATTRIB_MAX_BACKGROUND = "maximumBackgroundLevel";
+  private static final String ATTRIB_GRACES = "gracesEnabled";
 
   @Override
   public IAdditionalPersister createPersister(IMessaging messaging) {
@@ -21,6 +22,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         Element element = parent.addElement(TAG_OPTIONS);
         element.addAttribute(ATTRIB_MAX_OVERDRIVE, String.valueOf(options.getMaximumOverdrive()));
         element.addAttribute(ATTRIB_MAX_BACKGROUND, String.valueOf(options.getMaximumBackgroundLevel()));
+        element.addAttribute(ATTRIB_GRACES, String.valueOf(options.isGracesEnabled()));
       }
 
       @Override
@@ -32,6 +34,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         OptionsModel options = (OptionsModel) model;
         options.setMaximumOverdrive(read(element, ATTRIB_MAX_OVERDRIVE, options.getMaximumOverdrive()));
         options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
+        options.setGracesEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_GRACES)));
       }
 
       private int read(Element element, String attribute, int fallback) {

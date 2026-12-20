@@ -1,19 +1,17 @@
 package net.sf.anathema.character.fairfolk.graces;
 
-import net.sf.anathema.character.fairfolk.FairFolkCharacterModule;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.DedicatedCharacterChangeAdapter;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.library.intvalue.IIconToggleButtonProperties;
 import net.sf.anathema.character.library.intvalue.IToggleButtonTraitView;
-import net.sf.anathema.character.library.intvalue.IntValueDisplayFactoryPrototype;
 import net.sf.anathema.character.library.overview.IOverviewCategory;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
+import net.sf.anathema.character.library.trait.IModifiableCapTrait;
 import net.sf.anathema.character.library.trait.favorable.FavorableState;
 import net.sf.anathema.character.library.trait.favorable.IFavorableStateChangedListener;
 import net.sf.anathema.character.library.trait.presenter.TraitPresenter;
 import net.sf.anathema.character.presenter.FavorableTraitViewProperties;
-import net.sf.anathema.framework.value.IntegerViewFactory;
 import net.sf.anathema.lib.collection.IdentityMapping;
 import net.sf.anathema.lib.control.IBooleanValueChangedListener;
 import net.sf.anathema.lib.gui.Presenter;
@@ -42,13 +40,13 @@ public class GracePresenter implements Presenter {
     IOverviewCategory overview = view.createOverview(resources.getString("FairFolk.Graces.Overview.Title"));
     view.setOverview(overview);
     final ILabelledAlotmentView majorView = overview.addAlotmentView(resources.getString("FairFolk.Graces.Overview.Major"), 1);
-    IntegerViewFactory factory = IntValueDisplayFactoryPrototype.createWithMarkerForCharacterType(FairFolkCharacterModule.type);
     view.startGroup(resources.getString("Graces"));
     for (final IFavorableDefaultTrait grace : model.getAllGraces()) {
       String name = resources.getString(grace.getType().getId());
       IIconToggleButtonProperties properties = new FavorableTraitViewProperties(context.getPresentationProperties(),
               context.getBasicCharacterContext(), grace);
-      final IToggleButtonTraitView<?> graceView = view.addGraceView(name, factory, properties, grace.getFavorization().isCasteOrFavored());
+      final IToggleButtonTraitView<?> graceView = view.addGraceView(name, grace.getCurrentValue(), grace.getMaximalValue(),
+              (IModifiableCapTrait) grace, grace.getFavorization().isCasteOrFavored(), properties);
       new TraitPresenter(grace, graceView).initPresentation();
       graceView.addButtonSelectedListener(new IBooleanValueChangedListener() {
         @Override

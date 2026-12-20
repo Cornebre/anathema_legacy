@@ -32,6 +32,7 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
     IRegistry<String, IAdditionalPersisterFactory> persisters = characterGenerics.getAdditonalPersisterFactoryRegistry();
     models.register(GraceTemplate.ID, new GraceModelFactory());
     views.register(GraceTemplate.ID, new GraceViewFactory());
+    characterGenerics.getGlobalAdditionalTemplateRegistry().add(new GraceTemplate());
     persisters.register(GraceTemplate.ID, new GracePersisterFactory());
   }
 

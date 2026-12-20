@@ -2,6 +2,7 @@ package net.sf.anathema.character.presenter;
 
 import com.google.common.base.Function;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.IAdditionalViewFactory;
 import net.sf.anathema.character.generic.template.ICharacterTemplate;
@@ -149,7 +150,11 @@ public class CharacterPresenter implements Presenter, MultipleContentViewPresent
       String viewName = getString("AdditionalTemplateView.TabName." + model.getTemplateId());
       ICharacterType characterType = character.getCharacterTemplate().getTemplateType().getCharacterType();
       IView additionalView = viewFactory.createView(model, resources, characterType);
-      contentViews.add(new SimpleViewContentView(new ContentProperties(viewName), additionalView));
+      ContentProperties properties = new ContentProperties(viewName);
+      if (model instanceof ConditionallyVisibleModel) {
+        properties.setVisibility(new ModelTabVisibility(model, (ConditionallyVisibleModel) model));
+      }
+      contentViews.add(new SimpleViewContentView(properties, additionalView));
     }
     if (contentViews.size() == 0) {
       return multipleContentView;
