@@ -111,6 +111,11 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
       setExperiencedValue(Math.max(getCreationValue(), getExperiencedValue()));
   }
 
+  /** Tells views that the maximal value of this trait changed. */
+  public final void fireRangeChanged() {
+    rangeControl.announce().changeOccurred();
+  }
+
   @Override
   public final void addRangeListener(IChangeListener listener) {
     rangeControl.addListener(listener);

@@ -8,6 +8,7 @@ import net.sf.anathema.lib.exception.UnreachableCodeReachedException;
 /** Limits a trait to the current value of another trait. */
 public class TraitBasedLimitation implements ITraitLimitation {
 
+  private static final int MINIMUM_DISPLAYED = 5;
   private final ITraitType limitingType;
   private final int absoluteLimit;
 
@@ -18,7 +19,9 @@ public class TraitBasedLimitation implements ITraitLimitation {
 
   @Override
   public int getAbsoluteLimit(ILimitationContext limitationContext) {
-    return absoluteLimit;
+    // at least the usual five dots are shown, more only while the linked trait goes beyond them
+    int linked = limitationContext.getTraitCollection().getTrait(limitingType).getCurrentValue();
+    return Math.min(absoluteLimit, Math.max(MINIMUM_DISPLAYED, linked));
   }
 
   @Override

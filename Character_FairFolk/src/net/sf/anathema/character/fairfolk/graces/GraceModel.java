@@ -11,6 +11,7 @@ import net.sf.anathema.character.generic.framework.additionaltemplate.model.Cond
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.fairfolk.caste.FairFolkCaste;
+import net.sf.anathema.character.library.trait.DefaultTrait;
 import net.sf.anathema.character.fairfolk.grace.GraceTemplateFactory;
 import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel;
@@ -67,6 +68,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     final IIntValueChangedListener resync = new IIntValueChangedListener() {
       @Override
       public void valueChanged(int newValue) {
+        refreshRanges();
         synchroniseMajorGraces();
       }
     };
@@ -102,6 +104,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         @Override
         public void valueChanged(int newValue) {
           followVirtue(type, newValue);
+          refreshRanges();
           synchroniseMajorGraces();
         }
       });
@@ -134,6 +137,16 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   /** The Grace views and limits stop at the maximum rating, whatever the linked trait reaches. */
   private static int cap(int value) {
     return Math.min(value, GraceTemplateFactory.MAXIMUM_RATING);
+  }
+
+  /** The number of dots shown follows the linked trait, five at least. */
+  private void refreshRanges() {
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      IFavorableDefaultTrait grace = getGrace(type);
+      if (grace instanceof DefaultTrait) {
+        ((DefaultTrait) grace).fireRangeChanged();
+      }
+    }
   }
 
   private boolean isLocked() {
