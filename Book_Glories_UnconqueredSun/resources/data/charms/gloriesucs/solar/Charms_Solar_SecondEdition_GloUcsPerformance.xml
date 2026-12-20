@@ -56,40 +56,14 @@
           <charmAttribute attribute="Combo-OK" visualize="true" />
           <charmAttribute attribute="Social" visualize="true" />
           <charmAttribute attribute="Obvious" visualize="true" />
+          <repurchases trait="Performance">
+               <repurchase essence="7" trait="7" />
+               <repurchase essence="9" trait="9" />
+          </repurchases>
           <source source="GloriesUCS" />
      </charm>
-     <charm id="Solar.HorizonToHorizonPerformanceMethod7" exalt="Solar" group="Performance">
-          <prerequisite>
-               <trait id="Performance" value="7" />
-               <essence value="7" />
-               <charmReference id="Solar.HorizonToHorizonPerformanceMethod6" />
-          </prerequisite>
-          <cost>
-               <essence cost="15" />
-               <willpower cost="1" />
-          </cost>
-          <duration amount="1" unit="action" />
-          <charmtype type="Reflexive" />
-          <charmAttribute attribute="Combo-OK" visualize="true" />
-          <charmAttribute attribute="Social" visualize="true" />
-          <charmAttribute attribute="Obvious" visualize="true" />
-          <source source="GloriesUCS" />
-     </charm>
-     <charm id="Solar.HorizonToHorizonPerformanceMethod9" exalt="Solar" group="Performance">
-          <prerequisite>
-               <trait id="Performance" value="9" />
-               <essence value="9" />
-               <charmReference id="Solar.HorizonToHorizonPerformanceMethod7" />
-          </prerequisite>
-          <cost>
-               <essence cost="15" />
-               <willpower cost="1" />
-          </cost>
-          <duration amount="1" unit="action" />
-          <charmtype type="Reflexive" />
-          <charmAttribute attribute="Combo-OK" visualize="true" />
-          <charmAttribute attribute="Social" visualize="true" />
-          <charmAttribute attribute="Obvious" visualize="true" />
-          <source source="GloriesUCS" />
-     </charm>
+     <renames>
+          <rename from="Solar.HorizonToHorizonPerformanceMethod7" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase1" />
+          <rename from="Solar.HorizonToHorizonPerformanceMethod9" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase2" />
+     </renames>
 </charmlist>
