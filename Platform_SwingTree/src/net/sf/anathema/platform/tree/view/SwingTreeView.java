@@ -72,11 +72,14 @@ public class SwingTreeView implements ITreeView<Cascade> {
     clear();
     cascade.setDelegate(newCascade);
     cascade.addTo(polygonPanel);
+    if (keptTransformation != null) {
+      polygonPanel.restoreTransformation(keptTransformation);
+    }
     loadListeners.announce().cascadeLoaded();
     if (keptTransformation == null) {
       new DefaultScaler(polygonPanel).scale();
     } else {
-      polygonPanel.restoreTransformation(keptTransformation);
+      polygonPanel.revalidate();
     }
   }
 
