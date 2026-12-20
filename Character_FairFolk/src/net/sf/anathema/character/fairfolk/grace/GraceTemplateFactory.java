@@ -16,6 +16,9 @@ public class GraceTemplateFactory implements TypedTraitTemplateFactory {
     this.fairFolk = fairFolk;
   }
 
+  /** Virtues can rise to 7 and Perception even higher; a Grace never exceeds the trait it is tied to. */
+  private static final int MAXIMUM_RATING = 12;
+
   @Override
   public ITraitTemplate create(ITraitType type) {
     final GraceType grace = (GraceType) type;
@@ -30,7 +33,7 @@ public class GraceTemplateFactory implements TypedTraitTemplateFactory {
     return GraceTraitTemplate.limitedBy(new GraceTraitTemplate.ITraitLimitationSource() {
       @Override
       public ITraitLimitation create() {
-        return new TraitBasedLimitation(GraceLinks.linkedTrait(grace), 5);
+        return new TraitBasedLimitation(GraceLinks.linkedTrait(grace), MAXIMUM_RATING);
       }
     }, start);
   }
