@@ -2,23 +2,23 @@
 	<additionalPools>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmanentSolarGlory"/>
-    		<peripheralPool multiplier="10"/>
+    		<otherPool id="ImmanentSolarGlory" multiplier="10"/>
     	</multilearnablePool>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmanentSolarGloryBureaucracy"/>
-    		<peripheralPool multiplier="10"/>
+    		<otherPool id="ImmanentSolarGloryBureaucracy" multiplier="10"/>
     	</multilearnablePool>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmanentSolarGloryLarceny"/>
-    		<peripheralPool multiplier="10"/>
+    		<otherPool id="ImmanentSolarGloryLarceny" multiplier="10"/>
     	</multilearnablePool>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmanentSolarGloryPerformance"/>
-    		<peripheralPool multiplier="10"/>
+    		<otherPool id="ImmanentSolarGloryPerformance" multiplier="10"/>
     	</multilearnablePool>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmanentSolarGloryWar"/>
-    		<peripheralPool multiplier="10"/>
+    		<otherPool id="ImmanentSolarGloryWar" multiplier="10"/>
     	</multilearnablePool>
     	<multilearnablePool>
     		<charmReference id="Solar.ImmortalCaptainsAdvantages"/>
