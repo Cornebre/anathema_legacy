@@ -52,7 +52,7 @@
           </cost>
           <duration duration="Permanent" />
           <charmtype type="Permanent" />
-          <repurchases limit="6" />
+          <repurchases limit="10" />
           <source source="GloriesUCS" />
      </charm>
 </charmlist>
