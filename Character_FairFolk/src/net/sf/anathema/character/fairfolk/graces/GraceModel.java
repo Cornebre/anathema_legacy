@@ -141,8 +141,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   /** The number of dots shown follows the linked trait, five at least. */
   private void refreshRanges() {
-    for (GraceType type : GraceLinks.PURCHASABLE) {
-      IFavorableDefaultTrait grace = getGrace(type);
+    for (IFavorableDefaultTrait grace : allGraces) {
       if (grace instanceof DefaultTrait) {
         ((DefaultTrait) grace).fireRangeChanged();
       }

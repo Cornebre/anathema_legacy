@@ -5,27 +5,47 @@ import net.sf.anathema.character.generic.template.ITraitLimitation;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.lib.exception.UnreachableCodeReachedException;
 
-/** Limits a trait to the current value of another trait. */
+/**
+ * Limits a Grace to the current value of the trait it is tied to (or to a fixed value for the Heart).
+ * All Graces display the same number of dots: five at least, more when any linked trait goes beyond them.
+ */
 public class TraitBasedLimitation implements ITraitLimitation {
 
   private static final int MINIMUM_DISPLAYED = 5;
   private final ITraitType limitingType;
+  private final int fixedLimit;
   private final int absoluteLimit;
+  private final ITraitType[] allLinkedTypes;
 
-  public TraitBasedLimitation(ITraitType limitingType, int absoluteLimit) {
+  public TraitBasedLimitation(ITraitType limitingType, int absoluteLimit, ITraitType[] allLinkedTypes) {
+    this(limitingType, 0, absoluteLimit, allLinkedTypes);
+  }
+
+  public TraitBasedLimitation(int fixedLimit, int absoluteLimit, ITraitType[] allLinkedTypes) {
+    this(null, fixedLimit, absoluteLimit, allLinkedTypes);
+  }
+
+  private TraitBasedLimitation(ITraitType limitingType, int fixedLimit, int absoluteLimit, ITraitType[] allLinkedTypes) {
     this.limitingType = limitingType;
+    this.fixedLimit = fixedLimit;
     this.absoluteLimit = absoluteLimit;
+    this.allLinkedTypes = allLinkedTypes;
   }
 
   @Override
   public int getAbsoluteLimit(ILimitationContext limitationContext) {
-    // at least the usual five dots are shown, more only while the linked trait goes beyond them
-    int linked = limitationContext.getTraitCollection().getTrait(limitingType).getCurrentValue();
-    return Math.min(absoluteLimit, Math.max(MINIMUM_DISPLAYED, linked));
+    int displayed = MINIMUM_DISPLAYED;
+    for (ITraitType type : allLinkedTypes) {
+      displayed = Math.max(displayed, limitationContext.getTraitCollection().getTrait(type).getCurrentValue());
+    }
+    return Math.min(absoluteLimit, displayed);
   }
 
   @Override
   public int getCurrentMaximum(ILimitationContext limitationContext, boolean modified) {
+    if (limitingType == null) {
+      return fixedLimit;
+    }
     return limitationContext.getTraitCollection().getTrait(limitingType).getCurrentValue();
   }
 

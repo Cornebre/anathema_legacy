@@ -26,6 +26,11 @@ public class GraceTraitTemplate extends AbstractTraitTemplate {
     return new GraceTraitTemplate(minimum, minimum, new StaticTraitLimitation(maximum));
   }
 
+  /** Like derived, with a custom limitation. */
+  public static GraceTraitTemplate derived(int minimum, ITraitLimitation limitation) {
+    return new GraceTraitTemplate(minimum, minimum, limitation);
+  }
+
   private GraceTraitTemplate(int minimum, int startValue, ITraitLimitation limitation) {
     super(startValue, LowerableState.Default, startValue);
     this.minimum = minimum;
