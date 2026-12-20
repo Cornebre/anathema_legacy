@@ -51,6 +51,11 @@ public enum FairFolkCaste implements ICasteType {
     return ascendant != null;
   }
 
+  public boolean involves(FairFolkCaste commoner) {
+    String grace = commoner == Guide ? "Way" : commoner.name();
+    return grace.equals(ascendant) || grace.equals(shadowed);
+  }
+
   public static FairFolkCaste[] commonerValues() {
     return new FairFolkCaste[]{Diplomat, Entertainer, Warrior, Worker, Guide};
   }

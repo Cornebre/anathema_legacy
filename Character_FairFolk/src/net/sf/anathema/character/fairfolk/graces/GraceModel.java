@@ -279,6 +279,17 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     if (majors.size() == 1 && !isNobleTemplate()) {
       return majors.get(0).name();
     }
+    if (majors.size() == 1 && isNobleTemplate()) {
+      java.util.Set<String> allowed = allowedCasteIds();
+      if (allowed != null && !allowed.contains(currentCasteId)) {
+        for (FairFolkCaste noble : FairFolkCaste.nobleValues()) {
+          if (allowed.contains(noble.name())) {
+            return noble.name();
+          }
+        }
+      }
+      return null;
+    }
     if (majors.size() == 2 && isNobleTemplate()) {
       List<FairFolkCaste> candidates = FairFolkCaste.noblesOf(majors.get(0), majors.get(1));
       for (FairFolkCaste candidate : candidates) {
@@ -289,6 +300,39 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       return candidates.isEmpty() ? null : candidates.get(0).name();
     }
     return null;
+  }
+
+  /** Castes matching the Major Graces chosen so far; all castes of the template while none is chosen. */
+  @Override
+  public java.util.Set<String> allowedCasteIds() {
+    if (!fairFolk) {
+      return null;
+    }
+    List<FairFolkCaste> majors = new ArrayList<>();
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      FairFolkCaste caste = casteOf(type);
+      if (caste != null && getGrace(type).getFavorization().isFavored()) {
+        majors.add(caste);
+      }
+    }
+    java.util.Set<String> ids = new java.util.HashSet<>();
+    if (majors.isEmpty()) {
+      return null;
+    }
+    if (!isNobleTemplate()) {
+      ids.add(majors.get(0).name());
+    } else if (majors.size() == 1) {
+      for (FairFolkCaste noble : FairFolkCaste.nobleValues()) {
+        if (noble.involves(majors.get(0))) {
+          ids.add(noble.name());
+        }
+      }
+    } else {
+      for (FairFolkCaste noble : FairFolkCaste.noblesOf(majors.get(0), majors.get(1))) {
+        ids.add(noble.name());
+      }
+    }
+    return ids;
   }
 
   private boolean isNobleTemplate() {

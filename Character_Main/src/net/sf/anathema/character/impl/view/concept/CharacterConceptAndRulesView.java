@@ -26,7 +26,7 @@ import static net.sf.anathema.lib.gui.layout.LayoutUtils.withoutInsets;
 
 public class CharacterConceptAndRulesView implements ICharacterConceptAndRulesView,
         IInitializableContentView<ICharacterConceptAndRulesViewProperties> {
-  private final JPanel conceptPanel = new JPanel(new MigLayout(withoutInsets().wrapAfter(2).debug(1)));
+  private final JPanel conceptPanel = new JPanel(new MigLayout(withoutInsets().wrapAfter(2)));
   private final JPanel rulesPanel = new JPanel(new MigLayout(withoutInsets()));
   private final JPanel content = new JPanel(new MigLayout(withoutInsets().wrapAfter(1)));
   private final JPanel buttonPanel = new JPanel(new GridLayout(1, 0));

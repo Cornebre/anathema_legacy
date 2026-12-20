@@ -5,4 +5,7 @@ public interface CasteSuggestingModel {
 
   /** @return the id of the caste the character should have, or null if there is no opinion. */
   String suggestCasteId(String currentCasteId);
+
+  /** @return the ids of the castes that may be chosen right now, or null if every caste may be chosen. */
+  java.util.Set<String> allowedCasteIds();
 }

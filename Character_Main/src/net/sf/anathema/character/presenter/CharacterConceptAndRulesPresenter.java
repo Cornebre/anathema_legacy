@@ -216,6 +216,20 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
         casteView.setSelectedObject(caste.getType());
       }
     });
+    final java.util.List<ICasteType> allCastes = java.util.Arrays.asList(casteTypes);
+    final java.util.List<ICasteType>[] shown = new java.util.List[]{new java.util.ArrayList<>(allCastes)};
+    character.getCharacterContext().getCharacterListening().addChangeListener(new net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter() {
+      @Override
+      public void characterChanged() {
+        java.util.List<ICasteType> allowed = allowedCastes(allCastes);
+        if (allowed.equals(shown[0])) {
+          return;
+        }
+        shown[0] = allowed;
+        casteView.setObjects(allowed.toArray(new ICasteType[allowed.size()]));
+        casteView.setSelectedObject(caste.getType());
+      }
+    });
     character.getCharacterContext().getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
       @Override
       public void experiencedChanged(boolean experienced) {
@@ -224,5 +238,24 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
     });
     casteView.setEnabled(!character.isExperienced());
     return true;
+  }
+
+  /** Additional models (e.g. the Fair Folk Graces) may restrict the castes that can currently be chosen. */
+  private java.util.List<ICasteType> allowedCastes(java.util.List<ICasteType> all) {
+    java.util.List<ICasteType> result = new java.util.ArrayList<>(all);
+    for (net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel model : character.getExtendedConfiguration().getAdditionalModels()) {
+      if (model instanceof net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel) {
+        java.util.Set<String> allowed = ((net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel) model).allowedCasteIds();
+        if (allowed != null) {
+          java.util.Iterator<ICasteType> it = result.iterator();
+          while (it.hasNext()) {
+            if (!allowed.contains(it.next().getId())) {
+              it.remove();
+            }
+          }
+        }
+      }
+    }
+    return result;
   }
 }
