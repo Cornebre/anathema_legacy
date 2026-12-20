@@ -18,6 +18,7 @@ import net.sf.anathema.platform.tree.view.interaction.ToolTipListener;
 import org.jmock.example.announcer.Announcer;
 
 import javax.swing.JComponent;
+import java.awt.geom.AffineTransform;
 
 import static net.sf.anathema.lib.gui.swing.ColorUtilities.toAwtColor;
 
@@ -67,11 +68,16 @@ public class SwingTreeView implements ITreeView<Cascade> {
 
   @Override
   public void loadCascade(Cascade newCascade, boolean resetView) throws CascadeLoadException {
+    AffineTransform keptTransformation = resetView ? null : polygonPanel.copyTransformation();
     clear();
     cascade.setDelegate(newCascade);
     cascade.addTo(polygonPanel);
     loadListeners.announce().cascadeLoaded();
-    new DefaultScaler(polygonPanel).scale();
+    if (keptTransformation == null) {
+      new DefaultScaler(polygonPanel).scale();
+    } else {
+      polygonPanel.restoreTransformation(keptTransformation);
+    }
   }
 
   @Override

@@ -97,6 +97,15 @@ public class PolygonPanel extends JPanel {
     transform.translate(x / scale, y / scale);
   }
 
+  public AffineTransform copyTransformation() {
+    return new AffineTransform(transform);
+  }
+
+  public void restoreTransformation(AffineTransform saved) {
+    transform.setTransform(saved);
+    repaint();
+  }
+
   public void resetTransformation() {
     transform.setToIdentity();
     repaint();
