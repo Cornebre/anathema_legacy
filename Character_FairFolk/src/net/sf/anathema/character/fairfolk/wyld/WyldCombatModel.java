@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
+import net.sf.anathema.character.generic.traits.types.AttributeType;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.lib.control.IChangeListener;
@@ -51,6 +52,47 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
       best = Math.max(best, value(attribute));
     }
     return best + highestAbility(grace);
+  }
+
+  @Override
+  public int getEntanglementPool(ShapingGrace grace) {
+    ITraitType[] attributes;
+    switch (grace) {
+      case Cup:
+        attributes = new ITraitType[]{AttributeType.Charisma, AttributeType.Manipulation};
+        break;
+      case Staff:
+        attributes = new ITraitType[]{AttributeType.Charisma, AttributeType.Intelligence};
+        break;
+      case Sword:
+        attributes = new ITraitType[]{AttributeType.Dexterity, AttributeType.Strength};
+        break;
+      case Way:
+        attributes = new ITraitType[]{AttributeType.Perception, AttributeType.Wits};
+        break;
+      default:
+        return -1;
+    }
+    int best = 0;
+    for (ITraitType attribute : attributes) {
+      best = Math.max(best, value(attribute));
+    }
+    return best + highestAbility(grace);
+  }
+
+  @Override
+  public int getSurveyPool() {
+    return value(AttributeType.Perception) + value(AbilityType.Awareness);
+  }
+
+  @Override
+  public int getHidePool() {
+    return value(AttributeType.Intelligence) + value(AbilityType.Stealth);
+  }
+
+  @Override
+  public int getSlidePool() {
+    return value(AttributeType.Intelligence) + value(AbilityType.Craft);
   }
 
   @Override

@@ -11,6 +11,18 @@ public interface IWyldCombatModel extends IAdditionalModel {
   /** Basic shaping action: best allowed Attribute + highest Ability of the Grace. */
   int getShapingRoll(ShapingGrace grace);
 
+  /** Entanglement dice pool (Errata/ch. 5) without accuracy, or -1 for the Ring, which has none. */
+  int getEntanglementPool(ShapingGrace grace);
+
+  /** Ring-shaping survey of the waypoints: Perception + Awareness. */
+  int getSurveyPool();
+
+  /** Staff-shaping hiding from a survey: Intelligence + Stealth. */
+  int getHidePool();
+
+  /** Ring-shaping slide of the waypoints along Creation's edge: Intelligence + Craft (-2 external penalty). */
+  int getSlidePool();
+
   /** Base shaping damage without weapon damage. */
   int getBaseDamage(ShapingGrace grace);
 
