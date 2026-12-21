@@ -201,6 +201,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       content.rectangle(x + i * (SQUARE + SQUARE_GAP), y, SQUARE, SQUARE);
       content.stroke();
     }
+    content.setColorStroke(BaseColor.BLACK);
     content.setColorFill(BaseColor.BLACK);
   }
 
@@ -211,7 +212,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
       int levels = Math.max(1, model.getHealthLevels(grace));
-      put(graphics, text(grace.name()) + " (" + text(grace.getVirtue().getId()) + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, text(grace.name()) + " (" + text(grace.getVirtue() != null ? grace.getVirtue().getId() : "Willpower") + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
       drawSquares(graphics, squaresX, y, levels, levels, maximum, 1f);
       y -= LINE_HEIGHT;
     }

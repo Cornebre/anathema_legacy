@@ -56,7 +56,7 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
 
   @Override
   public int getShapingDefence(ShapingGrace grace) {
-    return (int) Math.ceil((value(grace.getAttackAttribute()) + highestAbility(grace)) / 2.0);
+    return (int) Math.ceil((value(grace.getDefenceAttribute()) + highestAbility(grace)) / 2.0);
   }
 
   @Override
@@ -75,7 +75,11 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
 
   @Override
   public int getHealthLevels(ShapingGrace grace) {
-    return hasGrace(grace) ? value(grace.getVirtue()) + value(grace.getGrace()) : 0;
+    if (!hasGrace(grace)) {
+      return 0;
+    }
+    int base = grace.getVirtue() != null ? value(grace.getVirtue()) : value(OtherTraitType.Willpower) / 2;
+    return base + value(grace.getGrace());
   }
 
   @Override
