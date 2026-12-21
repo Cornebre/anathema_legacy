@@ -183,22 +183,21 @@ public class WyldCombatPageEncoder implements PageEncoder {
       y -= traitEncoder.getTraitHeight() - 1;
       traitEncoder.encodeDotsCenteredAndUngrouped(graphics, new Position(x, y), width, rating, maximum);
       y -= traitEncoder.getTraitHeight() - 1;
-      drawSquares(graphics, x + (width - squaresWidth(maximum)) / 2, y, rating, rating, maximum, 0.8f);
+      // same spacing as PdfTraitEncoder uses for the dots, so each square sits under its dot like in the Virtues
+      float dotSpacing = (width - maximum * SQUARE) / (maximum + 1);
+      float neededWidth = maximum * SQUARE + (maximum - 1) * dotSpacing;
+      drawSquares(graphics, x + (width - neededWidth) / 2, y, rating, maximum, 0.8f, SQUARE + dotSpacing);
     }
   }
 
-  private float squaresWidth(int count) {
-    return count * SQUARE + (count - 1) * SQUARE_GAP;
-  }
-
-  /** Squares to tick off: the first {@code open} are usable, the rest up to {@code total} get a light grey outline (not yet gained). */
-  private void drawSquares(SheetGraphics graphics, float x, float y, int open, int unused, int total, float lineWidth) {
+  /** Squares to tick off: the first {@code open} are drawn black, the rest up to {@code total} get a light grey outline (not yet gained). */
+  private void drawSquares(SheetGraphics graphics, float x, float y, int open, int total, float lineWidth, float step) {
     PdfContentByte content = graphics.getDirectContent();
     content.setLineWidth(lineWidth);
     for (int i = 0; i < total; i++) {
       // like the health levels of the main sheet: not yet gained is a light grey outline, nothing filled
       content.setColorStroke(i < open ? BaseColor.BLACK : BaseColor.LIGHT_GRAY);
-      content.rectangle(x + i * (SQUARE + SQUARE_GAP), y, SQUARE, SQUARE);
+      content.rectangle(x + i * step, y, SQUARE, SQUARE);
       content.stroke();
     }
     content.setColorStroke(BaseColor.BLACK);
@@ -213,7 +212,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     for (ShapingGrace grace : ShapingGrace.values()) {
       int levels = Math.max(1, model.getHealthLevels(grace));
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue() != null ? grace.getVirtue().getId() : "Willpower") + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      drawSquares(graphics, squaresX, y, levels, levels, maximum, 1f);
+      drawSquares(graphics, squaresX, y, levels, maximum, 1f, SQUARE + SQUARE_GAP);
       y -= LINE_HEIGHT;
     }
   }
