@@ -163,7 +163,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float[] blockStart = {0.19f, 0.60f};
     float blockWidth = 0.39f;
     // columns inside a block, as fractions of the block width
-    float graceX = 0, nameX = 0.12f, accX = 0.62f, dmgX = 0.75f, defX = 0.88f;
+    float graceX = 0, nameX = 0.12f, accX = 0.57f, dmgX = 0.71f, defX = 0.85f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Weapon"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.ShapingRoll"), bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
@@ -195,19 +195,19 @@ public class WyldCombatPageEncoder implements PageEncoder {
       IWeaponStats weapon = slot < weapons.length ? weapons[slot] : null;
       if (weapon == null || graceOf(weapon) == null) {
         blank(graphics, x + w * graceX, rowY, w * 0.10f);
-        blank(graphics, x + w * nameX, rowY, w * 0.47f);
-        blank(graphics, x + w * accX, rowY, w * 0.11f);
-        blank(graphics, x + w * dmgX, rowY, w * 0.11f);
-        blank(graphics, x + w * defX, rowY, w * 0.11f);
+        blank(graphics, x + w * nameX, rowY, w * 0.42f);
+        blank(graphics, x + w * accX, rowY, w * 0.12f);
+        blank(graphics, x + w * dmgX, rowY, w * 0.12f);
+        blank(graphics, x + w * defX, rowY, w * 0.12f);
         continue;
       }
       ShapingGrace grace = graceOf(weapon);
       put(graphics, grace == null ? "" : text("FairFolk.Wyld.Short." + grace.name()), x + w * graceX, rowY, PdfContentByte.ALIGN_LEFT);
       put(graphics, weaponName(weapon), x + w * nameX, rowY, PdfContentByte.ALIGN_LEFT);
-      put(graphics, String.valueOf(model.getShapingPool(grace) + weapon.getAccuracy()), x + w * accX, rowY, PdfContentByte.ALIGN_LEFT);
-      put(graphics, String.valueOf(model.getBaseDamage(grace) + weapon.getDamage()), x + w * dmgX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, signed(weapon.getAccuracy()) + " (" + (model.getShapingPool(grace) + weapon.getAccuracy()) + ")", x + w * accX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, signed(weapon.getDamage()) + " (" + (model.getBaseDamage(grace) + weapon.getDamage()) + ")", x + w * dmgX, rowY, PdfContentByte.ALIGN_LEFT);
       int weaponDefence = weapon.getDefence() == null ? 0 : weapon.getDefence();
-      put(graphics, String.valueOf(model.getShapingDefence(grace, weaponDefence)), x + w * defX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, signed(weaponDefence) + " (" + model.getShapingDefence(grace, weaponDefence) + ")", x + w * defX, rowY, PdfContentByte.ALIGN_LEFT);
     }
     y = top - LINE_HEIGHT * (rows + 1);
     graphics.drawComment(text("FairFolk.Wyld.ArsenalNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
@@ -225,6 +225,10 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private IWeaponStats[] getShapingWeapons() {
     IEquipmentAdditionalModel equipment = (IEquipmentAdditionalModel) currentCharacter.getAdditionalModel(IEquipmentAdditionalModelTemplate.ID);
     return equipment == null ? new IWeaponStats[0] : equipment.getPrintModel().getPrintShapingWeapons(resources);
+  }
+
+  private static String signed(int value) {
+    return value >= 0 ? "+" + value : String.valueOf(value);
   }
 
   private ShapingGrace graceOf(IWeaponStats weapon) {
