@@ -210,7 +210,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float squaresX = bounds.x + bounds.width * 0.30f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
-      int levels = model.getHealthLevels(grace);
+      int levels = Math.max(1, model.getHealthLevels(grace));
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue().getId()) + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
       drawSquares(graphics, squaresX, y, levels, levels, maximum, 1f);
       y -= LINE_HEIGHT;
