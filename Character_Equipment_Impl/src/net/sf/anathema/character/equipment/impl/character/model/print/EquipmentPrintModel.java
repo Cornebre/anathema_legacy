@@ -38,8 +38,33 @@ public class EquipmentPrintModel implements IEquipmentPrintModel {
   @Override
   public IWeaponStats[] getPrintWeapons(Resources resources) {
     List<IWeaponStats> printStats = getNaturalWeaponList();
-    printStats.addAll(getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources)));
+    for (IWeaponStats stats : getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources))) {
+      if (!isShapingWeapon(stats)) {
+        printStats.add(stats);
+      }
+    }
     return printStats.toArray(new IWeaponStats[printStats.size()]);
+  }
+
+  @Override
+  public IWeaponStats[] getPrintShapingWeapons(Resources resources) {
+    List<IWeaponStats> printStats = new ArrayList<>();
+    for (IWeaponStats stats : getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources))) {
+      if (isShapingWeapon(stats)) {
+        printStats.add(stats);
+      }
+    }
+    return printStats.toArray(new IWeaponStats[printStats.size()]);
+  }
+
+  @Override
+  public boolean isShapingWeapon(IWeaponStats stats) {
+    for (net.sf.anathema.lib.util.Identified tag : stats.getTags()) {
+      if (tag.getId().endsWith("Shaping")) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private List<IWeaponStats> getNaturalWeaponList() {

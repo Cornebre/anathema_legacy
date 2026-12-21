@@ -23,7 +23,13 @@ import net.sf.anathema.framework.reporting.pdf.PageSize;
 import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.IDreamingForm;
 import net.sf.anathema.character.generic.traits.types.GraceType;
+import net.sf.anathema.character.equipment.IEquipmentAdditionalModelTemplate;
+import net.sf.anathema.character.equipment.character.EquipmentObjectPresenter;
+import net.sf.anathema.character.equipment.character.model.IEquipmentAdditionalModel;
+import net.sf.anathema.character.generic.character.IGenericCharacter;
+import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
 import net.sf.anathema.lib.resources.Resources;
+import net.sf.anathema.lib.util.Identified;
 
 import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.LINE_HEIGHT;
 import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.PADDING;
@@ -43,6 +49,8 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private final Resources resources;
   private final PageConfiguration pageConfiguration;
   private final PdfBoxEncoder boxEncoder = new PdfBoxEncoder();
+  private IGenericCharacter currentCharacter;
+  private static final int WEAPON_SLOTS = 10;
 
   public WyldCombatPageEncoder(Resources resources, PageSize pageSize) {
     this.resources = resources;
@@ -122,6 +130,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
 
     @Override
     public void encode(SheetGraphics graphics, ReportSession session, Bounds bounds) throws DocumentException {
+      currentCharacter = session.getCharacter();
       encode(graphics, (IWyldCombatModel) session.getCharacter().getAdditionalModel(WyldCombatTemplate.ID), bounds);
     }
 
@@ -148,43 +157,93 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.drawMissingTextLine(new Position(x, y), width);
   }
 
-  /** The Grace values on the left, then two columns of weapon slots; every Grace gets two weapon slots, one per column. */
+  /** The Grace values on the left, then 10 weapon slots in two blocks of five: Grace, Weapon, Acc, Dmg, Def. */
   private void encodeArsenal(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
     float[] blockStart = {0.19f, 0.60f};
     float blockWidth = 0.39f;
+    // columns inside a block, as fractions of the block width
+    float graceX = 0, nameX = 0.12f, accX = 0.62f, dmgX = 0.75f, defX = 0.88f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Weapon"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.ShapingRoll"), bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.Damage"), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
     for (float start : blockStart) {
       float x = bounds.x + width * start;
-      put(graphics, text("FairFolk.Wyld.Weapon.Name"), x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, text("FairFolk.Wyld.Accuracy"), x + width * blockWidth * 0.60f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, text("FairFolk.Wyld.WeaponDamage"), x + width * blockWidth * 0.73f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, text("FairFolk.Wyld.WeaponDefence"), x + width * blockWidth * 0.86f, y, PdfContentByte.ALIGN_LEFT);
+      float w = width * blockWidth;
+      put(graphics, text("FairFolk.Wyld.Weapon"), x + w * graceX, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, text("FairFolk.Wyld.Weapon.Name"), x + w * nameX, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, text("FairFolk.Wyld.Accuracy"), x + w * accX, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, text("FairFolk.Wyld.WeaponDamage"), x + w * dmgX, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, text("FairFolk.Wyld.WeaponDefence"), x + w * defX, y, PdfContentByte.ALIGN_LEFT);
     }
+    IWeaponStats[] weapons = getShapingWeapons();
+    float top = y;
     for (ShapingGrace grace : ShapingGrace.values()) {
-      for (int line = 0; line < 1; line++) {
-        y -= LINE_HEIGHT;
-        if (line == 0) {
-          boolean has = model.hasGrace(grace);
-          put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-          put(graphics, has ? "(" + model.getShapingRoll(grace) + ")" : "-", bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
-          put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
-        }
-        for (int block = 0; block < blockStart.length; block++) {
-          float x = bounds.x + width * blockStart[block];
-          float w = width * blockWidth;
-          blank(graphics, x, y, w * 0.55f);
-          for (float f : new float[]{0.60f, 0.73f, 0.86f}) {
-            blank(graphics, x + w * f, y, w * 0.11f);
-          }
+      y -= LINE_HEIGHT;
+      boolean has = model.hasGrace(grace);
+      put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? "(" + model.getShapingRoll(grace) + ")" : "-", bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    }
+    int rows = ShapingGrace.values().length;
+    for (int slot = 0; slot < WEAPON_SLOTS; slot++) {
+      int block = slot / rows;
+      float x = bounds.x + width * blockStart[block];
+      float w = width * blockWidth;
+      float rowY = top - LINE_HEIGHT * (slot % rows + 1);
+      IWeaponStats weapon = slot < weapons.length ? weapons[slot] : null;
+      if (weapon == null) {
+        blank(graphics, x + w * graceX, rowY, w * 0.10f);
+        blank(graphics, x + w * nameX, rowY, w * 0.47f);
+        blank(graphics, x + w * accX, rowY, w * 0.11f);
+        blank(graphics, x + w * dmgX, rowY, w * 0.11f);
+        blank(graphics, x + w * defX, rowY, w * 0.11f);
+        continue;
+      }
+      java.util.List<ShapingGrace> graces = gracesOf(weapon);
+      StringBuilder label = new StringBuilder();
+      int pool = 0;
+      int damage = 0;
+      for (ShapingGrace grace : graces) {
+        label.append(label.length() > 0 ? "/" : "").append(text("FairFolk.Wyld.Short." + grace.name()));
+        pool = Math.max(pool, model.getShapingPool(grace));
+        damage = Math.max(damage, model.getBaseDamage(grace));
+      }
+      put(graphics, label.toString(), x + w * graceX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, weaponName(weapon), x + w * nameX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, String.valueOf(pool + weapon.getAccuracy()), x + w * accX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, String.valueOf(damage + weapon.getDamage()), x + w * dmgX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, weapon.getDefence() == null ? "-" : String.valueOf(weapon.getDefence()), x + w * defX, rowY, PdfContentByte.ALIGN_LEFT);
+    }
+    y = top - LINE_HEIGHT * (rows + 1);
+    graphics.drawComment(text("FairFolk.Wyld.ArsenalNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
+  }
+
+  private String weaponName(IWeaponStats weapon) {
+    if (weapon.getName() == null) {
+      return "";
+    }
+    String name = weapon.getName().getId();
+    String key = EquipmentObjectPresenter.EQUIPMENT_NAME_PREFIX + name;
+    return resources.supportsKey(key) ? resources.getString(key) : name;
+  }
+
+  private IWeaponStats[] getShapingWeapons() {
+    IEquipmentAdditionalModel equipment = (IEquipmentAdditionalModel) currentCharacter.getAdditionalModel(IEquipmentAdditionalModelTemplate.ID);
+    return equipment == null ? new IWeaponStats[0] : equipment.getPrintModel().getPrintShapingWeapons(resources);
+  }
+
+  private java.util.List<ShapingGrace> gracesOf(IWeaponStats weapon) {
+    java.util.List<ShapingGrace> graces = new java.util.ArrayList<>();
+    for (Identified tag : weapon.getTags()) {
+      for (ShapingGrace grace : ShapingGrace.values()) {
+        if (tag.getId().equals(grace.name() + "Shaping")) {
+          graces.add(grace);
         }
       }
     }
-    y -= LINE_HEIGHT;
-    graphics.drawComment(text("FairFolk.Wyld.ArsenalNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
+    return graces;
   }
 
   private static final String[][] COMMON_ACTIONS = {
