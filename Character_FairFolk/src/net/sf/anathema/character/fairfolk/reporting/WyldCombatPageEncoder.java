@@ -1,6 +1,9 @@
 package net.sf.anathema.character.fairfolk.reporting;
 
 import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.Chunk;
+import com.itextpdf.text.Font;
+import com.itextpdf.text.Phrase;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.PdfContentByte;
 import net.sf.anathema.character.fairfolk.wyld.IWyldCombatModel;
@@ -291,5 +294,19 @@ public class WyldCombatPageEncoder implements PageEncoder {
       }
       y -= 3;
     }
+    encodeEmptyTrackNotes(graphics, new Bounds(bounds.x, bounds.getMinY(), bounds.width, y - bounds.getMinY()));
+  }
+
+  /** What an attacker gains once a track is full of shaping damage (Graceful Wicked Masques, ch. 5, and the Errata for the Way). */
+  private void encodeEmptyTrackNotes(SheetGraphics graphics, Bounds bounds) {
+    Font bold = graphics.createCommentFont();
+    bold.setStyle(Font.BOLD);
+    Phrase phrase = new Phrase("", graphics.createCommentFont());
+    phrase.add(new Chunk(text("FairFolk.Wyld.Track.Header") + "\n", bold));
+    for (String grace : new String[]{"Cup", "Ring", "Staff", "Sword", "Way"}) {
+      phrase.add(new Chunk(text("FairFolk.Wyld.Track." + grace + ".Name") + ": ", bold));
+      phrase.add(new Chunk(text("FairFolk.Wyld.Track." + grace) + "\n", graphics.createCommentFont()));
+    }
+    graphics.createSimpleColumn(bounds).withLeading(6.5f).andTextPart(phrase).encode();
   }
 }
