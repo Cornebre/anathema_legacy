@@ -30,7 +30,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 12;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
-  private static final float HEALTH_HEIGHT = LINE_HEIGHT * 2 * ROWS + 24;
+  private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
   private static final int SQUARE_GAP = 2;
 
@@ -183,7 +183,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       y -= traitEncoder.getTraitHeight() - 1;
       traitEncoder.encodeDotsCenteredAndUngrouped(graphics, new Position(x, y), width, rating, maximum);
       y -= traitEncoder.getTraitHeight() - 1;
-      drawSquares(graphics, x + (width - squaresWidth(maximum)) / 2, y, rating, rating, maximum);
+      drawSquares(graphics, x + (width - squaresWidth(maximum)) / 2, y, rating, rating, maximum, 0.8f);
     }
   }
 
@@ -192,9 +192,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
   }
 
   /** Squares to tick off: the first {@code open} are usable, the rest up to {@code total} get a light grey outline (not yet gained). */
-  private void drawSquares(SheetGraphics graphics, float x, float y, int open, int unused, int total) {
+  private void drawSquares(SheetGraphics graphics, float x, float y, int open, int unused, int total, float lineWidth) {
     PdfContentByte content = graphics.getDirectContent();
-    content.setLineWidth(0.8f);
+    content.setLineWidth(lineWidth);
     for (int i = 0; i < total; i++) {
       // like the health levels of the main sheet: not yet gained is a light grey outline, nothing filled
       content.setColorStroke(i < open ? BaseColor.BLACK : BaseColor.LIGHT_GRAY);
@@ -204,20 +204,15 @@ public class WyldCombatPageEncoder implements PageEncoder {
     content.setColorFill(BaseColor.BLACK);
   }
 
-  /** Per Grace: channels and health levels as squares, greyed out where the track can still grow. */
+  /** One health track per Grace, drawn like the health levels of the main sheet; light grey where the track can still grow. */
   private void encodeHealth(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    int maximum = model.getDisplayMaximum();
-    float squaresX = bounds.x + bounds.width * 0.36f;
+    int maximum = model.getDisplayMaximum() + 5;
+    float squaresX = bounds.x + bounds.width * 0.30f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
-      int channels = model.getChannels(grace);
       int levels = model.getHealthLevels(grace);
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue().getId()) + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, text("FairFolk.Wyld.Channels"), bounds.x + bounds.width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
-      drawSquares(graphics, squaresX, y, channels, channels, maximum);
-      y -= LINE_HEIGHT;
-      put(graphics, text("FairFolk.Wyld.HealthLevels"), bounds.x + bounds.width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
-      drawSquares(graphics, squaresX, y, levels, levels, maximum + 5);
+      drawSquares(graphics, squaresX, y, levels, levels, maximum, 1f);
       y -= LINE_HEIGHT;
     }
   }
