@@ -25,8 +25,29 @@ public class EquipmentPrintModel implements IEquipmentPrintModel {
   @Override
   public IArmourStats[] getPrintArmours() {
     List<IArmourStats> printStats = getNaturalArmourList();
-    printStats.addAll(getPrintEquipmentList(IArmourStats.class, new ArmourStatsDecorationFactory()));
+    printStats.addAll(getPrintedArmours(false));
     return printStats.toArray(new IArmourStats[printStats.size()]);
+  }
+
+  @Override
+  public IArmourStats[] getPrintShapingArmours() {
+    List<IArmourStats> printStats = getPrintedArmours(true);
+    return printStats.toArray(new IArmourStats[printStats.size()]);
+  }
+
+  /** Armour stats are told apart before the print decoration renames them: shaping armour is the stat named "Shaping". */
+  private List<IArmourStats> getPrintedArmours(boolean shaping) {
+    ArmourStatsDecorationFactory factory = new ArmourStatsDecorationFactory();
+    List<IArmourStats> printStats = new ArrayList<>();
+    for (IEquipmentItem item : collection.getEquipmentItems()) {
+      for (IArmourStats stats : getPrintedStats(item, IArmourStats.class)) {
+        boolean isShaping = stats.getName() != null && "Shaping".equals(stats.getName().getId());
+        if (isShaping == shaping) {
+          printStats.add(factory.createRenamedPrintDecoration(item, stats));
+        }
+      }
+    }
+    return printStats;
   }
 
   private List<IArmourStats> getNaturalArmourList() {

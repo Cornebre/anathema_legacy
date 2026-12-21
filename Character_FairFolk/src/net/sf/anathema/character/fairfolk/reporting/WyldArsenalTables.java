@@ -9,6 +9,7 @@ import com.itextpdf.text.pdf.PdfPTable;
 import net.sf.anathema.character.equipment.character.EquipmentObjectPresenter;
 import net.sf.anathema.character.fairfolk.wyld.IWyldCombatModel;
 import net.sf.anathema.character.fairfolk.wyld.ShapingGrace;
+import net.sf.anathema.character.generic.equipment.weapon.IArmourStats;
 import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
 import net.sf.anathema.character.generic.util.IStats;
 import net.sf.anathema.character.reporting.pdf.content.ReportSession;
@@ -26,7 +27,7 @@ class WyldArsenalTables {
 
   /** One line of the Grace summary table. */
   static class GraceRow implements IStats {
-    final ShapingGrace grace;
+    final ShapingGrace grace; // null for the Heart
 
     GraceRow(ShapingGrace grace) {
       this.grace = grace;
@@ -34,7 +35,7 @@ class WyldArsenalTables {
 
     @Override
     public Identified getName() {
-      return new Identifier(grace.name());
+      return new Identifier(grace == null ? "Heart" : grace.name());
     }
   }
 
@@ -228,6 +229,90 @@ class WyldArsenalTables {
               }
             }};
     return new Table<>(groups, slice, lines);
+  }
+
+  /** Panoply, left: per Grace the soak and DV, each base and with the worn shaping armour / best shaping weapon. */
+  @SuppressWarnings("unchecked")
+  static Table<GraceRow> panoplySummary(final Resources resources, final IWyldCombatModel model, final int armourSoak,
+                                        final int mobility, final int weaponDefence) {
+    ShapingGrace[] graces = ShapingGrace.values();
+    GraceRow[] rows = new GraceRow[graces.length + 1];
+    for (int i = 0; i < graces.length; i++) {
+      rows[i] = new GraceRow(graces[i]);
+    }
+    rows[graces.length] = new GraceRow(null);
+    IStatsGroup<GraceRow>[] groups = new IStatsGroup[]{
+            new Group<GraceRow>(resources, "Grace", 1, 1.2f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, GraceRow row) {
+                table.addCell(textCell(font, resources.getString(row.getName().getId())));
+              }
+            },
+            new Group<GraceRow>(resources, "Soak", 1, 1.4f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, GraceRow row) {
+                if (row.grace == null) {
+                  table.addCell(emptyFinal(font));
+                } else {
+                  int base = model.getShapingSoak(row.grace);
+                  table.addCell(finalCell(font, base + " / " + (base + armourSoak)));
+                }
+              }
+            },
+            new Group<GraceRow>(resources, "DV", 1, 1.4f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, GraceRow row) {
+                if (row.grace == null) {
+                  int heart = model.getHeartDefence();
+                  table.addCell(finalCell(font, heart + " / " + Math.max(0, heart + mobility)));
+                } else if (!model.hasGrace(row.grace)) {
+                  table.addCell(emptyFinal(font));
+                } else {
+                  table.addCell(finalCell(font, model.getShapingDefence(row.grace) + " / " + model.getShapingDefence(row.grace, weaponDefence)));
+                }
+              }
+            }};
+    return new Table<>(groups, rows, rows.length);
+  }
+
+  /** Panoply, right: the worn shaping armour, like the armour list of the normal sheet (soak is one number, no Hardness). */
+  @SuppressWarnings("unchecked")
+  static Table<IArmourStats> armours(final Resources resources, IArmourStats[] armours, int lines) {
+    IStatsGroup<IArmourStats>[] groups = new IStatsGroup[]{
+            new Group<IArmourStats>(resources, "Armour", 1, 3f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IArmourStats armour) {
+                table.addCell(textCell(font, armour == null ? " " : stripShaping(resources, armour.getName().getId())));
+              }
+            },
+            new Group<IArmourStats>(resources, "ArmourSoak", 1) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IArmourStats armour) {
+                table.addCell(armour == null ? finalCell(font, null) : finalCell(font, "+" + soakOf(armour)));
+              }
+            },
+            new Group<IArmourStats>(resources, "Mobility", 1) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IArmourStats armour) {
+                table.addCell(armour == null || armour.getMobilityPenalty() == null ? finalCell(font, null) : finalCell(font, String.valueOf(armour.getMobilityPenalty())));
+              }
+            },
+            new Group<IArmourStats>(resources, "Fatigue", 1) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IArmourStats armour) {
+                table.addCell(armour == null || armour.getFatigue() == null ? finalCell(font, null) : finalCell(font, String.valueOf(armour.getFatigue())));
+              }
+            }};
+    return new Table<>(groups, armours, lines);
+  }
+
+  static int soakOf(IArmourStats armour) {
+    Integer soak = armour.getSoak(net.sf.anathema.character.generic.health.HealthType.Lethal);
+    return soak == null ? 0 : soak;
+  }
+
+  private static String stripShaping(Resources resources, String name) {
+    return name.endsWith(" - Shaping") ? name.substring(0, name.length() - 10) : name;
   }
 
   private static String tags(Resources resources, IWeaponStats weapon) {

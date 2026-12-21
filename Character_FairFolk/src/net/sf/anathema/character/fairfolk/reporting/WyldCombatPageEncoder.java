@@ -27,6 +27,7 @@ import net.sf.anathema.character.equipment.IEquipmentAdditionalModelTemplate;
 import net.sf.anathema.character.equipment.character.EquipmentObjectPresenter;
 import net.sf.anathema.character.equipment.character.model.IEquipmentAdditionalModel;
 import net.sf.anathema.character.generic.character.IGenericCharacter;
+import net.sf.anathema.character.generic.equipment.weapon.IArmourStats;
 import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
 import net.sf.anathema.lib.resources.Resources;
 import net.sf.anathema.lib.util.Identified;
@@ -283,29 +284,35 @@ public class WyldCombatPageEncoder implements PageEncoder {
   }
 
   private void encodePanoply(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    float width = bounds.width;
-    int bestWeaponDefence = getBestWeaponDefence();
-    float y = bounds.getMaxY() - LINE_HEIGHT;
-    put(graphics, text("FairFolk.Wyld.Grace"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Soak"), bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.DV"), bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Armour.Name"), bounds.x + width * 0.34f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.ArmourSoak"), bounds.x + width * 0.82f, y, PdfContentByte.ALIGN_LEFT);
-    for (ShapingGrace grace : ShapingGrace.values()) {
-      y -= LINE_HEIGHT;
-      boolean has = model.hasGrace(grace);
-      put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, String.valueOf(model.getShapingSoak(grace)), bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, has ? "(" + model.getShapingDefence(grace) + ") / (" + model.getShapingDefence(grace, bestWeaponDefence) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
-      blank(graphics, bounds.x + width * 0.34f, y, width * 0.44f);
-      blank(graphics, bounds.x + width * 0.82f, y, width * 0.15f);
+    IArmourStats[] armours = getShapingArmours();
+    // the best worn armour counts: its soak adds to Willpower for soak, its mobility penalty subtracts from the Heart DV
+    IArmourStats best = null;
+    for (IArmourStats armour : armours) {
+      if (best == null || WyldArsenalTables.soakOf(armour) > WyldArsenalTables.soakOf(best)) {
+        best = armour;
+      }
     }
-    y -= LINE_HEIGHT;
-    put(graphics, text("Heart"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, "-", bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, "(" + model.getHeartDefence() + ")", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
-    y -= LINE_HEIGHT;
-    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
+    int soak = best == null ? 0 : WyldArsenalTables.soakOf(best);
+    int mobility = best == null || best.getMobilityPenalty() == null ? 0 : best.getMobilityPenalty();
+    float width = bounds.width;
+    float gap = width * 0.03f;
+    float left = width * 0.40f;
+    float height = bounds.height - LINE_HEIGHT;
+    try {
+      WyldArsenalTables.panoplySummary(resources, model, soak, mobility, getBestWeaponDefence()).encodeTable(graphics, currentSession,
+              new Bounds(bounds.x, bounds.getMinY() + LINE_HEIGHT, left, height));
+      IArmourStats[] shown = armours.length > 3 ? java.util.Arrays.copyOf(armours, 3) : armours;
+      WyldArsenalTables.armours(resources, shown, 3).encodeTable(graphics, currentSession,
+              new Bounds(bounds.x + left + gap, bounds.getMinY() + LINE_HEIGHT, width - left - gap, height));
+    } catch (DocumentException e) {
+      throw new IllegalStateException(e);
+    }
+    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, bounds.getMinY() + 2), PdfContentByte.ALIGN_LEFT);
+  }
+
+  private IArmourStats[] getShapingArmours() {
+    IEquipmentAdditionalModel equipment = (IEquipmentAdditionalModel) currentCharacter.getAdditionalModel(IEquipmentAdditionalModelTemplate.ID);
+    return equipment == null ? new IArmourStats[0] : equipment.getPrintModel().getPrintShapingArmours();
   }
 
   /** The six Graces like the Virtues: name, rating as dots (empty up to the maximum), and the channels as squares. */
