@@ -34,7 +34,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 12;
-  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 11 + 12;
+  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 9 + 12;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -190,8 +190,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   }
 
   private static final String[][] COMMON_ACTIONS = {
-          {"Activate", "Varies", "Varies"}, {"Aim", "3", "-1"}, {"Attack", "Varies", "-1"}, {"AttuneGrace", "6", "-"},
-          {"Guard", "3", "-"}, {"Inactive", "5", "Special"}, {"JoinShapingBattle", "Special", "-"}, {"Journey", "3", "-"},
+          {"Activate", "Varies", "Varies"}, {"AttuneGrace", "6", "-"}, {"JoinShapingBattle", "Special", "-"}, {"Journey", "3", "-"},
           {"ReadyShapingWeapon", "5", "-"}};
 
   /** Like the common actions of the main sheet: the basic shaping combat actions, and the actions that belong to one Grace. */
@@ -226,8 +225,6 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
     y -= LINE_HEIGHT;
     graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
-    y -= LINE_HEIGHT;
-    graphics.drawComment(text("FairFolk.Wyld.ActionsNote"), new Position(rightX, y), PdfContentByte.ALIGN_LEFT);
   }
 
   private void graceAction(SheetGraphics graphics, float x, float width, float y, String nameKey, String grace, String pool) {
