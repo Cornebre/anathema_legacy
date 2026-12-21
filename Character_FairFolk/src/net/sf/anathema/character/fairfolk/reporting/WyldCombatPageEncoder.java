@@ -206,13 +206,12 @@ public class WyldCombatPageEncoder implements PageEncoder {
 
   /** One health track per Grace, drawn like the health levels of the main sheet; light grey where the track can still grow. */
   private void encodeHealth(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    int maximum = model.getDisplayMaximum() + 5;
     float squaresX = bounds.x + bounds.width * 0.30f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
       int levels = Math.max(1, model.getHealthLevels(grace));
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue() != null ? grace.getVirtue().getId() : "Willpower") + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      drawSquares(graphics, squaresX, y, levels, maximum, 1f, SQUARE + SQUARE_GAP);
+      drawSquares(graphics, squaresX, y, levels, model.getHealthMaximum(grace), 1f, SQUARE + SQUARE_GAP);
       y -= LINE_HEIGHT;
     }
   }

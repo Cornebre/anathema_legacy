@@ -25,6 +25,9 @@ public interface IWyldCombatModel extends IAdditionalModel {
   /** The shaping health levels of the Grace's track: its Virtue plus the Grace. */
   int getHealthLevels(ShapingGrace grace);
 
+  /** The theoretical maximum of a health track: highest Virtue (7) or Willpower / 2 (Way) plus the highest Grace. */
+  int getHealthMaximum(ShapingGrace grace);
+
   /** Rating of any of the six Graces (Heart and Way included). */
   int getGraceRating(net.sf.anathema.character.generic.traits.types.GraceType grace);
 
