@@ -13,6 +13,8 @@ import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.character.generic.traits.types.VirtueType;
 import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.character.library.trait.DefaultTrait;
+import net.sf.anathema.character.library.trait.IModifiableCapTrait;
+import net.sf.anathema.character.library.virtueflaw.presenter.IDescriptiveVirtueFlawModel;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
 import net.sf.anathema.lib.control.IChangeListener;
 import org.jmock.example.announcer.Announcer;
@@ -25,6 +27,7 @@ import java.util.Map;
 
 public class MeritsModel {
   public static final int MAXIMUM_FLAW_POINTS = 10;
+  private static final String[] LIMIT_MODEL_IDS = {"Lunar.VirtueFlaw.Template", "SolarVirtueFlaw"};
   private final ICharacterModelContext context;
   private final List<MeritSelection> selections = new ArrayList<>();
   private final Announcer<IChangeListener> control = Announcer.to(IChangeListener.class);
@@ -33,6 +36,7 @@ public class MeritsModel {
   /** Abilities made favored by Extra Favored Ability, so removing the Merit can undo exactly that. */
   private final List<ITraitType> favoredByMerit = new ArrayList<>();
   private boolean updatingFixedCaps = false;
+  private int appliedLimitModifier = 0;
   private boolean willpowerRangeApplied = false;
   private Integer essenceOriginalMinimum = null;
   /** True while the trait-level effects of the selections (caps, favored) are applied to the character. */
@@ -135,6 +139,23 @@ public class MeritsModel {
       }
     }
     return max;
+  }
+
+  /** Greater Curse: the Limit track shrinks by one per point (Scroll of Heroes p. 73); Solar and Lunar Limit tracks only. */
+  private void updateLimitCap() {
+    int wanted = -Math.min(9, sumOfEffect("GreaterCurse", true));
+    if (wanted == appliedLimitModifier) {
+      return;
+    }
+    for (String id : LIMIT_MODEL_IDS) {
+      IAdditionalModel model = context.getAdditionalModel(id);
+      if (model instanceof IDescriptiveVirtueFlawModel) {
+        IModifiableCapTrait limit = ((IDescriptiveVirtueFlawModel) model).getVirtueFlaw().getLimitTrait();
+        limit.applyCapModifier(wanted - appliedLimitModifier);
+        appliedLimitModifier = wanted;
+        return;
+      }
+    }
   }
 
   /** Weak-Willed: permanent Willpower (two highest Virtues) reduced by one per two points (p. 72). */
@@ -383,6 +404,7 @@ public class MeritsModel {
     syncEffects();
     updatingFixedCaps = true;
     try {
+      updateLimitCap();
       updateWillpowerRange();
       updateEssenceRange();
       Map<ITraitType, Integer> targets = new HashMap<>();

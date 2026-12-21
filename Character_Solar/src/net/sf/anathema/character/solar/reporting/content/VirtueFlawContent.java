@@ -31,6 +31,11 @@ public class VirtueFlawContent extends AbstractSubBoxContent {
     return getVirtueFlawModel().getLimitTrait().getCurrentValue();
   }
 
+  /** Length of the Limit track (shortened by the Greater Curse Flaw). */
+  public int getLimitMaximum() {
+    return Math.min(10, getVirtueFlawModel().getLimitTrait().getModifiedMaximalValue());
+  }
+
   public String getLimitBreakCondition() {
     return getVirtueFlawModel().getLimitBreak().getText();
   }

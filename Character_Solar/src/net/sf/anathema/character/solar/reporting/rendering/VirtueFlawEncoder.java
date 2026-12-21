@@ -24,7 +24,7 @@ public class VirtueFlawEncoder extends AbstractContentEncoder<VirtueFlawContent>
   public void encode(SheetGraphics graphics, ReportSession reportSession, Bounds bounds) throws DocumentException {
     VirtueFlawContent content = createContent(reportSession);
     VirtueFlawBoxEncoder traitEncoder = new VirtueFlawBoxEncoder();
-    float traitHeight = traitEncoder.encodeHeight(graphics, bounds, content.getLimitValue());
+    float traitHeight = traitEncoder.encodeHeight(graphics, bounds, content.getLimitValue(), content.getLimitMaximum());
     float traitInterval = traitHeight + 1f;
     Bounds textBounds = new Bounds(bounds.x, bounds.y, bounds.width, bounds.height - traitInterval);
     if (!content.isNameDefined() && !content.isConditionDefined()) {

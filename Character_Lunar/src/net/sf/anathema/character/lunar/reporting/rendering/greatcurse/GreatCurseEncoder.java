@@ -41,7 +41,8 @@ public class GreatCurseEncoder implements ContentEncoder {
     Font font = createFont(graphics.getBaseFont());
     float leading = REDUCED_LINE_HEIGHT;
     IDescriptiveVirtueFlaw virtueFlaw = ((IDescriptiveVirtueFlawModel) reportSession.getCharacter().getAdditionalModel(LunarVirtueFlawTemplate.TEMPLATE_ID)).getVirtueFlaw();
-    Bounds textBounds = traitEncoder.encode(graphics, bounds, virtueFlaw.getLimitTrait().getCurrentValue());
+    Bounds textBounds = traitEncoder.encode(graphics, bounds, virtueFlaw.getLimitTrait().getCurrentValue(),
+            Math.min(10, virtueFlaw.getLimitTrait().getModifiedMaximalValue()));
     String name = virtueFlaw.getName().getText();
     String condition = virtueFlaw.getLimitBreak().getText();
     boolean nameDefined = !StringUtilities.isNullOrTrimmedEmpty(name);
