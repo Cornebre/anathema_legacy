@@ -3,37 +3,59 @@ package net.sf.anathema.character.fairfolk.wyld;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.generic.traits.types.AttributeType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
+import net.sf.anathema.character.generic.traits.types.VirtueType;
 
-/** The five shaping Graces with the traits their shaping attack and defence use (Graceful Wicked Masques, ch. 5). */
+/** The Graces of shaping combat with the traits their attacks, soak and health use (Graceful Wicked Masques, ch. 5). */
 public enum ShapingGrace {
-  Cup(AttributeType.Manipulation, AttributeType.Manipulation, AbilityType.Investigation, AbilityType.Larceny, AbilityType.Medicine, AbilityType.Performance, AbilityType.Stealth),
-  Ring(AttributeType.Intelligence, AttributeType.Intelligence, AbilityType.Bureaucracy, AbilityType.Craft, AbilityType.Integrity, AbilityType.Lore, AbilityType.Resistance),
-  Staff(AttributeType.Intelligence, AttributeType.Intelligence, AbilityType.Linguistics, AbilityType.Occult, AbilityType.Ride, AbilityType.Socialize, AbilityType.Thrown),
-  Sword(AttributeType.Dexterity, AttributeType.Dexterity, AbilityType.Archery, AbilityType.MartialArts, AbilityType.Melee, AbilityType.Presence, AbilityType.War),
-  Heart(null, null);
+  Cup(GraceType.Cup, VirtueType.Compassion, AttributeType.Manipulation, AttributeType.Manipulation, AttributeType.Appearance,
+          AbilityType.Investigation, AbilityType.Larceny, AbilityType.Medicine, AbilityType.Performance, AbilityType.Stealth),
+  Ring(GraceType.Ring, VirtueType.Temperance, AttributeType.Intelligence, AttributeType.Perception, AttributeType.Wits,
+          AbilityType.Bureaucracy, AbilityType.Craft, AbilityType.Integrity, AbilityType.Lore, AbilityType.Resistance),
+  Staff(GraceType.Staff, VirtueType.Conviction, AttributeType.Intelligence, AttributeType.Charisma, AttributeType.Appearance,
+          AbilityType.Linguistics, AbilityType.Occult, AbilityType.Ride, AbilityType.Socialize, AbilityType.Thrown),
+  Sword(GraceType.Sword, VirtueType.Valor, AttributeType.Dexterity, AttributeType.Strength, AttributeType.Stamina,
+          AbilityType.Archery, AbilityType.MartialArts, AbilityType.Melee, AbilityType.Presence, AbilityType.War);
 
+  private final GraceType grace;
+  private final VirtueType virtue;
   private final ITraitType attackAttribute;
-  private final ITraitType defenceAttribute;
+  private final ITraitType damageAttribute;
+  private final ITraitType soakAttribute;
   private final ITraitType[] abilities;
 
-  ShapingGrace(ITraitType attackAttribute, ITraitType defenceAttribute, ITraitType... abilities) {
+  ShapingGrace(GraceType grace, VirtueType virtue, ITraitType attackAttribute, ITraitType damageAttribute, ITraitType soakAttribute,
+               ITraitType... abilities) {
+    this.grace = grace;
+    this.virtue = virtue;
     this.attackAttribute = attackAttribute;
-    this.defenceAttribute = defenceAttribute;
+    this.damageAttribute = damageAttribute;
+    this.soakAttribute = soakAttribute;
     this.abilities = abilities;
   }
 
-  public boolean canAttack() {
-    return attackAttribute != null;
+  public GraceType getGrace() {
+    return grace;
   }
 
+  public VirtueType getVirtue() {
+    return virtue;
+  }
+
+  /** Attribute of the attack pool; also the one of the shaping DV. */
   public ITraitType getAttackAttribute() {
     return attackAttribute;
   }
 
-  public ITraitType getDefenceAttribute() {
-    return defenceAttribute;
+  public ITraitType getDamageAttribute() {
+    return damageAttribute;
   }
 
+  public ITraitType getSoakAttribute() {
+    return soakAttribute;
+  }
+
+  /** The Abilities of the caste group this Grace shapes with. */
   public ITraitType[] getAbilities() {
     return abilities;
   }

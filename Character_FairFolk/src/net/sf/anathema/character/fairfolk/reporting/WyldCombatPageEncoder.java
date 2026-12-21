@@ -1,0 +1,179 @@
+package net.sf.anathema.character.fairfolk.reporting;
+
+import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.pdf.PdfContentByte;
+import net.sf.anathema.character.fairfolk.wyld.IWyldCombatModel;
+import net.sf.anathema.character.fairfolk.wyld.ShapingGrace;
+import net.sf.anathema.character.fairfolk.wyld.WyldCombatTemplate;
+import net.sf.anathema.character.reporting.pdf.content.ReportSession;
+import net.sf.anathema.character.reporting.pdf.layout.Sheet;
+import net.sf.anathema.character.reporting.pdf.rendering.extent.Bounds;
+import net.sf.anathema.character.reporting.pdf.rendering.extent.Position;
+import net.sf.anathema.character.reporting.pdf.rendering.general.box.ContentEncoder;
+import net.sf.anathema.character.reporting.pdf.rendering.general.box.PdfBoxEncoder;
+import net.sf.anathema.character.reporting.pdf.rendering.general.traits.PdfTraitEncoder;
+import net.sf.anathema.character.reporting.pdf.rendering.graphics.SheetGraphics;
+import net.sf.anathema.character.reporting.pdf.rendering.page.PageConfiguration;
+import net.sf.anathema.character.reporting.pdf.rendering.page.PageEncoder;
+import net.sf.anathema.framework.reporting.pdf.PageSize;
+import net.sf.anathema.lib.resources.Resources;
+
+import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.LINE_HEIGHT;
+import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.PADDING;
+
+/** The Wyld combat page: Wyld Arsenal, Wyld Panoply and Wyld Health, laid out like the combat boxes of the main sheet. */
+public class WyldCombatPageEncoder implements PageEncoder {
+
+  private static final int ROWS = ShapingGrace.values().length;
+  private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 12;
+  private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
+  private static final float HEALTH_HEIGHT = LINE_HEIGHT * 2 * ROWS + 24;
+
+  private final Resources resources;
+  private final PageConfiguration pageConfiguration;
+  private final PdfBoxEncoder boxEncoder = new PdfBoxEncoder();
+
+  public WyldCombatPageEncoder(Resources resources, PageSize pageSize) {
+    this.resources = resources;
+    this.pageConfiguration = PageConfiguration.ForPortrait(pageSize);
+  }
+
+  @Override
+  public void encode(Sheet sheet, SheetGraphics graphics, ReportSession session) throws DocumentException {
+    sheet.startPortraitPage(graphics, session);
+    float top = 0;
+    top += encodeBox(graphics, session, top, ARSENAL_HEIGHT, new Section("FairFolk.Wyld.Arsenal") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeArsenal(g, m, b);
+      }
+    }) + PADDING;
+    top += encodeBox(graphics, session, top, PANOPLY_HEIGHT, new Section("FairFolk.Wyld.Panoply") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodePanoply(g, m, b);
+      }
+    }) + PADDING;
+    encodeBox(graphics, session, top, HEALTH_HEIGHT, new Section("FairFolk.Wyld.Health") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeHealth(g, m, b);
+      }
+    });
+  }
+
+  private float encodeBox(SheetGraphics graphics, ReportSession session, float top, float height, Section section) throws DocumentException {
+    Bounds bounds = pageConfiguration.getColumnRectangle(top, height, 2, PageConfiguration.Offset(0));
+    boxEncoder.encodeBox(session, graphics, section, bounds);
+    return height;
+  }
+
+  private abstract class Section implements ContentEncoder {
+    private final String headerKey;
+
+    Section(String headerKey) {
+      this.headerKey = headerKey;
+    }
+
+    abstract void encode(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds);
+
+    @Override
+    public void encode(SheetGraphics graphics, ReportSession session, Bounds bounds) throws DocumentException {
+      encode(graphics, (IWyldCombatModel) session.getCharacter().getAdditionalModel(WyldCombatTemplate.ID), bounds);
+    }
+
+    @Override
+    public boolean hasContent(ReportSession session) {
+      return true;
+    }
+
+    @Override
+    public String getHeader(ReportSession session) {
+      return resources.getString(headerKey);
+    }
+  }
+
+  private String text(String key) {
+    return resources.getString(key);
+  }
+
+  private void put(SheetGraphics graphics, String text, float x, float y, int alignment) {
+    graphics.drawText(text, new Position(x, y), alignment);
+  }
+
+  private void blank(SheetGraphics graphics, float x, float y, float width) {
+    graphics.drawMissingTextLine(new Position(x, y), width);
+  }
+
+  private void encodeArsenal(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
+    float width = bounds.width;
+    float[] columns = {0, 0.12f, 0.22f, 0.34f};
+    float y = bounds.getMaxY() - LINE_HEIGHT;
+    put(graphics, text("FairFolk.Wyld.Weapon"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+    String[] headers = {"FairFolk.Wyld.Pool", "FairFolk.Wyld.Damage", "FairFolk.Wyld.Weapon.Name"};
+    for (int i = 0; i < headers.length; i++) {
+      put(graphics, text(headers[i]), bounds.x + width * columns[i + 1], y, PdfContentByte.ALIGN_LEFT);
+    }
+    put(graphics, text("FairFolk.Wyld.Accuracy"), bounds.x + width * 0.73f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.WeaponDamage"), bounds.x + width * 0.82f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.WeaponDefence"), bounds.x + width * 0.92f, y, PdfContentByte.ALIGN_LEFT);
+    for (ShapingGrace grace : ShapingGrace.values()) {
+      y -= LINE_HEIGHT;
+      put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, model.hasGrace(grace) ? "(" + model.getShapingPool(grace) + ")" : "-", bounds.x + width * columns[1], y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, model.hasGrace(grace) ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * columns[2], y, PdfContentByte.ALIGN_LEFT);
+      blank(graphics, bounds.x + width * columns[3], y, width * 0.36f);
+      for (float x : new float[]{0.73f, 0.82f, 0.92f}) {
+        blank(graphics, bounds.x + width * x, y, width * 0.07f);
+      }
+    }
+    y -= LINE_HEIGHT;
+    graphics.drawComment(text("FairFolk.Wyld.ArsenalNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
+  }
+
+  private void encodePanoply(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
+    float width = bounds.width;
+    float y = bounds.getMaxY() - LINE_HEIGHT;
+    put(graphics, text("FairFolk.Wyld.Grace"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Soak"), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.DV"), bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Armour.Name"), bounds.x + width * 0.34f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.ArmourSoak"), bounds.x + width * 0.82f, y, PdfContentByte.ALIGN_LEFT);
+    for (ShapingGrace grace : ShapingGrace.values()) {
+      y -= LINE_HEIGHT;
+      boolean has = model.hasGrace(grace);
+      put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? String.valueOf(model.getShapingSoak(grace)) : "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? "(" + model.getShapingDefence(grace) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
+      blank(graphics, bounds.x + width * 0.34f, y, width * 0.44f);
+      blank(graphics, bounds.x + width * 0.82f, y, width * 0.15f);
+    }
+    y -= LINE_HEIGHT;
+    put(graphics, text("Heart"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, "(" + model.getHeartDefence() + ")", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
+    y -= LINE_HEIGHT;
+    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
+  }
+
+  /** Per Grace: the channels (dots, the Grace's rating) and the health track (squares, Virtue plus Grace). */
+  private void encodeHealth(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
+    PdfTraitEncoder dots = PdfTraitEncoder.createSmallTraitEncoder();
+    PdfTraitEncoder squares = PdfTraitEncoder.createTraitEncoder(6);
+    float labelEnd = bounds.width * 0.28f;
+    float y = bounds.getMaxY() - LINE_HEIGHT;
+    for (ShapingGrace grace : ShapingGrace.values()) {
+      int channels = model.getChannels(grace);
+      int levels = model.getHealthLevels(grace);
+      put(graphics, text(grace.name()) + " (" + text(grace.getVirtue().getId()) + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      if (channels > 0) {
+        dots.encodeWithText(graphics, text("FairFolk.Wyld.Channels"), new Position(bounds.x + labelEnd, y), 60 + channels * 8, channels, channels);
+        y -= LINE_HEIGHT;
+        squares.encodeWithText(graphics, text("FairFolk.Wyld.HealthLevels"), new Position(bounds.x + labelEnd, y), 60 + levels * 8, 0, levels);
+      } else {
+        y -= LINE_HEIGHT;
+      }
+      y -= LINE_HEIGHT;
+    }
+  }
+}

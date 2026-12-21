@@ -55,7 +55,6 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
     characterGenerics.getGlobalAdditionalTemplateRegistry().add(new GraceTemplate());
     persisters.register(GraceTemplate.ID, new GracePersisterFactory());
     models.register(WyldCombatTemplate.ID, new WyldCombatFactories.Model());
-    views.register(WyldCombatTemplate.ID, new WyldCombatFactories.View());
     characterGenerics.getGlobalAdditionalTemplateRegistry().add(new WyldCombatTemplate());
     persisters.register(WyldCombatTemplate.ID, new WyldCombatFactories.Persister());
   }

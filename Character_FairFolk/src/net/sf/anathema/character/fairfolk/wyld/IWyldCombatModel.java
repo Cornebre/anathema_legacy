@@ -1,21 +1,30 @@
 package net.sf.anathema.character.fairfolk.wyld;
 
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
-import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
-import net.sf.anathema.character.generic.magic.ICharm;
 
-import java.util.List;
-
+/** Derived values of shaping combat, read by the PDF sheet. */
 public interface IWyldCombatModel extends IAdditionalModel {
 
-  ICharacterModelContext getContext();
-
-  /** Learned charms that embed a Dreaming form. */
-  List<ICharm> getCharmsWithDreamingForm();
-
-  /** Shaping attack dice pool (without weapon accuracy) of a Grace: Cup, Ring, Staff or Sword. */
+  /** Shaping attack dice pool without weapon accuracy. */
   int getShapingPool(ShapingGrace grace);
 
-  /** Shaping defence value (without weapon defence) of a Grace. */
+  /** Base shaping damage without weapon damage. */
+  int getBaseDamage(ShapingGrace grace);
+
+  /** Shaping soak (the Willpower part counts as armour). */
+  int getShapingSoak(ShapingGrace grace);
+
+  /** Shaping DV without weapon defence. */
   int getShapingDefence(ShapingGrace grace);
+
+  int getHeartDefence();
+
+  /** The channels of the Grace: its rating. */
+  int getChannels(ShapingGrace grace);
+
+  /** The shaping health levels of the Grace's track: its Virtue plus the Grace. */
+  int getHealthLevels(ShapingGrace grace);
+
+  /** Whether the character has this Grace at all. */
+  boolean hasGrace(ShapingGrace grace);
 }
