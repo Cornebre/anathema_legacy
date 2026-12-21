@@ -154,7 +154,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       y -= LINE_HEIGHT;
       boolean has = model.hasGrace(grace);
       put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, has ? String.valueOf(model.getShapingSoak(grace)) : "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, String.valueOf(model.getShapingSoak(grace)), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
       put(graphics, has ? "(" + model.getShapingDefence(grace) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
       blank(graphics, bounds.x + width * 0.34f, y, width * 0.44f);
       blank(graphics, bounds.x + width * 0.82f, y, width * 0.15f);
