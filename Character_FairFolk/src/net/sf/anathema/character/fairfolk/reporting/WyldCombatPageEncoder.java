@@ -28,7 +28,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
 
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
-  private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS * 2 + 3) + 12;
+  private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 12;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -118,7 +118,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.drawMissingTextLine(new Position(x, y), width);
   }
 
-  /** The Grace values on the left, then two columns of weapon slots; every Grace gets three weapon slots (two, then one). */
+  /** The Grace values on the left, then two columns of weapon slots; every Grace gets two weapon slots, one per column. */
   private void encodeArsenal(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
     float[] blockStart = {0.20f, 0.60f};
@@ -135,7 +135,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       put(graphics, text("FairFolk.Wyld.WeaponDefence"), x + width * blockWidth * 0.86f, y, PdfContentByte.ALIGN_LEFT);
     }
     for (ShapingGrace grace : ShapingGrace.values()) {
-      for (int line = 0; line < 2; line++) {
+      for (int line = 0; line < 1; line++) {
         y -= LINE_HEIGHT;
         if (line == 0) {
           boolean has = model.hasGrace(grace);
@@ -144,9 +144,6 @@ public class WyldCombatPageEncoder implements PageEncoder {
           put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.13f, y, PdfContentByte.ALIGN_LEFT);
         }
         for (int block = 0; block < blockStart.length; block++) {
-          if (line == 1 && block == 1) {
-            continue; // three weapons per Grace: two on the first line, one on the second
-          }
           float x = bounds.x + width * blockStart[block];
           float w = width * blockWidth;
           blank(graphics, x, y, w * 0.55f);
