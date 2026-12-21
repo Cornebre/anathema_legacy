@@ -137,7 +137,8 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   public int getHealthMaximum(ShapingGrace grace) {
     int highestVirtue = 7; // Virtues normally stop at 5, some effects raise them to 7
     int highestWillpower = 10;
-    return (grace.getVirtue() != null ? highestVirtue : highestWillpower / 2) + net.sf.anathema.character.fairfolk.grace.GraceTemplateFactory.MAXIMUM_RATING;
+    // the Way track (Willpower / 2) could be shorter, but all tracks are drawn equally wide
+    return Math.max(highestVirtue, highestWillpower / 2) + net.sf.anathema.character.fairfolk.grace.GraceTemplateFactory.MAXIMUM_RATING;
   }
 
   @Override
