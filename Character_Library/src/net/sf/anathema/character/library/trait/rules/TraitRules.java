@@ -25,7 +25,8 @@ public class TraitRules implements ITraitRules {
 
   @Override
   public int getAbsoluteMaximumValue() {
-    return template.getLimitation().getAbsoluteLimit(limitationContext);
+    //Patch: cap-raising charms/merits add dots beyond the template's absolute limit
+    return template.getLimitation().getAbsoluteLimit(limitationContext) + Math.max(capModifier, 0);
   }
 
   private int getCreationMaximumValue() {
@@ -143,4 +144,4 @@ public class TraitRules implements ITraitRules {
     }
     return Math.max(currentValue, creationValue);
   }
-}
+}
