@@ -47,34 +47,36 @@ public class WyldCombatPageEncoder implements PageEncoder {
   public void encode(Sheet sheet, SheetGraphics graphics, ReportSession session) throws DocumentException {
     sheet.startPortraitPage(graphics, session);
     float top = 0;
-    top += encodeBox(graphics, session, top, GRACE_HEIGHT, new Section("FairFolk.Wyld.Graces") {
-      @Override
-      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
-        encodeGraces(g, m, b);
-      }
-    }) + PADDING;
-    top += encodeBox(graphics, session, top, ARSENAL_HEIGHT, new Section("FairFolk.Wyld.Arsenal") {
-      @Override
-      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
-        encodeArsenal(g, m, b);
-      }
-    }) + PADDING;
-    top += encodeBox(graphics, session, top, PANOPLY_HEIGHT, new Section("FairFolk.Wyld.Panoply") {
-      @Override
-      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
-        encodePanoply(g, m, b);
-      }
-    }) + PADDING;
-    encodeBox(graphics, session, top, HEALTH_HEIGHT, new Section("FairFolk.Wyld.Health") {
+    // left (two columns): Grace and Arsenal; right (one column): Health as tall as both
+    float leftHeight = GRACE_HEIGHT + PADDING + ARSENAL_HEIGHT;
+    encodeBox(graphics, session, 0, leftHeight, 1, 2, new Section("FairFolk.Wyld.Health") {
       @Override
       void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
         encodeHealth(g, m, b);
       }
     });
+    top += encodeBox(graphics, session, top, GRACE_HEIGHT, 2, 0, new Section("FairFolk.Wyld.Graces") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeGraces(g, m, b);
+      }
+    }) + PADDING;
+    top += encodeBox(graphics, session, top, ARSENAL_HEIGHT, 2, 0, new Section("FairFolk.Wyld.Arsenal") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeArsenal(g, m, b);
+      }
+    }) + PADDING;
+    encodeBox(graphics, session, top, PANOPLY_HEIGHT, 3, 0, new Section("FairFolk.Wyld.Panoply") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodePanoply(g, m, b);
+      }
+    });
   }
 
-  private float encodeBox(SheetGraphics graphics, ReportSession session, float top, float height, Section section) throws DocumentException {
-    Bounds bounds = pageConfiguration.getColumnRectangle(top, height, 2, PageConfiguration.Offset(0));
+  private float encodeBox(SheetGraphics graphics, ReportSession session, float top, float height, int columns, int offset, Section section) throws DocumentException {
+    Bounds bounds = pageConfiguration.getColumnRectangle(top, height, columns, PageConfiguration.Offset(offset));
     boxEncoder.encodeBox(session, graphics, section, bounds);
     return height;
   }
@@ -204,15 +206,21 @@ public class WyldCombatPageEncoder implements PageEncoder {
     content.setColorFill(BaseColor.BLACK);
   }
 
-  /** One health track per Grace, drawn like the health levels of the main sheet; light grey where the track can still grow. */
+  /** One health track per Grace: the name, then the squares below it, wrapped if the box is too narrow. */
   private void encodeHealth(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    float squaresX = bounds.x + bounds.width * 0.30f;
+    float step = SQUARE + SQUARE_GAP;
+    int perRow = Math.max(1, (int) ((bounds.width + SQUARE_GAP) / step));
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
       int levels = Math.max(1, model.getHealthLevels(grace));
+      int maximum = model.getHealthMaximum(grace);
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue() != null ? grace.getVirtue().getId() : "Willpower") + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      drawSquares(graphics, squaresX, y, levels, model.getHealthMaximum(grace), 1f, SQUARE + SQUARE_GAP);
-      y -= LINE_HEIGHT;
+      y -= LINE_HEIGHT - 1;
+      for (int start = 0; start < maximum; start += perRow) {
+        drawSquares(graphics, bounds.x, y, Math.max(0, levels - start), Math.min(perRow, maximum - start), 1f, step);
+        y -= SQUARE + SQUARE_GAP + 1;
+      }
+      y -= 3;
     }
   }
 }
