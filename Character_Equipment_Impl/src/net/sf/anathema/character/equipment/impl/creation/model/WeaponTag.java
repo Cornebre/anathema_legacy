@@ -6,7 +6,7 @@ public enum WeaponTag implements IWeaponTag {
 
   TwoHanded, Armor, Artillery, BowType, ClinchEnhancer, Disarming, FlameType, Grenade, LanceType, MartialArts, Natural, Overwhelming,
   Piercing, Reach, SingleShot, Thrown, BowBonuses, FlatDamage, Shield0, Shield1, Shield2, Thrust,
-  CupShaping, RingShaping, StaffShaping, SwordShaping, WayShaping;
+  CupShaping, RingShaping, StaffShaping, SwordShaping, WayShaping, EntanglementEnhancer, Gossamer;
 
   @Override
   public String getId() {
