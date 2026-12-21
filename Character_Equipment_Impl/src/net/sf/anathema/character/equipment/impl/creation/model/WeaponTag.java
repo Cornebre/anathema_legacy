@@ -18,6 +18,10 @@ public enum WeaponTag implements IWeaponTag {
             CupShaping, RingShaping, StaffShaping, SwordShaping, WayShaping};
   }
 
+  public static WeaponTag[] getShapingTags() {
+    return new WeaponTag[]{CupShaping, RingShaping, StaffShaping, SwordShaping, WayShaping};
+  }
+
   public static WeaponTag[] getRangedWeaponTags() {
     return new WeaponTag[]{WeaponTag.SingleShot, WeaponTag.BowBonuses, FlatDamage};
   }

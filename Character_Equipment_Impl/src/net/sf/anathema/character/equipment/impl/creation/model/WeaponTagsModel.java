@@ -29,6 +29,20 @@ public class WeaponTagsModel implements IWeaponTagsModel {
       selectedMap.put(tag, new BooleanValueModel(false));
       enabledMap.put(tag, new BooleanValueModel(true));
     }
+    for (final WeaponTag shapingTag : WeaponTag.getShapingTags()) {
+      getSelectedModel(shapingTag).addChangeListener(new IBooleanValueChangedListener() {
+        @Override
+        public void valueChanged(boolean newValue) {
+          if (newValue) { // one Grace per attack
+            for (WeaponTag other : WeaponTag.getShapingTags()) {
+              if (other != shapingTag) {
+                getSelectedModel(other).setValue(false);
+              }
+            }
+          }
+        }
+      });
+    }
     for (WeaponTag rangedTag : WeaponTag.getRangedWeaponTypeTags()) {
       getSelectedModel(rangedTag).addChangeListener(updateRangeEnabledListener);
     }

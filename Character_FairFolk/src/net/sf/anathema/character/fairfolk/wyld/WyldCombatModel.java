@@ -111,6 +111,11 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   }
 
   @Override
+  public int getShapingDefence(ShapingGrace grace, int weaponDefence) {
+    return (int) Math.ceil((value(grace.getDefenceAttribute()) + highestAbility(grace) + weaponDefence) / 2.0);
+  }
+
+  @Override
   public int getHeartDefence() {
     double sum = value(OtherTraitType.Willpower) / 2.0 + value(AbilityType.Dodge);
     if (value(OtherTraitType.Essence) >= 2) {
