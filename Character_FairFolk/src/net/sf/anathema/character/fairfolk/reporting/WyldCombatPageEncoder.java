@@ -207,7 +207,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       put(graphics, signed(weapon.getAccuracy()) + " (" + (model.getShapingPool(grace) + weapon.getAccuracy()) + ")", x + w * accX, rowY, PdfContentByte.ALIGN_LEFT);
       put(graphics, signed(weapon.getDamage()) + " (" + (model.getBaseDamage(grace) + weapon.getDamage()) + ")", x + w * dmgX, rowY, PdfContentByte.ALIGN_LEFT);
       int weaponDefence = weapon.getDefence() == null ? 0 : weapon.getDefence();
-      put(graphics, signed(weaponDefence) + " (" + model.getShapingDefence(grace, weaponDefence) + ")", x + w * defX, rowY, PdfContentByte.ALIGN_LEFT);
+      put(graphics, weaponDefence == 0 ? "-" : signed(weaponDefence), x + w * defX, rowY, PdfContentByte.ALIGN_LEFT);
     }
     y = top - LINE_HEIGHT * (rows + 1);
     graphics.drawComment(text("FairFolk.Wyld.ArsenalNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
@@ -220,6 +220,17 @@ public class WyldCombatPageEncoder implements PageEncoder {
     String name = weapon.getName().getId();
     String key = EquipmentObjectPresenter.EQUIPMENT_NAME_PREFIX + name;
     return resources.supportsKey(key) ? resources.getString(key) : name;
+  }
+
+  /** A wielded shaping weapon adds its Defense to all four non-Heart DVs; the best one is assumed. */
+  private int getBestWeaponDefence() {
+    int best = 0;
+    for (IWeaponStats weapon : getShapingWeapons()) {
+      if (weapon.getDefence() != null) {
+        best = Math.max(best, weapon.getDefence());
+      }
+    }
+    return best;
   }
 
   private IWeaponStats[] getShapingWeapons() {
@@ -324,6 +335,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
 
   private void encodePanoply(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
+    int bestWeaponDefence = getBestWeaponDefence();
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Grace"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.Soak"), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
@@ -335,7 +347,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       boolean has = model.hasGrace(grace);
       put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
       put(graphics, String.valueOf(model.getShapingSoak(grace)), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, has ? "(" + model.getShapingDefence(grace) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? "(" + model.getShapingDefence(grace) + ") / (" + model.getShapingDefence(grace, bestWeaponDefence) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
       blank(graphics, bounds.x + width * 0.34f, y, width * 0.44f);
       blank(graphics, bounds.x + width * 0.82f, y, width * 0.15f);
     }

@@ -28,6 +28,13 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
     this.fairFolk = FairFolkCharacterType.ID.equals(context.getBasicCharacterContext().getCharacterType().getId());
   }
 
+  /** Noble raksha round fractions up, commoners (heroic commoners included) down (Graceful Wicked Masques p. 123). */
+  private int half(double sum) {
+    String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
+    boolean commoner = "Commoner".equals(subType) || "HeroicCommoner".equals(subType);
+    return (int) (commoner ? Math.floor(sum / 2.0) : Math.ceil(sum / 2.0));
+  }
+
   private int value(ITraitType type) {
     return context.getTraitCollection().getTrait(type).getCurrentValue();
   }
@@ -107,12 +114,12 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
 
   @Override
   public int getShapingDefence(ShapingGrace grace) {
-    return (int) Math.ceil((value(grace.getDefenceAttribute()) + highestAbility(grace)) / 2.0);
+    return half(value(grace.getDefenceAttribute()) + highestAbility(grace));
   }
 
   @Override
   public int getShapingDefence(ShapingGrace grace, int weaponDefence) {
-    return (int) Math.ceil((value(grace.getDefenceAttribute()) + highestAbility(grace) + weaponDefence) / 2.0);
+    return half(value(grace.getDefenceAttribute()) + highestAbility(grace) + weaponDefence);
   }
 
   @Override
@@ -121,7 +128,7 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
     if (value(OtherTraitType.Essence) >= 2) {
       sum += value(OtherTraitType.Essence);
     }
-    return (int) Math.ceil(sum / 2.0);
+    return half(sum);
   }
 
   @Override
