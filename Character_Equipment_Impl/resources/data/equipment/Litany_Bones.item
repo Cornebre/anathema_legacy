@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 8,
+        "damageTypeString": "Bashing",
+        "defence": 1,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p132 (Staff-shaping).",
+  "name": "Litany Bones",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 0
+  }
+}

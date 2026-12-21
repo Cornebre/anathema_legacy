@@ -2,6 +2,7 @@ package net.sf.anathema.character.presenter;
 
 import com.google.common.base.Function;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.IOptionGatedModel;
@@ -155,6 +156,9 @@ public class CharacterPresenter implements Presenter, MultipleContentViewPresent
       if (model instanceof IOptionGatedModel) {
         properties.setVisibility(new OptionGatedTabVisibility((IOptionGatedModel) model,
                 character.getExtendedConfiguration().getAdditionalModel(CharacterOptions.TEMPLATE_ID)));
+      }
+      if (model instanceof ConditionallyVisibleModel) {
+        properties.setVisibility(new ModelTabVisibility(model, (ConditionallyVisibleModel) model));
       }
       contentViews.add(new SimpleViewContentView(properties, additionalView));
     }

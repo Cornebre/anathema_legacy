@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 3,
+        "damageTypeString": "Bashing",
+        "defence": 3,
+        "rate": 2,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "SwordShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Sword",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p133 (Sword-shaping).",
+  "name": "Mutant Warleader",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 2
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 2,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 3,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "SwordShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Sword",
+        "type": "Melee Weapon"
+      },
+      {
+        "accuracy": 1,
+        "damage": 2,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 3,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "WayShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Way",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p133 (Sword-shaping and Way-shaping).",
+  "name": "Extras",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}

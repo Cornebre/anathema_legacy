@@ -1,0 +1,18 @@
+<traitTemplates uses="trait/DefaultTraitCollection.template">
+  <attributes>
+    <defaultTrait startValue="3" lowerableState="Default">
+      <limitation type="Static" value="7"/>
+      <minimum value="3"/>
+    </defaultTrait>
+  </attributes>
+  <abilities>
+    <defaultTrait startValue="0" lowerableState="Default">
+      <limitation type="Static" value="7"/>
+      <minimum value="0"/>
+    </defaultTrait>
+  </abilities>
+  <essence startValue="2" lowerableState="Default">
+    <limitation type="Static" value="10"/>
+    <minimum value="2"/>
+  </essence>
+</traitTemplates>

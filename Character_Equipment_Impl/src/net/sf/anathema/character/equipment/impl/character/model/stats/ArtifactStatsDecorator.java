@@ -21,6 +21,7 @@ public class ArtifactStatsDecorator extends AbstractStats implements ArtifactSta
     switch (type) {
       default:
       case Unattuned:
+      case Delegated:
         return 0;
       case PartiallyAttuned:
         return stats.getAttuneCost();

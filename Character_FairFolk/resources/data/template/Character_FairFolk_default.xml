@@ -1,0 +1,33 @@
+<exaltedCharacterTemplate characterType="FairFolk" subtemplate="default">
+  <general>
+    <edition edition="SecondEdition"/>
+    <abilityGroups uses="template/FairFolkAbilityGroup.template"/>
+    <attributeGroups uses="trait/DefaultAttributeGroup.template"/>
+    <essence uses="template/FairFolkEssence.template"/>
+    <traitCollection uses="template/FairFolkNobleTraitCollection.template"/>
+    <magicTemplate uses="template/FairFolkMagic.template"/>
+    <presentation uses="template/FairFolkPresentation.template"/>
+    <additionalRules uses="template/AdditionalFamiliarRules2nd.template">
+      <willpowerVirtueBased value="false"/>
+      <revisedIntimacies value="true"/>
+    </additionalRules>
+    <healthTemplate>
+      <toughnessControllingTrait type="Stamina"/>
+    </healthTemplate>
+  </general>
+  <creation>
+    <bonusPointCosts uses="template/FairFolkBonusPointCost.template"/>
+    <creationPoints>
+      <attributeDots primary="10" secondary="7" tertiary="4"/>
+      <abilityDots general="25" favored="11" favoredPicks="8"/>
+      <backgroundDots count="10"/>
+      <virtueDots count="6"/>
+      <specialtyDots count="3"/>
+      <bonusPoints count="18"/>
+      <charmPicks favored="0" general="10"/>
+    </creationPoints>
+  </creation>
+  <experience>
+    <experiencePointCost uses="template/FairFolkExperienceCost.template"/>
+  </experience>
+</exaltedCharacterTemplate>

@@ -25,8 +25,29 @@ public class EquipmentPrintModel implements IEquipmentPrintModel {
   @Override
   public IArmourStats[] getPrintArmours() {
     List<IArmourStats> printStats = getNaturalArmourList();
-    printStats.addAll(getPrintEquipmentList(IArmourStats.class, new ArmourStatsDecorationFactory()));
+    printStats.addAll(getPrintedArmours(false));
     return printStats.toArray(new IArmourStats[printStats.size()]);
+  }
+
+  @Override
+  public IArmourStats[] getPrintShapingArmours() {
+    List<IArmourStats> printStats = getPrintedArmours(true);
+    return printStats.toArray(new IArmourStats[printStats.size()]);
+  }
+
+  /** Armour stats are told apart before the print decoration renames them: shaping armour is the stat named "Shaping". */
+  private List<IArmourStats> getPrintedArmours(boolean shaping) {
+    ArmourStatsDecorationFactory factory = new ArmourStatsDecorationFactory();
+    List<IArmourStats> printStats = new ArrayList<>();
+    for (IEquipmentItem item : collection.getEquipmentItems()) {
+      for (IArmourStats stats : getPrintedStats(item, IArmourStats.class)) {
+        boolean isShaping = stats.getName() != null && "Shaping".equals(stats.getName().getId());
+        if (isShaping == shaping) {
+          printStats.add(factory.createRenamedPrintDecoration(item, stats));
+        }
+      }
+    }
+    return printStats;
   }
 
   private List<IArmourStats> getNaturalArmourList() {
@@ -38,8 +59,33 @@ public class EquipmentPrintModel implements IEquipmentPrintModel {
   @Override
   public IWeaponStats[] getPrintWeapons(Resources resources) {
     List<IWeaponStats> printStats = getNaturalWeaponList();
-    printStats.addAll(getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources)));
+    for (IWeaponStats stats : getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources))) {
+      if (!isShapingWeapon(stats)) {
+        printStats.add(stats);
+      }
+    }
     return printStats.toArray(new IWeaponStats[printStats.size()]);
+  }
+
+  @Override
+  public IWeaponStats[] getPrintShapingWeapons(Resources resources) {
+    List<IWeaponStats> printStats = new ArrayList<>();
+    for (IWeaponStats stats : getPrintEquipmentList(IWeaponStats.class, new WeaponStatsDecorationFactory(resources))) {
+      if (isShapingWeapon(stats)) {
+        printStats.add(stats);
+      }
+    }
+    return printStats.toArray(new IWeaponStats[printStats.size()]);
+  }
+
+  @Override
+  public boolean isShapingWeapon(IWeaponStats stats) {
+    for (net.sf.anathema.lib.util.Identified tag : stats.getTags()) {
+      if (tag.getId().endsWith("Shaping")) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private List<IWeaponStats> getNaturalWeaponList() {

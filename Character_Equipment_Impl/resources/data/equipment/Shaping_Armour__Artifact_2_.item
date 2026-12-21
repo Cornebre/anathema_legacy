@@ -1,0 +1,36 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "hardnessByHealthType": {
+          "Lethal": 0,
+          "Aggravated": 0,
+          "Bashing": 0
+        },
+        "soakByHealthType": {
+          "Lethal": 6,
+          "Aggravated": 6,
+          "Bashing": 6
+        },
+        "fatigue": 0,
+        "mobilityPenalty": -1,
+        "name": "Shaping",
+        "type": "Armour"
+      },
+      {
+        "attuneCost": 3,
+        "allowForeignAttunement": true,
+        "requireAttunement": true,
+        "name": "Artifact",
+        "type": "Artifact"
+      }
+    ]
+  },
+  "description": "Shaping armour (stat named \"Shaping\", soak adds to Willpower for shaping soak; mobility penalty subtracts from Heart DV; fatigue is a cumulative -1 internal penalty to shaping actions per tale worn after the first). Graceful Wicked Masques p139. Artifact shaping armour.",
+  "name": "Shaping Armour (Artifact 2)",
+  "composition": "None",
+  "cost": {
+    "costType": "Artifact",
+    "costValue": 2
+  }
+}

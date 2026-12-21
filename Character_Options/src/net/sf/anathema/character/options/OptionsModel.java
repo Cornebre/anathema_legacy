@@ -14,6 +14,8 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private int maximumBackgroundLevel = DEFAULT_MAXIMUM_BACKGROUND_LEVEL;
   private boolean meritsFlawsEnabled = false;
   private boolean mutationsEnabled = false;
+  private boolean gracesEnabled = false;
+  private boolean majorGraceLocked = DEFAULT_MAJOR_GRACE_LOCKED;
 
   @Override
   public String getTemplateId() {
@@ -61,6 +63,17 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
     }
   }
 
+  public boolean isGracesEnabled() {
+    return gracesEnabled;
+  }
+
+  public void setGracesEnabled(boolean value) {
+    if (value != gracesEnabled) {
+      gracesEnabled = value;
+      fireChange();
+    }
+  }
+
   @Override
   public boolean isMutationsEnabled() {
     return mutationsEnabled;
@@ -69,6 +82,18 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   public void setMutationsEnabled(boolean value) {
     if (value != mutationsEnabled) {
       mutationsEnabled = value;
+      fireChange();
+    }
+  }
+
+  @Override
+  public boolean isMajorGraceLocked() {
+    return majorGraceLocked;
+  }
+
+  public void setMajorGraceLocked(boolean value) {
+    if (value != majorGraceLocked) {
+      majorGraceLocked = value;
       fireChange();
     }
   }

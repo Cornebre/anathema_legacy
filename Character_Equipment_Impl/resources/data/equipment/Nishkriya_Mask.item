@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 3,
+        "damage": 3,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 3,
+        "speed": 4,
+        "inflictsNoDamage": false,
+        "tags": [
+          "SwordShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Sword",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p133 (Sword-shaping).",
+  "name": "Nishkriya Mask",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 3
+  }
+}

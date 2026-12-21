@@ -1,0 +1,39 @@
+<abilityGroups>
+  <group id="Diplomat">
+    <trait type="Linguistics" casteId="Diplomat,Courtier,ImperialRaksha,Scribe,Herald,Guide,Harbinger,Vagabond,Nomad,Ferryman"/>
+    <trait type="Occult" casteId="Diplomat,Courtier,ImperialRaksha,Scribe,Herald"/>
+    <trait type="Ride" casteId="Diplomat,Courtier,ImperialRaksha,Scribe,Herald"/>
+    <trait type="Socialize" casteId="Diplomat,Courtier,ImperialRaksha,Scribe,Herald"/>
+    <trait type="Thrown" casteId="Diplomat,Courtier,ImperialRaksha,Scribe,Herald"/>
+  </group>
+  <group id="Entertainer">
+    <trait type="Investigation" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha,Skald"/>
+    <trait type="Larceny" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha,Skald"/>
+    <trait type="Medicine" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha,Skald"/>
+    <trait type="Performance" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha,Skald"/>
+    <trait type="Stealth" casteId="Entertainer,Luminary,Eshu,OrnamentalRaksha,Skald,Guide,Harbinger,Vagabond,Nomad,Ferryman"/>
+  </group>
+  <group id="Warrior">
+    <trait type="Archery" casteId="Warrior,Anarch,Xia,Cataphract,Dragoon"/>
+    <trait type="MartialArts" casteId="Warrior,Anarch,Xia,Cataphract,Dragoon"/>
+    <trait type="Melee" casteId="Warrior,Anarch,Xia,Cataphract,Dragoon"/>
+    <trait type="Presence" casteId="Warrior,Anarch,Xia,Cataphract,Dragoon"/>
+    <trait type="War" casteId="Warrior,Anarch,Xia,Cataphract,Dragoon"/>
+  </group>
+  <group id="Worker">
+    <trait type="Bureaucracy" casteId="Worker,Panjandrum,Artisan,Strategos,Attendant"/>
+    <trait type="Craft" casteId="Worker,Panjandrum,Artisan,Strategos,Attendant"/>
+    <trait type="Integrity" casteId="Worker,Panjandrum,Artisan,Strategos,Attendant,Guide,Harbinger,Vagabond,Nomad,Ferryman"/>
+    <trait type="Lore" casteId="Worker,Panjandrum,Artisan,Strategos,Attendant"/>
+    <trait type="Resistance" casteId="Worker,Panjandrum,Artisan,Strategos,Attendant"/>
+  </group>
+  <group id="Guide">
+    <trait type="Sail" casteId="Guide,Harbinger,Vagabond,Nomad,Ferryman"/>
+    <trait type="Survival" casteId="Guide,Harbinger,Vagabond,Nomad,Ferryman"/>
+  </group>
+  <group id="Life">
+    <trait type="Athletics"/>
+    <trait type="Awareness"/>
+    <trait type="Dodge"/>
+  </group>
+</abilityGroups>

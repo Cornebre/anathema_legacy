@@ -1,0 +1,29 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 0,
+        "damage": 4,
+        "damageTypeString": "Bashing",
+        "range": 6,
+        "rate": 2,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "RingShaping",
+          "Gossamer"
+        ],
+        "minimumDamage": 0,
+        "name": "Ring",
+        "type": "Ranged Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p131 (Ring-shaping). Defense -6 (Ring weapons cannot parry). Max Perception 3 for damage.",
+  "name": "Shaping Lens",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}

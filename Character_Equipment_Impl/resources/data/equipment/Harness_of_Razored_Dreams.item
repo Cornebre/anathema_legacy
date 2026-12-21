@@ -1,0 +1,30 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 7,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 1,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "CupShaping",
+          "EntanglementEnhancer",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Cup",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p130 (Cup-shaping).",
+  "name": "Harness of Razored Dreams",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 3
+  }
+}

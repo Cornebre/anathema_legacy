@@ -42,7 +42,10 @@ import net.sf.anathema.character.presenter.overview.IAdditionalSpendingModel;
 import net.sf.anathema.character.presenter.overview.IOverviewModel;
 import net.sf.anathema.character.presenter.overview.ISpendingModel;
 
+import net.sf.anathema.character.presenter.overview.OverviewModelProvider;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class BonusPointManagement implements IBonusPointManagement {
@@ -262,6 +265,11 @@ public class BonusPointManagement implements IBonusPointManagement {
     models.add(getDefaultAbilityModel());
     if (getSpecialtiesModel().getAlotment() > 0) {
       models.add(getSpecialtiesModel());
+    }
+    for (IAdditionalModel model : character.getExtendedConfiguration().getAdditionalModels()) {
+      if (model instanceof OverviewModelProvider) {
+        Collections.addAll(models, ((OverviewModelProvider) model).getOverviewModels());
+      }
     }
     addCharmModels(models);
     models.add(getVirtueModel());

@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 0,
+        "damage": 5,
+        "damageTypeString": "Bashing",
+        "defence": 1,
+        "rate": 2,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "CupShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Cup",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p130 (Cup-shaping).",
+  "name": "Heart Thorn",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}

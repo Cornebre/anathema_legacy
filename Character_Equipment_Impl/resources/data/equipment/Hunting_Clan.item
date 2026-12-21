@@ -1,0 +1,43 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 2,
+        "damage": 5,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 2,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      },
+      {
+        "accuracy": 2,
+        "damage": 5,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 2,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "WayShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Way",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p132 (Staff-shaping and Way-shaping).",
+  "name": "Hunting Clan",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}
