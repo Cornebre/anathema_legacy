@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Merits and Flaws, Scroll of Heroes ch.3 (pages = printed page numbers). Mechanics only, no rules text. -->
+<meritsAndFlaws source="ScrollHeroes">
+  <entry id="Ambidextrous" name="Ambidextrous" kind="Merit" category="Physical" cost="1" page="49"/>
+  <entry id="DoubleJointed" name="Double-Jointed" kind="Merit" category="Physical" cost="1,3" page="49">
+    <cost type="Lunar" value="1,2"/>
+  </entry>
+  <entry id="FleetOfFoot" name="Fleet of Foot" kind="Merit" category="Physical" cost="1-3" effect="DashBonus" page="50"/>
+  <entry id="ImprovedResistance" name="Improved Resistance" kind="Merit" category="Physical" cost="1-5" page="50" choice="Text" repeatable="true"/>
+  <entry id="LegendaryAttribute" name="Legendary [Choice]" kind="Merit" category="Physical" cost="5" page="50" choice="Attribute" repeatable="true" effect="AttributeCap">
+    <cost type="Exalt" value="3"/>
+  </entry>
+  <entry id="Omnidexterity" name="Omnidexterity" kind="Merit" category="Physical" cost="3" page="50">
+    <cost type="Lunar" value="1"/>
+  </entry>
+  <entry id="PainTolerance" name="Pain Tolerance" kind="Merit" category="Physical" cost="3,5,7" effect="PainTolerance" page="50"/>
+  <entry id="SelectiveConception" name="Selective Conception" kind="Merit" category="Physical" cost="1" page="51"/>
+  <entry id="StrongBack" name="Strong Back" kind="Merit" category="Physical" cost="3" page="51"/>
+  <entry id="StrongLungs" name="Strong Lungs" kind="Merit" category="Physical" cost="3" page="51"/>
+  <entry id="BornToRule" name="Born to Rule" kind="Merit" category="Social" cost="2" page="51">
+    <cost type="Dragon-Blooded" value="1"/>
+  </entry>
+  <entry id="Carouser" name="Carouser" kind="Merit" category="Social" cost="2" page="51"/>
+  <entry id="EnchantingFeatures" name="Enchanting Features" kind="Merit" category="Social" cost="2,4" page="51"/>
+  <entry id="Innocuous" name="Innocuous" kind="Merit" category="Social" cost="2,4" page="51" require="Appearance=2;!type=Sidereal"/>
+  <entry id="SilverTongue" name="Silver Tongue" kind="Merit" category="Social" cost="3" page="52" require="Manipulation&gt;=2"/>
+  <entry id="AcuteSense" name="Acute Sense" kind="Merit" category="Mental" cost="1,2" page="52" choice="Text" repeatable="true"/>
+  <entry id="CommonSense" name="Common Sense" kind="Merit" category="Mental" cost="1" page="52"/>
+  <entry id="EideticMemory" name="Eidetic Memory" kind="Merit" category="Mental" cost="3" page="52"/>
+  <entry id="EsotericCraft" name="Esoteric Craft" kind="Merit" category="Mental" cost="1" page="52" choice="Text" repeatable="true"/>
+  <entry id="Experienced" name="Experienced" kind="Merit" category="Mental" cost="1-3" page="53" require="type=Mortal"/>
+  <entry id="ExtraFavoredAbility" name="Extra Favored Ability" kind="Merit" category="Mental" cost="2" page="53" choice="Ability" repeatable="true" effect="FavoredAbility" require="type=Sidereal|Dragon-Blooded|Mortal"/>
+  <entry id="InternalCompass" name="Internal Compass" kind="Merit" category="Mental" cost="1" page="54"/>
+  <entry id="JackOfAllTrades" name="Jack of All Trades" kind="Merit" category="Mental" cost="4" page="54" require="type=Mortal"/>
+  <entry id="LinguisticGenius" name="Linguistic Genius" kind="Merit" category="Mental" cost="1-5" page="54" effect="LanguagePoints" require="Linguistics&gt;=1"/>
+  <entry id="Prodigy" name="Prodigy" kind="Merit" category="Mental" cost="5" page="54" choice="Ability" repeatable="true" effect="Prodigy"/>
+  <entry id="DrivingPassion" name="Driving Passion" kind="Merit" category="Spiritual" cost="3" page="54" require="Conviction&gt;=3"/>
+  <entry id="ParagonOfVirtue" name="Paragon of [Choice]" kind="Merit" category="Spiritual" cost="3" page="54" choice="Virtue" repeatable="true" effect="VirtueCap" require="Choice&gt;=3"/>
+  <entry id="TrueLove" name="True Love" kind="Merit" category="Spiritual" cost="4" page="55" choice="Text" require="Compassion&gt;=3">
+    <cost type="Abyssal" value="5"/>
+  </entry>
+  <entry id="VirtueSpecialty" name="Virtue Specialty" kind="Merit" category="Spiritual" cost="2,4,6" page="55" choice="Virtue" repeatable="true" require="Choice&gt;=3"/>
+  <entry id="Cache" name="Cache" kind="Merit" category="Background" cost="1-9" page="55" require="Resources&gt;=4|Salary&gt;=2"/>
+  <entry id="HeirApparent" name="Heir Apparent" kind="Merit" category="Background" cost="1-5" page="56" choice="Text"/>
+  <entry id="Favor" name="Favor" kind="Merit" category="Background" cost="1-6" page="56" choice="Text" repeatable="true"/>
+  <entry id="Heirloom" name="Heirloom" kind="Merit" category="Background" cost="1" page="57" choice="Text" repeatable="true"/>
+  <entry id="HiddenManse" name="Hidden Manse" kind="Merit" category="Background" cost="1,2" page="57" require="Manse&gt;=1"/>
+  <entry id="BrutalAttack" name="Brutal Attack" kind="Merit" category="Combat" cost="2,4" page="58" require="Strength&gt;=3"/>
+  <entry id="DangerSense" name="Danger Sense" kind="Merit" category="Combat" cost="3,5" effect="JoinBattle" page="58"/>
+  <entry id="FavoredWeapon" name="Favored Weapon" kind="Merit" category="Combat" cost="2" page="58" choice="Text"/>
+  <entry id="ImprovedJoinBattle" name="Improved Join Battle" kind="Merit" category="Combat" cost="1-3" effect="JoinBattle" page="58"/>
+  <entry id="QuickDraw" name="Quick Draw" kind="Merit" category="Combat" cost="2,4" page="58" require="Melee&gt;=3"/>
+  <entry id="TacticalInstincts" name="Tactical Instincts" kind="Merit" category="Combat" cost="3" page="58" require="War&gt;=2"/>
+  <entry id="AlternativeDivination" name="Alternative Divination" kind="Merit" category="Supernatural" cost="1" page="59" choice="Text" repeatable="true" require="Occult&gt;=1"/>
+  <entry id="AwakenedEssence" name="Awakened Essence" kind="Merit" category="Supernatural" cost="4,7" page="59" require="type=Mortal"/>
+  <entry id="HolyMien" name="Holy Mien" kind="Merit" category="Supernatural" cost="7" page="59" require="Compassion&gt;=3;Conviction&gt;=3"/>
+  <entry id="LegendaryBreeding" name="Legendary Breeding" kind="Merit" category="Supernatural" cost="3" effect="LegendaryBreeding" page="60" require="Breeding&gt;=5"/>
+  <entry id="LucidDreamer" name="Lucid Dreamer" kind="Merit" category="Supernatural" cost="3" page="60"/>
+  <entry id="Luck" name="Luck" kind="Merit" category="Supernatural" cost="1-5" page="60">
+    <cost type="Sidereal" value="1-3"/>
+  </entry>
+  <entry id="PastLives" name="Past Lives" kind="Merit" category="Supernatural" cost="1-5" page="60">
+    <cost type="Dragon-Blooded" value="1-2"/>
+    <cost type="Mortal" value="1-2"/>
+  </entry>
+  <entry id="Priest" name="Priest" kind="Merit" category="Supernatural" cost="1,7" page="62" choice="Text"/>
+  <entry id="RootOfThePerfectedLotus" name="Root of the Perfected Lotus" kind="Merit" category="Supernatural" cost="1" page="62" require="type=Mortal;Essence&gt;=3;MartialArts&gt;=5"/>
+  <entry id="SorceryFocus" name="Sorcery Focus" kind="Merit" category="Supernatural" cost="5" effect="SorceryFocus" page="62" require="exalt"/>
+  <entry id="SpecialSense" name="Special Sense" kind="Merit" category="Supernatural" cost="1,2,5,6,7" page="63" choice="Text" repeatable="true"/>
+  <entry id="TaintsWarning" name="Taint's Warning" kind="Merit" category="Supernatural" cost="2" page="63" require="type=Solar|Abyssal|Infernal">
+    <cost type="Abyssal" value="1"/>
+    <cost type="Infernal" value="1"/>
+  </entry>
+  <entry id="TerrestrialBloodline" name="Terrestrial Bloodline" kind="Merit" category="Supernatural" cost="1" page="64" require="!type=Dragon-Blooded;Essence&lt;=3"/>
+  <entry id="TerrestrialCircleSorcery" name="Terrestrial Circle Sorcery" kind="Merit" category="Supernatural" cost="10" page="64" require="type=Mortal;Essence&gt;=3;Occult&gt;=5"/>
+  <entry id="Daredevil" name="Daredevil" kind="Merit" category="Stunt" cost="4" page="64">
+    <cost type="Mortal" value="3"/>
+  </entry>
+  <entry id="SignatureStyle" name="Signature Style" kind="Merit" category="Stunt" cost="2" page="64" choice="Text" repeatable="true"/>
+  <entry id="Amputee" name="Amputee" kind="Flaw" category="Physical" cost="1-8" page="64" choice="Text"/>
+  <entry id="ClimateSensitivity" name="Climate Sensitivity" kind="Flaw" category="Physical" cost="2-4" page="66" choice="Text"/>
+  <entry id="DiminishedAttributes" name="Diminished Attributes" kind="Flaw" category="Physical" cost="3,6,9,12,15" page="66" choice="Text" repeatable="true"/>
+  <entry id="Mute" name="Mute" kind="Flaw" category="Physical" cost="1,4" page="66"/>
+  <entry id="Sickly" name="Sickly" kind="Flaw" category="Physical" cost="3,6" page="66" require="Stamina&lt;=3"/>
+  <entry id="SunSeared" name="Sun-Seared" kind="Flaw" category="Physical" cost="2,3,6" page="66"/>
+  <entry id="Sterile" name="Sterile" kind="Flaw" category="Physical" cost="1" page="67">
+    <cost type="Dragon-Blooded" value="3"/>
+  </entry>
+  <entry id="Barbarian" name="Barbarian" kind="Flaw" category="Social" cost="3" page="67" effect="LoreBan" require="Lore=0"/>
+  <entry id="Child" name="Child" kind="Flaw" category="Social" cost="5,7" page="67"/>
+  <entry id="DarkSecret" name="Dark Secret" kind="Flaw" category="Social" cost="1-5" page="68" choice="Text" repeatable="true"/>
+  <entry id="Disfigured" name="Disfigured" kind="Flaw" category="Social" cost="3,5" page="68" effect="AppearanceFixed" require="!type=Abyssal"/>
+  <entry id="Enemy" name="Enemy" kind="Flaw" category="Social" cost="1-5" page="68" choice="Text" repeatable="true"/>
+  <entry id="Obligation" name="Obligation" kind="Flaw" category="Social" cost="1-6" page="68" choice="Text" repeatable="true"/>
+  <entry id="Amnesia" name="Amnesia" kind="Flaw" category="Mental" cost="3,7" page="69"/>
+  <entry id="Derangement" name="Derangement" kind="Flaw" category="Mental" cost="1,3" page="69" choice="Text" repeatable="true"/>
+  <entry id="DiminishedSense" name="Diminished Sense" kind="Flaw" category="Mental" cost="1-6" page="70" choice="Text" repeatable="true"/>
+  <entry id="Unskilled" name="Unskilled" kind="Flaw" category="Mental" cost="1-10" page="71"/>
+  <entry id="CodeOfHonor" name="Code of Honor" kind="Flaw" category="Spiritual" cost="1-10" page="71" choice="Text" require="Conviction&gt;=3"/>
+  <entry id="Intolerance" name="Intolerance" kind="Flaw" category="Spiritual" cost="1-10" page="71" choice="Text" repeatable="true"/>
+  <entry id="Nightmares" name="Nightmares" kind="Flaw" category="Spiritual" cost="1-5" page="71"/>
+  <entry id="Phobia" name="Phobia" kind="Flaw" category="Spiritual" cost="1-10" page="72" choice="Text" repeatable="true"/>
+  <entry id="Vice" name="Vice" kind="Flaw" category="Spiritual" cost="1-10" page="72" choice="Text" repeatable="true"/>
+  <entry id="WeakWilled" name="Weak-Willed" kind="Flaw" category="Spiritual" cost="2,4,6,8,10" effect="WillpowerReduction" page="72"/>
+  <entry id="BeaconOfPower" name="Beacon of Power" kind="Flaw" category="Supernatural" cost="4" effect="BeaconOfPower" page="72" require="exalt"/>
+  <entry id="GreaterCurse" name="Greater Curse" kind="Flaw" category="Supernatural" cost="1-5" effect="GreaterCurse" page="72" require="type=Solar|Lunar|Sidereal|Abyssal|Infernal"/>
+  <entry id="Oathbound" name="Oathbound" kind="Flaw" category="Supernatural" cost="1,3,5,8" page="72" choice="Text" repeatable="true"/>
+  <entry id="PermanentCasteMark" name="Permanent Caste Mark" kind="Flaw" category="Supernatural" cost="2" page="73" require="type=Solar|Lunar|Sidereal|Abyssal|Infernal">
+    <cost type="Sidereal" value="1"/>
+    <cost type="Infernal" value="1"/>
+  </entry>
+  <entry id="Throwback" name="Throwback" kind="Flaw" category="Supernatural" cost="1-5" page="74" choice="Text" require="type=Solar|Lunar|Sidereal|Abyssal|Infernal"/>
+  <entry id="Unlucky" name="Unlucky" kind="Flaw" category="Supernatural" cost="1-7" page="74"/>
+  <entry id="WeakEssence" name="Weak Essence" kind="Flaw" category="Supernatural" cost="6" effect="WeakEssence" page="74"/>
+  <entry id="DamagedArtifact" name="Damaged Artifact" kind="Flaw" category="Background" cost="1-3" page="75" choice="Text" repeatable="true" require="Artifact&gt;=2"/>
+  <entry id="KnownAnathema" name="Known Anathema" kind="Flaw" category="Background" cost="7" effect="DoubleBackgrounds:Allies,Backing,Contacts,Followers,Resources" page="75" require="type=Solar|Lunar|Abyssal|Infernal">
+    <cost type="Lunar" value="4"/>
+  </entry>
+  <entry id="Wanted" name="Wanted" kind="Flaw" category="Background" cost="1-5" effect="DoubleBackgrounds:Backing,Cult,Patron,Resources,Sifu,DBDreamsSifu" page="75" choice="Text"/>
+  <entry id="Ward" name="Ward" kind="Flaw" category="Background" cost="1-5" page="75" choice="Text" repeatable="true"/>
+</meritsAndFlaws>

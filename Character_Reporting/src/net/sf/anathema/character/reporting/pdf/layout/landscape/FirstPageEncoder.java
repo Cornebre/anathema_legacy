@@ -41,7 +41,8 @@ public class FirstPageEncoder implements PageEncoder {
     LayoutField languages = page.place(LANGUAGES).rightOf(possession).withSameHeight().now();
     LayoutField abilities =
             page.place(ABILITIES_WITH_SPECIALS_TWO_COLUMN).below(attributes).withHeight(305).andColumnSpan(3).now();
-    LayoutField notes = page.place(NOTES).below(abilities).fillToBottomOfPage().andColumnSpan(2).now();
+    LayoutField merits = page.placeOptional("MeritsAndFlaws").below(abilities).withPreferredHeight().andColumnSpan(3).now();
+    LayoutField notes = page.place(NOTES).below(merits).fillToBottomOfPage().andColumnSpan(2).now();
     LayoutField experience = page.place(EXPERIENCE).rightOf(notes).fillToBottomOfPage().now();
 
     LayoutField essence = page.place(ESSENCE_SIMPLE).rightOf(willpower).withHeight(FIRST_ROW_HEIGHT).now();

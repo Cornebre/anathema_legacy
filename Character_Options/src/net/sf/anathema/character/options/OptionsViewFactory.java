@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.framework.swing.IView;
 import net.sf.anathema.lib.resources.Resources;
 
+import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -41,7 +42,19 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
                 options.setMaximumBackgroundLevel(value);
               }
             }));
-    addFiller(leftColumn, 2);
+    addCheckBox(leftColumn, 2, resources.getString("Options.MeritsFlawsEnabled"), options.isMeritsFlawsEnabled(), new BooleanConsumer() {
+      @Override
+      public void accept(boolean value) {
+        options.setMeritsFlawsEnabled(value);
+      }
+    });
+    addCheckBox(leftColumn, 3, resources.getString("Options.MutationsEnabled"), options.isMutationsEnabled(), new BooleanConsumer() {
+      @Override
+      public void accept(boolean value) {
+        options.setMutationsEnabled(value);
+      }
+    });
+    addFiller(leftColumn, 4);
     addFiller(rightColumn, 0);
     final JPanel panel = new JPanel(new GridLayout(1, 2));
     panel.add(leftColumn);
@@ -78,6 +91,23 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
     panel.add(spinner, spinnerConstraints);
   }
 
+  private void addCheckBox(JPanel panel, int row, String label, boolean selected, final BooleanConsumer consumer) {
+    final JCheckBox checkBox = new JCheckBox(label, selected);
+    checkBox.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent event) {
+        consumer.accept(checkBox.isSelected());
+      }
+    });
+    GridBagConstraints constraints = new GridBagConstraints();
+    constraints.gridx = 0;
+    constraints.gridy = row;
+    constraints.gridwidth = 2;
+    constraints.insets = new Insets(8, 8, 0, 8);
+    constraints.anchor = GridBagConstraints.WEST;
+    panel.add(checkBox, constraints);
+  }
+
   private JSpinner createSpinner(int value, int min, int max, final IntConsumer consumer) {
     final JSpinner spinner = new JSpinner(new SpinnerNumberModel(value, min, max, 1));
     spinner.setPreferredSize(SPINNER_SIZE);
@@ -88,6 +118,10 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
       }
     });
     return spinner;
+  }
+
+  private interface BooleanConsumer {
+    void accept(boolean value);
   }
 
   private interface IntConsumer {

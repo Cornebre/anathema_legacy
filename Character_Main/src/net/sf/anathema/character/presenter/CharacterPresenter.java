@@ -3,6 +3,8 @@ package net.sf.anathema.character.presenter;
 import com.google.common.base.Function;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.IOptionGatedModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.IAdditionalViewFactory;
 import net.sf.anathema.character.generic.template.ICharacterTemplate;
 import net.sf.anathema.character.generic.type.ICharacterType;
@@ -149,7 +151,12 @@ public class CharacterPresenter implements Presenter, MultipleContentViewPresent
       String viewName = getString("AdditionalTemplateView.TabName." + model.getTemplateId());
       ICharacterType characterType = character.getCharacterTemplate().getTemplateType().getCharacterType();
       IView additionalView = viewFactory.createView(model, resources, characterType);
-      contentViews.add(new SimpleViewContentView(new ContentProperties(viewName), additionalView));
+      ContentProperties properties = new ContentProperties(viewName);
+      if (model instanceof IOptionGatedModel) {
+        properties.setVisibility(new OptionGatedTabVisibility((IOptionGatedModel) model,
+                character.getExtendedConfiguration().getAdditionalModel(CharacterOptions.TEMPLATE_ID)));
+      }
+      contentViews.add(new SimpleViewContentView(properties, additionalView));
     }
     if (contentViews.size() == 0) {
       return multipleContentView;

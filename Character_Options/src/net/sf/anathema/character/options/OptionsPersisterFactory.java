@@ -11,6 +11,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
   private static final String TAG_OPTIONS = "Options";
   private static final String ATTRIB_MAX_OVERDRIVE = "maximumOverdrive";
   private static final String ATTRIB_MAX_BACKGROUND = "maximumBackgroundLevel";
+  private static final String ATTRIB_MERITS = "meritsFlawsEnabled";
+  private static final String ATTRIB_MUTATIONS = "mutationsEnabled";
 
   @Override
   public IAdditionalPersister createPersister(IMessaging messaging) {
@@ -21,6 +23,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         Element element = parent.addElement(TAG_OPTIONS);
         element.addAttribute(ATTRIB_MAX_OVERDRIVE, String.valueOf(options.getMaximumOverdrive()));
         element.addAttribute(ATTRIB_MAX_BACKGROUND, String.valueOf(options.getMaximumBackgroundLevel()));
+        element.addAttribute(ATTRIB_MERITS, String.valueOf(options.isMeritsFlawsEnabled()));
+        element.addAttribute(ATTRIB_MUTATIONS, String.valueOf(options.isMutationsEnabled()));
       }
 
       @Override
@@ -32,6 +36,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         OptionsModel options = (OptionsModel) model;
         options.setMaximumOverdrive(read(element, ATTRIB_MAX_OVERDRIVE, options.getMaximumOverdrive()));
         options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
+        options.setMeritsFlawsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MERITS)));
+        options.setMutationsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MUTATIONS)));
       }
 
       private int read(Element element, String attribute, int fallback) {

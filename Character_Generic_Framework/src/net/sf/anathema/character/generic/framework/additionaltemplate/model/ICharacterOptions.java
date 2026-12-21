@@ -8,4 +8,10 @@ public interface ICharacterOptions {
   int getMaximumOverdrive();
 
   int getMaximumBackgroundLevel();
+
+  /** Merits & Flaws (Scroll of Heroes) are hidden and without effect unless enabled. */
+  boolean isMeritsFlawsEnabled();
+
+  /** Mutations are hidden and without effect unless enabled. */
+  boolean isMutationsEnabled();
 }
