@@ -21,19 +21,17 @@ public class PageRegistry {
     this.instantiater = instantiater;
   }
 
+  /** All supporting factories add their pages, so e.g. a Lunar with Graces gets the Lunar page and the Wyld combat page. */
   public PageEncoder[] createEncoders(PageSize pageSize, EncoderRegistry encoderRegistry, Resources resources,
           ReportSession session) {
-    return findFactory(session).create(encoderRegistry, resources, pageSize);
-  }
-
-  private PageFactory findFactory(ReportSession session) {
+    java.util.List<PageEncoder> encoders = new java.util.ArrayList<>();
+    BasicContent basicContent = createBasicContent(session);
     for (PageFactory factory : createPageFactories()) {
-      BasicContent basicContent = createBasicContent(session);
       if (factory.supports(basicContent)) {
-        return factory;
+        Collections.addAll(encoders, factory.create(encoderRegistry, resources, pageSize));
       }
     }
-    return new NullPageFactory();
+    return encoders.toArray(new PageEncoder[encoders.size()]);
   }
 
   private Collection<PageFactory> createPageFactories() {
