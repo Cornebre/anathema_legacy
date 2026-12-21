@@ -6,6 +6,10 @@ import net.sf.anathema.character.library.trait.IModifiableCapTrait;
 
 public interface IGraceView {
 
+  void addInversionButton(String label, Runnable action);
+
+  void setInversionEnabled(boolean enabled);
+
   void startGroup(String groupLabel);
 
   IToggleButtonTraitView<?> addGraceView(String label, int value, int maxValue, IModifiableCapTrait trait, boolean selected,

@@ -25,6 +25,25 @@ public class GraceView implements IView, IGraceView {
             IntValueDisplayFactoryPrototype.createWithoutMarkerForCharacterType(type));
   }
 
+  private final javax.swing.JButton inversionButton = new javax.swing.JButton();
+
+  @Override
+  public void addInversionButton(String label, final Runnable action) {
+    inversionButton.setText(label);
+    inversionButton.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent e) {
+        action.run();
+      }
+    });
+    getComponent().add(inversionButton);
+  }
+
+  @Override
+  public void setInversionEnabled(boolean enabled) {
+    inversionButton.setEnabled(enabled);
+  }
+
   @Override
   public void startGroup(String groupLabel) {
     traitView.startNewTraitGroup(groupLabel);

@@ -56,6 +56,16 @@ public enum FairFolkCaste implements ICasteType {
     return grace.equals(ascendant) || grace.equals(shadowed);
   }
 
+  /** The noble caste with ascendant and shadowed Grace swapped, or null for commoner castes. */
+  public FairFolkCaste inverse() {
+    for (FairFolkCaste caste : nobleValues()) {
+      if (isNoble() && caste.ascendant.equals(shadowed) && caste.shadowed.equals(ascendant)) {
+        return caste;
+      }
+    }
+    return null;
+  }
+
   public static FairFolkCaste[] commonerValues() {
     return new FairFolkCaste[]{Diplomat, Entertainer, Warrior, Worker, Guide};
   }

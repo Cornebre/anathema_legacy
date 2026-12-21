@@ -8,4 +8,7 @@ public interface CasteSuggestingModel {
 
   /** @return the ids of the castes that may be chosen right now, or null if every caste may be chosen. */
   java.util.Set<String> allowedCasteIds();
+
+  /** @return the id of a caste the player explicitly asked for (also while playing), once; or null. */
+  String takeRequestedCasteId();
 }

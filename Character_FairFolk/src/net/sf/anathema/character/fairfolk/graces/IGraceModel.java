@@ -18,4 +18,12 @@ public interface IGraceModel extends IAdditionalModel {
   boolean isMajorGrace(ITraitType grace);
 
   void setMajorGrace(ITraitType grace, boolean major);
+
+  /** Only noble Fair Folk can invert their nature. */
+  boolean offersInversion();
+
+  /** A noble with two Major Graces can swap the ascendant and the shadowed Grace. */
+  boolean canInvert();
+
+  void invert();
 }

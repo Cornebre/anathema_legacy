@@ -190,11 +190,22 @@ public class ExaltedCharacter implements ICharacter {
     context.getCharacterListening().addChangeListener(new GlobalCharacterChangeAdapter() {
       @Override
       public void characterChanged() {
-        if (updatingCaste || isExperienced() || characterTemplate.getCasteCollection().isEmpty()) {
+        if (updatingCaste || characterTemplate.getCasteCollection().isEmpty()) {
           return;
         }
         updatingCaste = true;
         try {
+          for (IAdditionalModel model : extendedConfiguration.getAdditionalModels()) {
+            if (model instanceof CasteSuggestingModel) {
+              String requested = ((CasteSuggestingModel) model).takeRequestedCasteId();
+              if (requested != null && characterTemplate.getCasteCollection().containsCasteType(requested)) {
+                concept.getCaste().setType(characterTemplate.getCasteCollection().getById(requested));
+              }
+            }
+          }
+          if (isExperienced()) {
+            return;
+          }
           for (IAdditionalModel model : extendedConfiguration.getAdditionalModels()) {
             if (model instanceof CasteSuggestingModel) {
               ICasteType current = concept.getCaste().getType();

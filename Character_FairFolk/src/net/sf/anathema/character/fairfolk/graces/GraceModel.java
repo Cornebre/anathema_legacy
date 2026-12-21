@@ -320,6 +320,46 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     return null;
   }
 
+  private String requestedCasteId;
+
+  @Override
+  public String takeRequestedCasteId() {
+    String requested = requestedCasteId;
+    requestedCasteId = null;
+    return requested;
+  }
+
+  private FairFolkCaste currentNobleCaste() {
+    String id = context.getBasicCharacterContext().getCasteType() == null ? null : context.getBasicCharacterContext().getCasteType().getId();
+    for (FairFolkCaste caste : FairFolkCaste.nobleValues()) {
+      if (caste.name().equals(id)) {
+        return caste;
+      }
+    }
+    return null;
+  }
+
+  @Override
+  public boolean offersInversion() {
+    return fairFolk && isNobleTemplate();
+  }
+
+  @Override
+  public boolean canInvert() {
+    return offersInversion() && getChosenMajorGraces() == 2 && currentNobleCaste() != null && currentNobleCaste().inverse() != null;
+  }
+
+  /** The ascendant Grace becomes shadowed and vice versa: the caste changes to its mirror image. */
+  @Override
+  public void invert() {
+    if (canInvert()) {
+      requestedCasteId = currentNobleCaste().inverse().name();
+      for (IChangeListener listener : new ArrayList<>(visibilityListeners)) {
+        listener.changeOccurred();
+      }
+    }
+  }
+
   /** Castes matching the Major Graces chosen so far; all castes of the template while none is chosen. */
   @Override
   public java.util.Set<String> allowedCasteIds() {

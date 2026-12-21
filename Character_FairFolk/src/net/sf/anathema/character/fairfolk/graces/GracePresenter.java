@@ -58,9 +58,28 @@ public class GracePresenter implements Presenter {
       viewsByGrace.put(grace, graceView);
       updateView(graceView, grace.getFavorization().getFavorableState());
     }
+    if (model.offersInversion()) {
+      view.addInversionButton(resources.getString("FairFolk.Graces.Inversion"), new Runnable() {
+        @Override
+        public void run() {
+          model.invert();
+        }
+      });
+    }
     context.getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
       @Override
       public void experiencedChanged(boolean experienced) {
+        updateButtons();
+      }
+
+      @Override
+      public void casteChanged() {
+        updateButtons();
+      }
+    });
+    context.getCharacterListening().addChangeListener(new net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter() {
+      @Override
+      public void characterChanged() {
         updateButtons();
       }
     });
@@ -68,6 +87,9 @@ public class GracePresenter implements Presenter {
   }
 
   private void updateButtons() {
+    if (model.offersInversion()) {
+      view.setInversionEnabled(model.canInvert());
+    }
     boolean experienced = context.getBasicCharacterContext().isExperienced();
     for (IFavorableDefaultTrait grace : model.getAllGraces()) {
       boolean isHeart = grace.getType() == GraceType.Heart;
