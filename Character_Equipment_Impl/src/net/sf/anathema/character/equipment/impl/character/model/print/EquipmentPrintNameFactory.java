@@ -1,5 +1,7 @@
 package net.sf.anathema.character.equipment.impl.character.model.print;
 
+import com.google.common.base.Joiner;
+import net.sf.anathema.character.equipment.ItemQuality;
 import net.sf.anathema.character.equipment.character.model.IEquipmentItem;
 import net.sf.anathema.character.generic.equipment.weapon.IEquipmentStats;
 import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
@@ -10,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 
 public class EquipmentPrintNameFactory {
   private final Resources resources;
@@ -20,6 +23,7 @@ public class EquipmentPrintNameFactory {
 
   public String create(IEquipmentItem item, IWeaponStats stats) {
     StringBuilder builder = new StringBuilder(item.getTitle());
+    appendQuality(builder, item);
     if (item.getStats().length == 1) {
       return builder.toString();
     }
@@ -33,6 +37,21 @@ public class EquipmentPrintNameFactory {
       builder.append(")");
     }
     return builder.toString();
+  }
+
+  private void appendQuality(StringBuilder builder, IEquipmentItem item) {
+    ItemQuality quality = item.getQuality();
+    if (quality.isPlain()) {
+      return;
+    }
+    List<String> labels = new ArrayList<>();
+    if (quality.getLevel() != ItemQuality.Level.Mundane) {
+      labels.add(resources.getString("Equipment.Quality." + quality.getLevel().name()));
+    }
+    if (quality.isGossamer()) {
+      labels.add(resources.getString("Equipment.Quality.Gossamer"));
+    }
+    builder.append(" (").append(Joiner.on(", ").join(labels)).append(")");
   }
 
   private boolean hasSingleOriginalStat(IEquipmentItem item) {

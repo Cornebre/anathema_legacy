@@ -2,6 +2,7 @@ package net.sf.anathema.character.equipment.impl.character.model;
 
 import com.google.common.base.Function;
 import net.sf.anathema.character.equipment.ItemCost;
+import net.sf.anathema.character.equipment.ItemQuality;
 import net.sf.anathema.character.equipment.MagicalMaterial;
 import net.sf.anathema.character.equipment.MaterialComposition;
 import net.sf.anathema.character.equipment.character.ItemAttunementEvaluator;
@@ -37,6 +38,7 @@ public class EquipmentItem implements IEquipmentItem {
   private final IEquipmentTemplate template;
   private final MagicalMaterial material;
   private final ModifierFactory modifiers;
+  private final ItemQuality quality = new ItemQuality();
   private String customTitle;
   private String customDescription;
 
@@ -110,6 +112,29 @@ public class EquipmentItem implements IEquipmentItem {
   @Override
   public String getTemplateId() {
     return template.getName();
+  }
+
+  @Override
+  public ItemQuality getQuality() {
+    return quality;
+  }
+
+  @Override
+  public void setQuality(ItemQuality newQuality) {
+    quality.copyFrom(newQuality);
+    announceChange();
+  }
+
+  @Override
+  public boolean canHaveQuality() {
+    boolean gear = false;
+    for (IEquipmentStats stats : template.getStats()) {
+      if (stats instanceof ArtifactStats) {
+        return false;
+      }
+      gear = gear || stats instanceof IWeaponStats || stats instanceof IArmourStats;
+    }
+    return gear;
   }
 
   @Override
@@ -237,10 +262,10 @@ public class EquipmentItem implements IEquipmentItem {
 
     private IEquipmentStats createStatsForMaterial(IEquipmentStats stats, BaseMaterial baseMaterial) {
       if (stats instanceof IArmourStats) {
-        return new ProxyArmourStats((IArmourStats) stats, baseMaterial);
+        return new ProxyArmourStats((IArmourStats) stats, baseMaterial, quality);
       }
       if (stats instanceof IWeaponStats) {
-        return new ProxyWeaponStats((IWeaponStats) stats, baseMaterial, modifiers);
+        return new ProxyWeaponStats((IWeaponStats) stats, baseMaterial, modifiers, quality);
       }
       return stats;
     }
