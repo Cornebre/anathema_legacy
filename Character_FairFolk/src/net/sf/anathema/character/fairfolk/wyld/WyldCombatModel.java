@@ -6,6 +6,7 @@ import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.lib.control.IChangeListener;
 
@@ -75,6 +76,20 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   @Override
   public int getHealthLevels(ShapingGrace grace) {
     return hasGrace(grace) ? value(grace.getVirtue()) + value(grace.getGrace()) : 0;
+  }
+
+  @Override
+  public int getGraceRating(GraceType grace) {
+    return value(grace);
+  }
+
+  @Override
+  public int getDisplayMaximum() {
+    int maximum = 5;
+    for (GraceType grace : GraceType.values()) {
+      maximum = Math.max(maximum, value(grace));
+    }
+    return maximum;
   }
 
   @Override

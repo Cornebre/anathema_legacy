@@ -1,5 +1,6 @@
 package net.sf.anathema.character.fairfolk.reporting;
 
+import com.itextpdf.text.BaseColor;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.pdf.PdfContentByte;
 import net.sf.anathema.character.fairfolk.wyld.IWyldCombatModel;
@@ -16,6 +17,7 @@ import net.sf.anathema.character.reporting.pdf.rendering.graphics.SheetGraphics;
 import net.sf.anathema.character.reporting.pdf.rendering.page.PageConfiguration;
 import net.sf.anathema.character.reporting.pdf.rendering.page.PageEncoder;
 import net.sf.anathema.framework.reporting.pdf.PageSize;
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.lib.resources.Resources;
 
 import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.LINE_HEIGHT;
@@ -25,9 +27,12 @@ import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateF
 public class WyldCombatPageEncoder implements PageEncoder {
 
   private static final int ROWS = ShapingGrace.values().length;
+  private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 12;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * 2 * ROWS + 24;
+  private static final int SQUARE = 6;
+  private static final int SQUARE_GAP = 2;
 
   private final Resources resources;
   private final PageConfiguration pageConfiguration;
@@ -42,6 +47,12 @@ public class WyldCombatPageEncoder implements PageEncoder {
   public void encode(Sheet sheet, SheetGraphics graphics, ReportSession session) throws DocumentException {
     sheet.startPortraitPage(graphics, session);
     float top = 0;
+    top += encodeBox(graphics, session, top, GRACE_HEIGHT, new Section("FairFolk.Wyld.Graces") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeGraces(g, m, b);
+      }
+    }) + PADDING;
     top += encodeBox(graphics, session, top, ARSENAL_HEIGHT, new Section("FairFolk.Wyld.Arsenal") {
       @Override
       void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
@@ -156,23 +167,57 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
   }
 
-  /** Per Grace: the channels (dots, the Grace's rating) and the health track (squares, Virtue plus Grace). */
+  /** The six Graces like the Virtues: name, rating as dots (empty up to the maximum), and the channels as squares. */
+  private void encodeGraces(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
+    GraceType[] graces = {GraceType.Cup, GraceType.Ring, GraceType.Staff, GraceType.Sword, GraceType.Way, GraceType.Heart};
+    PdfTraitEncoder traitEncoder = PdfTraitEncoder.createSmallTraitEncoder();
+    int maximum = model.getDisplayMaximum();
+    float cellWidth = bounds.width / 3;
+    float padding = cellWidth / 8;
+    for (int i = 0; i < graces.length; i++) {
+      float x = bounds.x + (i % 3) * cellWidth + padding / 2;
+      float width = cellWidth - padding;
+      float y = (i < 3 ? bounds.getMaxY() : bounds.getCenterY()) - (LINE_HEIGHT - 3);
+      int rating = model.getGraceRating(graces[i]);
+      graphics.drawText(text(graces[i].getId()), new Position(x + width / 2, y), PdfContentByte.ALIGN_CENTER);
+      y -= traitEncoder.getTraitHeight() - 1;
+      traitEncoder.encodeDotsCenteredAndUngrouped(graphics, new Position(x, y), width, rating, maximum);
+      y -= traitEncoder.getTraitHeight() - 1;
+      drawSquares(graphics, x + (width - squaresWidth(maximum)) / 2, y, rating, rating, maximum);
+    }
+  }
+
+  private float squaresWidth(int count) {
+    return count * SQUARE + (count - 1) * SQUARE_GAP;
+  }
+
+  /** Squares to tick off: the first {@code open} are usable, the rest up to {@code total} are greyed out (not yet gained). */
+  private void drawSquares(SheetGraphics graphics, float x, float y, int open, int unused, int total) {
+    PdfContentByte content = graphics.getDirectContent();
+    content.setLineWidth(0.8f);
+    for (int i = 0; i < total; i++) {
+      content.setColorStroke(BaseColor.BLACK);
+      content.setColorFill(i < open ? BaseColor.WHITE : BaseColor.LIGHT_GRAY);
+      content.rectangle(x + i * (SQUARE + SQUARE_GAP), y, SQUARE, SQUARE);
+      content.fillStroke();
+    }
+    content.setColorFill(BaseColor.BLACK);
+  }
+
+  /** Per Grace: channels and health levels as squares, greyed out where the track can still grow. */
   private void encodeHealth(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    PdfTraitEncoder dots = PdfTraitEncoder.createSmallTraitEncoder();
-    PdfTraitEncoder squares = PdfTraitEncoder.createTraitEncoder(6);
-    float labelEnd = bounds.width * 0.28f;
+    int maximum = model.getDisplayMaximum();
+    float squaresX = bounds.x + bounds.width * 0.36f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     for (ShapingGrace grace : ShapingGrace.values()) {
       int channels = model.getChannels(grace);
       int levels = model.getHealthLevels(grace);
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue().getId()) + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      if (channels > 0) {
-        dots.encodeWithText(graphics, text("FairFolk.Wyld.Channels"), new Position(bounds.x + labelEnd, y), 60 + channels * 8, channels, channels);
-        y -= LINE_HEIGHT;
-        squares.encodeWithText(graphics, text("FairFolk.Wyld.HealthLevels"), new Position(bounds.x + labelEnd, y), 60 + levels * 8, 0, levels);
-      } else {
-        y -= LINE_HEIGHT;
-      }
+      put(graphics, text("FairFolk.Wyld.Channels"), bounds.x + bounds.width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
+      drawSquares(graphics, squaresX, y, channels, channels, maximum);
+      y -= LINE_HEIGHT;
+      put(graphics, text("FairFolk.Wyld.HealthLevels"), bounds.x + bounds.width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
+      drawSquares(graphics, squaresX, y, levels, levels, maximum + 5);
       y -= LINE_HEIGHT;
     }
   }
