@@ -45,6 +45,15 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   }
 
   @Override
+  public int getShapingRoll(ShapingGrace grace) {
+    int best = 0;
+    for (ITraitType attribute : grace.getShapingAttributes()) {
+      best = Math.max(best, value(attribute));
+    }
+    return best + highestAbility(grace);
+  }
+
+  @Override
   public int getBaseDamage(ShapingGrace grace) {
     return value(grace.getDamageAttribute());
   }

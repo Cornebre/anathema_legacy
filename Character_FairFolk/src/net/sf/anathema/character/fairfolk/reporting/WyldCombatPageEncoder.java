@@ -144,12 +144,13 @@ public class WyldCombatPageEncoder implements PageEncoder {
   /** The Grace values on the left, then two columns of weapon slots; every Grace gets two weapon slots, one per column. */
   private void encodeArsenal(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
-    float[] blockStart = {0.20f, 0.60f};
-    float blockWidth = 0.38f;
+    float[] blockStart = {0.22f, 0.61f};
+    float blockWidth = 0.37f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Weapon"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Pool"), bounds.x + width * 0.07f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Damage"), bounds.x + width * 0.13f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.ShapingRoll"), bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Pool"), bounds.x + width * 0.115f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Damage"), bounds.x + width * 0.155f, y, PdfContentByte.ALIGN_LEFT);
     for (float start : blockStart) {
       float x = bounds.x + width * start;
       put(graphics, text("FairFolk.Wyld.Weapon.Name"), x, y, PdfContentByte.ALIGN_LEFT);
@@ -163,8 +164,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
         if (line == 0) {
           boolean has = model.hasGrace(grace);
           put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-          put(graphics, has ? "(" + model.getShapingPool(grace) + ")" : "-", bounds.x + width * 0.07f, y, PdfContentByte.ALIGN_LEFT);
-          put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.13f, y, PdfContentByte.ALIGN_LEFT);
+          put(graphics, has ? "(" + model.getShapingRoll(grace) + ")" : "-", bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
+          put(graphics, has ? "(" + model.getShapingPool(grace) + ")" : "-", bounds.x + width * 0.115f, y, PdfContentByte.ALIGN_LEFT);
+          put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.155f, y, PdfContentByte.ALIGN_LEFT);
         }
         for (int block = 0; block < blockStart.length; block++) {
           float x = bounds.x + width * blockStart[block];

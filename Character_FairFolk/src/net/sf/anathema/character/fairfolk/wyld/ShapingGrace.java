@@ -39,6 +39,21 @@ public enum ShapingGrace {
     this.abilities = abilities;
   }
 
+  /** The Attributes a basic shaping action of this Grace may use (Graceful Wicked Masques ch. 5, Errata for the Way). */
+  public ITraitType[] getShapingAttributes() {
+    switch (this) {
+      case Cup:
+        return new ITraitType[]{AttributeType.Charisma, AttributeType.Manipulation, AttributeType.Appearance};
+      case Ring:
+      case Way:
+        return new ITraitType[]{AttributeType.Perception, AttributeType.Intelligence, AttributeType.Wits};
+      case Staff:
+        return new ITraitType[]{AttributeType.Charisma, AttributeType.Appearance, AttributeType.Intelligence};
+      default:
+        return new ITraitType[]{AttributeType.Strength, AttributeType.Dexterity, AttributeType.Stamina};
+    }
+  }
+
   public GraceType getGrace() {
     return grace;
   }

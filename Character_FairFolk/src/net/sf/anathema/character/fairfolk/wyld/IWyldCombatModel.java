@@ -8,6 +8,9 @@ public interface IWyldCombatModel extends IAdditionalModel {
   /** Shaping attack dice pool without weapon accuracy. */
   int getShapingPool(ShapingGrace grace);
 
+  /** Basic shaping action: best allowed Attribute + highest Ability of the Grace. */
+  int getShapingRoll(ShapingGrace grace);
+
   /** Base shaping damage without weapon damage. */
   int getBaseDamage(ShapingGrace grace);
 
