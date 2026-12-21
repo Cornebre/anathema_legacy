@@ -14,8 +14,7 @@ public enum WeaponTag implements IWeaponTag {
   }
 
   public static WeaponTag[] getMeleeWeaponTags() {
-    return new WeaponTag[]{WeaponTag.LanceType, WeaponTag.MartialArts, WeaponTag.Natural, WeaponTag.Shield0, WeaponTag.Shield1, WeaponTag.Shield2, Thrust,
-            CupShaping, RingShaping, StaffShaping, SwordShaping, WayShaping};
+    return new WeaponTag[]{WeaponTag.LanceType, WeaponTag.MartialArts, WeaponTag.Natural, WeaponTag.Shield0, WeaponTag.Shield1, WeaponTag.Shield2, Thrust};
   }
 
   public static WeaponTag[] getShapingTags() {
