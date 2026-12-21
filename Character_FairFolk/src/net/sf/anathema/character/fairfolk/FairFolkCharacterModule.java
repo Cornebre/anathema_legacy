@@ -1,5 +1,9 @@
 package net.sf.anathema.character.fairfolk;
 
+import net.sf.anathema.character.fairfolk.charms.RakshaCharmModelFactory;
+import net.sf.anathema.character.fairfolk.charms.RakshaCharmPersisterFactory;
+import net.sf.anathema.character.fairfolk.charms.RakshaCharmTemplate;
+import net.sf.anathema.character.fairfolk.charms.RakshaCharmViewFactory;
 import net.sf.anathema.character.fairfolk.graces.GraceModelFactory;
 import net.sf.anathema.character.fairfolk.graces.GracePersisterFactory;
 import net.sf.anathema.character.fairfolk.graces.GraceTemplate;
@@ -52,6 +56,10 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
     views.register(GraceTemplate.ID, new GraceViewFactory());
     characterGenerics.getGlobalAdditionalTemplateRegistry().add(new GraceTemplate());
     persisters.register(GraceTemplate.ID, new GracePersisterFactory());
+    models.register(RakshaCharmTemplate.ID, new RakshaCharmModelFactory());
+    views.register(RakshaCharmTemplate.ID, new RakshaCharmViewFactory());
+    characterGenerics.getGlobalAdditionalTemplateRegistry().add(new RakshaCharmTemplate());
+    persisters.register(RakshaCharmTemplate.ID, new RakshaCharmPersisterFactory());
   }
 
   @Override

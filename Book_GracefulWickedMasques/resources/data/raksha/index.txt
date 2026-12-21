@@ -1,0 +1,2 @@
+# Fair Folk charm files, relative to data/raksha/
+Raksha_Way_Test.xml
