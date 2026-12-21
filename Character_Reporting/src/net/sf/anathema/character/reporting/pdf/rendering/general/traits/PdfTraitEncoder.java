@@ -46,6 +46,12 @@ public class PdfTraitEncoder {
   }
 
   private int encodeGroupedDots(SheetGraphics graphics, Position position, float width, int value, int dotCount, int dotSpacing) {
+    int dotSize = this.dotSize;
+    //Patch: beyond 10 dots, shrink them so the row stays within about half of the available width
+    if (dotCount > 10) {
+      int fitting = (int) ((width / 2 - dotCount * dotSpacing) / (dotCount * 1.25f));
+      dotSize = Math.max(3, Math.min(dotSize, fitting));
+    }
     int groupSpacing = dotCount > 5 ? dotSize / 2 : 0;
     int spacecount = (int) Math.ceil((double) dotCount / 5);
     for (int dot = 0; dot < dotCount; dot++) {
