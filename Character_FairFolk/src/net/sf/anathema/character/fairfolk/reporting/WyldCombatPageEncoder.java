@@ -191,15 +191,15 @@ public class WyldCombatPageEncoder implements PageEncoder {
     return count * SQUARE + (count - 1) * SQUARE_GAP;
   }
 
-  /** Squares to tick off: the first {@code open} are usable, the rest up to {@code total} are greyed out (not yet gained). */
+  /** Squares to tick off: the first {@code open} are usable, the rest up to {@code total} get a light grey outline (not yet gained). */
   private void drawSquares(SheetGraphics graphics, float x, float y, int open, int unused, int total) {
     PdfContentByte content = graphics.getDirectContent();
     content.setLineWidth(0.8f);
     for (int i = 0; i < total; i++) {
-      content.setColorStroke(BaseColor.BLACK);
-      content.setColorFill(i < open ? BaseColor.WHITE : BaseColor.LIGHT_GRAY);
+      // like the health levels of the main sheet: not yet gained is a light grey outline, nothing filled
+      content.setColorStroke(i < open ? BaseColor.BLACK : BaseColor.LIGHT_GRAY);
       content.rectangle(x + i * (SQUARE + SQUARE_GAP), y, SQUARE, SQUARE);
-      content.fillStroke();
+      content.stroke();
     }
     content.setColorFill(BaseColor.BLACK);
   }

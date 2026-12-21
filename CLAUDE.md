@@ -47,3 +47,7 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 
 ## Permanent Parry bonus
 - `<charmAttribute attribute="ParryBonus" value="n"/>` adds `n` to the final Parry DV of Melee and Martial Arts weapons on the sheet (learned charms are summed).
+
+## Working with the user
+- If in any doubt, ask before proceeding (rules, layout, scope).
+- Show visual changes (PDF pages, UI) as pictures: render, then send the image to the user.
