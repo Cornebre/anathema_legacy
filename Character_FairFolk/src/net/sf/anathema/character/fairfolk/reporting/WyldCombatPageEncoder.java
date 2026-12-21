@@ -160,14 +160,14 @@ public class WyldCombatPageEncoder implements PageEncoder {
   /** The Grace values on the left, then 10 weapon slots in two blocks of five: Grace, Weapon, Acc, Dmg, Def. */
   private void encodeArsenal(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
-    float[] blockStart = {0.17f, 0.585f};
-    float blockWidth = 0.405f;
+    float[] blockStart = {0.135f, 0.57f};
+    float blockWidth = 0.43f;
     // columns inside a block, as fractions of the block width
     float graceX = 0, nameX = 0.075f, accX = 0.415f, dmgX = 0.525f, defX = 0.64f, rngX = 0.725f, tagX = 0.80f;
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Weapon"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.ShapingRoll"), bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Damage"), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.ShapingRoll"), bounds.x + width * 0.055f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Damage"), bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
     for (float start : blockStart) {
       float x = bounds.x + width * start;
       float w = width * blockWidth;
@@ -185,8 +185,8 @@ public class WyldCombatPageEncoder implements PageEncoder {
       y -= LINE_HEIGHT;
       boolean has = model.hasGrace(grace);
       put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, has ? "(" + model.getShapingRoll(grace) + ")" : "-", bounds.x + width * 0.065f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? "(" + model.getShapingRoll(grace) + ")" : "-", bounds.x + width * 0.055f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, has ? String.valueOf(model.getBaseDamage(grace)) : "-", bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
     }
     int rows = ShapingGrace.values().length;
     for (int slot = 0; slot < WEAPON_SLOTS; slot++) {
@@ -379,7 +379,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     int bestWeaponDefence = getBestWeaponDefence();
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Grace"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Soak"), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Soak"), bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.DV"), bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.Armour.Name"), bounds.x + width * 0.34f, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, text("FairFolk.Wyld.ArmourSoak"), bounds.x + width * 0.82f, y, PdfContentByte.ALIGN_LEFT);
@@ -387,14 +387,14 @@ public class WyldCombatPageEncoder implements PageEncoder {
       y -= LINE_HEIGHT;
       boolean has = model.hasGrace(grace);
       put(graphics, text(grace.name()), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, String.valueOf(model.getShapingSoak(grace)), bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+      put(graphics, String.valueOf(model.getShapingSoak(grace)), bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
       put(graphics, has ? "(" + model.getShapingDefence(grace) + ") / (" + model.getShapingDefence(grace, bestWeaponDefence) + ")" : "-", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
       blank(graphics, bounds.x + width * 0.34f, y, width * 0.44f);
       blank(graphics, bounds.x + width * 0.82f, y, width * 0.15f);
     }
     y -= LINE_HEIGHT;
     put(graphics, text("Heart"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, "-", bounds.x + width * 0.12f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, "-", bounds.x + width * 0.095f, y, PdfContentByte.ALIGN_LEFT);
     put(graphics, "(" + model.getHeartDefence() + ")", bounds.x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
     y -= LINE_HEIGHT;
     graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, y), PdfContentByte.ALIGN_LEFT);
