@@ -303,7 +303,8 @@ public class GenericCharacter implements IGenericCharacter {
 
   @Override
   public int getTotalExperiencePoints() {
-    return character.getExperiencePoints().getTotalExperiencePoints();
+    //Patch: include XP gained through additional models, as the application's overview does
+    return character.getExperiencePoints().getTotalExperiencePoints() + new ExperiencePointManagement(character).getMiscGain();
   }
 
   @Override
