@@ -28,4 +28,9 @@ public interface ICharm extends ICharmData, IMagic {
   boolean hasAttribute(Identified attribute);
   
   String getAttributeValue(Identified attribute);
+
+  /** The Dreaming form embedded in this (Waking) charm, or null if the charm has none. */
+  default IDreamingForm getDreamingForm() {
+    return null;
+  }
 }

@@ -105,6 +105,17 @@ public class Charm extends Identifier implements ICharm {
     this.typeModel = charmData.getCharmTypeModel();
   }
 
+  private net.sf.anathema.character.generic.magic.IDreamingForm dreamingForm;
+
+  public void setDreamingForm(net.sf.anathema.character.generic.magic.IDreamingForm dreamingForm) {
+    this.dreamingForm = dreamingForm;
+  }
+
+  @Override
+  public net.sf.anathema.character.generic.magic.IDreamingForm getDreamingForm() {
+    return dreamingForm;
+  }
+
   public void addCharmAttribute(ICharmAttribute attribute) {
     charmAttributes.add(attribute);
   }
@@ -381,4 +392,4 @@ public class Charm extends Identifier implements ICharm {
   public ITraitType getPrimaryTraitType() {
     return getPrerequisites().length == 0 ? OtherTraitType.Essence : getPrerequisites()[0].getType();
   }
-}
+}

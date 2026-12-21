@@ -111,6 +111,25 @@ public class CharmBuilder implements ICharmBuilder {
         charm.addCharmAttribute(attribute);
       }
       loadSpecialLearning(charmElement, charm);
+      final Element dreaming = charmElement.element("dreaming");
+      if (dreaming != null) {
+        charm.setDreamingForm(new net.sf.anathema.character.generic.magic.IDreamingForm() {
+          @Override
+          public String getCost() {
+            return dreaming.attributeValue("cost", "-");
+          }
+
+          @Override
+          public String getType() {
+            return dreaming.attributeValue("type", "-");
+          }
+
+          @Override
+          public String getDuration() {
+            return dreaming.attributeValue("duration", "-");
+          }
+        });
+      }
 
       ISpecialCharm special = specialCharmBuilder.readCharm(charmElement, id);
       if (special != null) {
@@ -172,4 +191,4 @@ public class CharmBuilder implements ICharmBuilder {
   protected boolean isBuildingGenericCharms() {
     return false;
   }
-}
+}

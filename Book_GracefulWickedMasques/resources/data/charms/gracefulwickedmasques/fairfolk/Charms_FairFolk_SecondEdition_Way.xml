@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms of the Way Grace. The charm itself is the Waking form; <dreaming> embeds the Dreaming form. TEST DATA: stats partly placeholder. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.PeerlessWaysOfTheWay" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="5" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m, 1wp" type="Reflexive" duration="Instant" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RejectionOfDirection" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.PeerlessWaysOfTheWay" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m" type="Simple" duration="Instant" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PerfectReckoningTechnique" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="3" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="-(1m)" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m" type="Simple" duration="Instant" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HoundOfLandAndSeas" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="3" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="8m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <dreaming cost="-" type="Permanent" duration="Permanent" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TracklessDreamscapeMovement" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="3" />
+      <essence value="3" />
+      <charmReference id="FairFolk.HoundOfLandAndSeas" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>
