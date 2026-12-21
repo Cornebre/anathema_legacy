@@ -52,6 +52,8 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
   public void applyCapModifier(int modifier) {
     capModifier += modifier;
     getTraitRules().setCapModifier(capModifier);
+    //Patch: tell views that the displayed range changed
+    rangeControl.announce().changeOccurred();
   }
 
   @Override
@@ -210,4 +212,4 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
   public int getAbsoluteMinValue() {
     return getTraitRules().getAbsoluteMinimumValue();
   }
-}
+}

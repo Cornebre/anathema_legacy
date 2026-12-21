@@ -99,7 +99,13 @@ public class AttributesEncoder implements ContentEncoder {
   public int getTraitMax(IGenericCharacter character, GroupedTraitType[] groups) {
     ITraitType traitType = groups[0].getTraitType();
     ITraitTemplate template = character.getTemplate().getTraitTemplateCollection().getTraitTemplate(traitType);
-    return template.getLimitation().getAbsoluteLimit(character);
+    int max = template.getLimitation().getAbsoluteLimit(character);
+    //Patch: show as many dots as the highest attribute needs (cap-raising charms/merits)
+    IGenericTraitCollection traits = character.getTraitCollection();
+    for (GroupedTraitType group : groups) {
+      max = Math.max(max, traits.getTrait(group.getTraitType()).getCurrentValue());
+    }
+    return max;
   }
 
   @Override

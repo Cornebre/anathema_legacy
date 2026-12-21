@@ -50,7 +50,7 @@ public class TraitCapModifyingCharmConfiguration implements ITraitCapModifyingCh
 
   @Override
   public int getCreationLearnCount() {
-    return config.isLearned(charm) ? 1 : 0;
+    return config.getGroup(charm).isLearned(charm, false) ? 1 : 0;
   }
 
   @Override
