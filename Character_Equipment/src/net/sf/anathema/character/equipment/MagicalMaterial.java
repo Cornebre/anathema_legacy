@@ -7,7 +7,7 @@ import java.util.List;
 import static com.google.common.collect.Lists.newArrayList;
 
 public enum MagicalMaterial implements Identified {
-  Orichalcum, Jade, Moonsilver, Starmetal, Soulsteel, Adamant,
+  Orichalcum, Jade, Moonsilver, Starmetal, Soulsteel, Adamant, Gossamer,
   VitriolOrichalcum, VitriolJade, VitriolMoonsilver, VitriolStarmetal, VitriolSoulsteel, VitriolAdamant;
 
   @Override

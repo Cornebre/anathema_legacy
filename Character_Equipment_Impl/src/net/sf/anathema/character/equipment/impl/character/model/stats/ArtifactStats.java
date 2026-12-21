@@ -55,6 +55,7 @@ public class ArtifactStats extends AbstractNonCombatStats implements MutableArti
     } else {
       views.add(createAttunement(ArtifactAttuneType.FullyAttuned));
     }
+    views.add(createAttunement(ArtifactAttuneType.Delegated));
     return views.toArray(new IEquipmentStats[views.size()]);
   }
 
