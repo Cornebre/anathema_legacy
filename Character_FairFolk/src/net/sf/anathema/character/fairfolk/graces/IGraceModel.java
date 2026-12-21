@@ -19,6 +19,9 @@ public interface IGraceModel extends IAdditionalModel {
 
   void setMajorGrace(ITraitType grace, boolean major);
 
+  /** A Fair Folk whose Heart rose can take a further Major Grace while playing. */
+  boolean canAddMajorInPlay(ITraitType grace);
+
   /** Only noble Fair Folk can invert their nature. */
   boolean offersInversion();
 

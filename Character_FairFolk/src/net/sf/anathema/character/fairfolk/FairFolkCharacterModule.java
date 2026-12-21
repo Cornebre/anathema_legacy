@@ -38,8 +38,8 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
   public void registerCommonData(ICharacterGenerics characterGenerics) {
     Map<ITemplateType, ICasteType[]> templateMap = new HashMap<>();
     templateMap.put(new TemplateType(type), FairFolkCaste.nobleValues());
-    templateMap.put(new TemplateType(type, new Identifier("Commoner")), FairFolkCaste.commonerValues());
-    templateMap.put(new TemplateType(type, new Identifier("HeroicCommoner")), FairFolkCaste.commonerValues());
+    templateMap.put(new TemplateType(type, new Identifier("Commoner")), FairFolkCaste.values());
+    templateMap.put(new TemplateType(type, new Identifier("HeroicCommoner")), FairFolkCaste.values());
     characterGenerics.getCasteCollectionRegistry().register(type, new CasteCollection(FairFolkCaste.values(), templateMap));
   }
 

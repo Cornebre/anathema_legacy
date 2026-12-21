@@ -223,7 +223,7 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
     });
     final java.util.List<ICasteType> allCastes = java.util.Arrays.asList(casteTypes);
     final java.util.List<ICasteType>[] shown = new java.util.List[]{new java.util.ArrayList<>(allCastes)};
-    character.getCharacterContext().getCharacterListening().addChangeListener(new net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter() {
+    net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter casteListFilter = new net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter() {
       @Override
       public void characterChanged() {
         java.util.List<ICasteType> allowed = allowedCastes(allCastes);
@@ -239,7 +239,9 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
           updatingCasteList[0] = false;
         }
       }
-    });
+    };
+    character.getCharacterContext().getCharacterListening().addChangeListener(casteListFilter);
+    casteListFilter.characterChanged();
     character.getCharacterContext().getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
       @Override
       public void experiencedChanged(boolean experienced) {

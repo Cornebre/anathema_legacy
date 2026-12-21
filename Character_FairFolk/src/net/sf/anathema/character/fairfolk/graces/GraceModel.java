@@ -244,6 +244,42 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public void setMajorGrace(ITraitType grace, boolean major) {
     getGrace(grace).getFavorization().setFavored(major);
+    requestNobleCasteInPlay();
+  }
+
+  /** A commoner who gains a second Major Grace in play becomes a noble: the caste follows. */
+  private void requestNobleCasteInPlay() {
+    if (!fairFolk || !context.getBasicCharacterContext().isExperienced() || getChosenMajorGraces() != 2 || currentNobleCaste() != null) {
+      return;
+    }
+    List<FairFolkCaste> majors = new ArrayList<>();
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      FairFolkCaste caste = casteOf(type);
+      if (caste != null && getGrace(type).getFavorization().isFavored()) {
+        majors.add(caste);
+      }
+    }
+    // the Grace the character already had stays the ascendant one
+    String currentId = context.getBasicCharacterContext().getCasteType() == null ? null : context.getBasicCharacterContext().getCasteType().getId();
+    FairFolkCaste first = majors.get(0);
+    FairFolkCaste second = majors.get(1);
+    if (second.name().equals(currentId)) {
+      first = majors.get(1);
+      second = majors.get(0);
+    }
+    List<FairFolkCaste> candidates = FairFolkCaste.noblesOf(first, second);
+    if (!candidates.isEmpty()) {
+      requestedCasteId = candidates.get(0).name();
+      for (IChangeListener listener : new ArrayList<>(visibilityListeners)) {
+        listener.changeOccurred();
+      }
+    }
+  }
+
+  @Override
+  public boolean canAddMajorInPlay(ITraitType grace) {
+    return fairFolk && context.getBasicCharacterContext().isExperienced() && !isMajorGrace(grace)
+            && getChosenMajorGraces() < getMajorGraceCount() && GraceLinks.linkedTrait((GraceType) grace) != null;
   }
 
   @Override
@@ -294,10 +330,10 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         majors.add(caste);
       }
     }
-    if (majors.size() == 1 && !isNobleTemplate()) {
+    if (majors.size() == 1 && !isNoble()) {
       return majors.get(0).name();
     }
-    if (majors.size() == 1 && isNobleTemplate()) {
+    if (majors.size() == 1 && isNoble()) {
       java.util.Set<String> allowed = allowedCasteIds();
       if (allowed != null && !allowed.contains(currentCasteId)) {
         for (FairFolkCaste noble : FairFolkCaste.nobleValues()) {
@@ -308,7 +344,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       }
       return null;
     }
-    if (majors.size() == 2 && isNobleTemplate()) {
+    if (majors.size() == 2 && isNoble()) {
       List<FairFolkCaste> candidates = FairFolkCaste.noblesOf(majors.get(0), majors.get(1));
       for (FairFolkCaste candidate : candidates) {
         if (candidate.name().equals(currentCasteId)) {
@@ -341,7 +377,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public boolean offersInversion() {
-    return fairFolk && isNobleTemplate();
+    return fairFolk;
   }
 
   @Override
@@ -375,9 +411,12 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     }
     java.util.Set<String> ids = new java.util.HashSet<>();
     if (majors.isEmpty()) {
-      return null;
+      for (FairFolkCaste caste : isNoble() ? FairFolkCaste.nobleValues() : FairFolkCaste.commonerValues()) {
+        ids.add(caste.name());
+      }
+      return ids;
     }
-    if (!isNobleTemplate()) {
+    if (!isNoble()) {
       ids.add(majors.get(0).name());
     } else if (majors.size() == 1) {
       for (FairFolkCaste noble : FairFolkCaste.nobleValues()) {
@@ -393,9 +432,11 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     return ids;
   }
 
-  private boolean isNobleTemplate() {
+  /** Noble by template, or a commoner whose Heart has been raised to 3 or more. */
+  private boolean isNoble() {
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
-    return !"Commoner".equals(subType) && !"HeroicCommoner".equals(subType);
+    boolean nobleTemplate = !"Commoner".equals(subType) && !"HeroicCommoner".equals(subType);
+    return nobleTemplate || getGrace(GraceType.Heart).getCurrentValue() >= 3;
   }
 
   @Override

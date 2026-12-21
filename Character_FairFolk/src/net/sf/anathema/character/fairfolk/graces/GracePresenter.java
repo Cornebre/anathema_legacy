@@ -93,7 +93,8 @@ public class GracePresenter implements Presenter {
     boolean experienced = context.getBasicCharacterContext().isExperienced();
     for (IFavorableDefaultTrait grace : model.getAllGraces()) {
       boolean isHeart = grace.getType() == GraceType.Heart;
-      viewsByGrace.get(grace).setButtonState(model.isMajorGrace(grace.getType()), !experienced && !isHeart);
+      viewsByGrace.get(grace).setButtonState(model.isMajorGrace(grace.getType()),
+              !isHeart && (!experienced || model.canAddMajorInPlay(grace.getType())));
     }
   }
 }
