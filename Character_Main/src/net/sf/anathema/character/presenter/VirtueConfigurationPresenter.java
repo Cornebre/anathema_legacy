@@ -1,6 +1,7 @@
 package net.sf.anathema.character.presenter;
 
 import net.sf.anathema.character.generic.traits.types.VirtueType;
+import net.sf.anathema.character.library.trait.IModifiableCapTrait;
 import net.sf.anathema.character.library.trait.ITrait;
 import net.sf.anathema.character.library.trait.presenter.TraitPresenter;
 import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
@@ -25,7 +26,8 @@ public class VirtueConfigurationPresenter implements Presenter {
   public void initPresentation() {
     for (ITrait virtue : virtues) {
       String labelText = resources.getString("VirtueType.Name." + virtue.getType().getId());
-      IIntValueView virtueView = view.addVirtue(labelText, virtue.getCurrentValue(), virtue.getMaximalValue());
+      IIntValueView virtueView = view.addVirtue(labelText, virtue.getCurrentValue(), virtue.getMaximalValue(),
+              virtue instanceof IModifiableCapTrait ? (IModifiableCapTrait) virtue : null);
       new TraitPresenter(virtue, virtueView).initPresentation();
     }
   }

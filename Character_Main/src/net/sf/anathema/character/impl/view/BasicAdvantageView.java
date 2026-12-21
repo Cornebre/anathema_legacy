@@ -47,8 +47,8 @@ public class BasicAdvantageView implements IBasicAdvantageView, IInitializableCo
   }
 
   @Override
-  public IIntValueView addVirtue(String labelText, int value, int maxValue) {
-    SimpleTraitView virtueView = new SimpleTraitView(guiConfiguration, labelText, value, maxValue);
+  public IIntValueView addVirtue(String labelText, int value, int maxValue, IModifiableCapTrait trait) {
+    SimpleTraitView virtueView = new SimpleTraitView(guiConfiguration, labelText, value, maxValue, trait, new CC().alignX("left"));
     virtueView.addComponents(virtuePanel);
     return virtueView;
   }

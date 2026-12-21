@@ -7,7 +7,7 @@ import net.sf.anathema.lib.workflow.labelledvalue.IValueView;
 
 public interface IBasicAdvantageView extends IInitializableContentView<IAdvantageViewProperties> {
 
-  IIntValueView addVirtue(String labelText, int value, int maxValue);
+  IIntValueView addVirtue(String labelText, int value, int maxValue, IModifiableCapTrait trait);
 
   IIntValueView addWillpower(String labelText, int value, int maxValue);
 

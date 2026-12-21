@@ -25,19 +25,22 @@ public class VirtueEncoder extends AbstractContentEncoder<VirtueContent> {
   }
 
   private void encodeVirtues(SheetGraphics graphics, Bounds bounds, VirtueContent virtueContent) {
+    //Virtues raised above 5 (Paragon of Virtue, cap-raising charms) get extra dots
+    int dotCount = Math.max(5, Math.max(Math.max(virtueContent.getUpperLeftVirtue().getValue(), virtueContent.getUpperRightVirtue().getValue()),
+            Math.max(virtueContent.getLowerLeftVirtue().getValue(), virtueContent.getLowerRightVirtue().getValue())));
     float virtuePadding = bounds.width / 8;
     float leftVirtueX = bounds.x + virtuePadding / 2;
     float width = (bounds.width - 2 * virtuePadding) / 2;
     float rightVirtueX = (int) (bounds.x + width + virtuePadding * 1.5);
     float upperY = (int) bounds.getMaxY();
     float centerY = (int) bounds.getCenterY();
-    encodeVirtue(graphics, virtueContent.getUpperLeftVirtue(), new Position(leftVirtueX, upperY), width);
-    encodeVirtue(graphics, virtueContent.getUpperRightVirtue(), new Position(rightVirtueX, upperY), width);
-    encodeVirtue(graphics, virtueContent.getLowerLeftVirtue(), new Position(leftVirtueX, centerY), width);
-    encodeVirtue(graphics, virtueContent.getLowerRightVirtue(), new Position(rightVirtueX, centerY), width);
+    encodeVirtue(graphics, virtueContent.getUpperLeftVirtue(), new Position(leftVirtueX, upperY), width, dotCount);
+    encodeVirtue(graphics, virtueContent.getUpperRightVirtue(), new Position(rightVirtueX, upperY), width, dotCount);
+    encodeVirtue(graphics, virtueContent.getLowerLeftVirtue(), new Position(leftVirtueX, centerY), width, dotCount);
+    encodeVirtue(graphics, virtueContent.getLowerRightVirtue(), new Position(rightVirtueX, centerY), width, dotCount);
   }
 
-  private void encodeVirtue(SheetGraphics graphics, NamedValue trait, Position position, float width) {
+  private void encodeVirtue(SheetGraphics graphics, NamedValue trait, Position position, float width, int dotCount) {
     PdfTraitEncoder traitEncoder = PdfTraitEncoder.createSmallTraitEncoder();
     float yPosition = position.y;
     yPosition -= IVoidStateFormatConstants.LINE_HEIGHT - 3;
@@ -47,8 +50,8 @@ public class VirtueEncoder extends AbstractContentEncoder<VirtueContent> {
     yPosition -= traitEncoder.getTraitHeight() - 1;
     Position traitPosition = new Position(position.x, yPosition);
     int value = trait.getValue();
-    traitEncoder.encodeDotsCenteredAndUngrouped(graphics, traitPosition, width, value, 5);
+    traitEncoder.encodeDotsCenteredAndUngrouped(graphics, traitPosition, width, value, dotCount);
     yPosition -= traitEncoder.getTraitHeight() - 1;
-    traitEncoder.encodeSquaresCenteredAndUngrouped(graphics, new Position(position.x, yPosition), width, 0, 5);
+    traitEncoder.encodeSquaresCenteredAndUngrouped(graphics, new Position(position.x, yPosition), width, 0, dotCount);
   }
 }
