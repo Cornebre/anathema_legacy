@@ -22,8 +22,6 @@ NOBLES = {
     'Harbinger': ('Guide', 'Diplomat'), 'Vagabond': ('Guide', 'Entertainer'), 'Nomad': ('Guide', 'Warrior'), 'Ferryman': ('Guide', 'Worker'),
     'Herald': ('Diplomat', 'Guide'), 'Skald': ('Entertainer', 'Guide'), 'Dragoon': ('Warrior', 'Guide'), 'Attendant': ('Worker', 'Guide'),
 }
-FRONT_SIZE = 60   # of 100 pixels
-BACK_SIZE = 96
 
 
 def load(grace, minor=False):
@@ -46,10 +44,9 @@ def single(grace):
 
 
 def combined(front, back):
-    """Both Graces centred on the same point, the minor one large and behind, the standard one smaller in front."""
-    canvas = Image.new('RGBA', (100, 100), (0, 0, 0, 0))
-    for image, size in ((fit(load(back, minor=True), BACK_SIZE), BACK_SIZE), (fit(load(front), FRONT_SIZE), FRONT_SIZE)):
-        canvas.alpha_composite(image, ((100 - image.width) // 2, (100 - image.height) // 2))
+    """The two source icons unchanged, stacked on the same 100x100 canvas: minor behind, standard in front."""
+    canvas = Image.open(os.path.join(SRC, back + '-Minor.png')).convert('RGBA')
+    canvas.alpha_composite(Image.open(os.path.join(SRC, front + '.png')).convert('RGBA'))
     return canvas
 
 
