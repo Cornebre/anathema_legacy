@@ -51,7 +51,16 @@ def combined(front, back):
     canvas.alpha_composite(behind, (100 - behind.width - 2, 100 - behind.height - 2))
     ahead = fit(load(front), FRONT_SIZE)
     canvas.alpha_composite(ahead, (2 + (FRONT_SIZE - ahead.width) // 2, 2 + (FRONT_SIZE - ahead.height) // 2))
-    return canvas
+    return centered(canvas)
+
+
+def centered(canvas):
+    """Centres what is drawn on the canvas, using as much of it as possible."""
+    drawn = canvas.crop(canvas.getchannel('A').getbbox())
+    icon = fit(drawn, 96)
+    result = Image.new('RGBA', (100, 100), (0, 0, 0, 0))
+    result.alpha_composite(icon, ((100 - icon.width) // 2, (100 - icon.height) // 2))
+    return result
 
 
 def save(caste, image):
