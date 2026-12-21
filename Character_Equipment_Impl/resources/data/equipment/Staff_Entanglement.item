@@ -1,0 +1,49 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": -1,
+        "damage": 0,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 1,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping",
+          "Natural",
+          "EntanglementEnhancer",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      },
+      {
+        "accuracy": -1,
+        "damage": 0,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 1,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "WayShaping",
+          "Natural",
+          "EntanglementEnhancer",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Way",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p132 (Staff-shaping and Way-shaping). Unarmed attack.",
+  "name": "Staff Entanglement",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 0
+  }
+}

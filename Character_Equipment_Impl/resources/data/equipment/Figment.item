@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 3,
+        "damageTypeString": "Bashing",
+        "defence": 3,
+        "rate": 3,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "CupShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Cup",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p130 (Cup-shaping).",
+  "name": "Figment",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 0,
+        "damage": 7,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 1,
+        "speed": 6,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping",
+          "EntanglementEnhancer",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p132 (Staff-shaping).",
+  "name": "Harness of Twisted Words",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 3
+  }
+}

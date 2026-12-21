@@ -1,0 +1,44 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "hardnessByHealthType": {
+          "Lethal": 0,
+          "Aggravated": 0,
+          "Bashing": 0
+        },
+        "soakByHealthType": {
+          "Lethal": 1,
+          "Aggravated": 1,
+          "Bashing": 1
+        },
+        "fatigue": 1,
+        "mobilityPenalty": -2,
+        "name": "Shaping",
+        "type": "Armour"
+      },
+      {
+        "accuracy": -2,
+        "damage": 7,
+        "damageTypeString": "Bashing",
+        "defence": 4,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Shaping armour (stat named \"Shaping\", soak adds to Willpower for shaping soak; mobility penalty subtracts from Heart DV; fatigue is a cumulative -1 internal penalty to shaping actions per tale worn after the first). Graceful Wicked Masques p132. Also a Staff-shaping weapon (Graceful Wicked Masques p132: Speed 5, Acc -2, Dmg +7, Def +4, Rate 2). Evoked into Creation, its soak counts as bashing and lethal soak.",
+  "name": "Courtier's Caul",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 2
+  }
+}

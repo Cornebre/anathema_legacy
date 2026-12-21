@@ -1,0 +1,30 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 12,
+        "damageTypeString": "Bashing",
+        "range": 1,
+        "rate": 1,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "RingShaping",
+          "Gossamer",
+          "FlatDamage"
+        ],
+        "minimumDamage": 0,
+        "name": "Ring",
+        "type": "Ranged Weapon"
+      }
+    ]
+  },
+  "description": "Shaping weapon, Graceful Wicked Masques p131 (Ring-shaping). Defense -6 (Ring weapons cannot parry). No maximum Perception. Flat damage 12, like a crossbow.",
+  "name": "Curdling Dream Bow",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 4
+  }
+}
