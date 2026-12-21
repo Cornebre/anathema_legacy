@@ -1,5 +1,6 @@
 package net.sf.anathema.character.impl.generic;
 
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import com.google.common.collect.Lists;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.caste.ICasteType;
@@ -267,7 +268,9 @@ public class GenericCharacter implements IGenericCharacter {
 
   @Override
   public int getPainTolerance() {
-    return character.getHealth().getPainToleranceLevel();
+    // Pain Tolerance Merit: only the most powerful effect applies (Scroll of Heroes p. 51)
+    return Math.max(character.getHealth().getPainToleranceLevel(), ModelBonuses.get(
+            character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), ModelBonuses.PAIN_TOLERANCE));
   }
 
   @Override

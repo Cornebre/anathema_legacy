@@ -4,7 +4,9 @@ import com.google.common.base.Objects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Predicate;
 import com.google.common.collect.Iterables;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.ConfigurableCharacterChangeListener;
+import net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.library.removableentry.model.AbstractRemovableEntryModel;
@@ -39,12 +41,20 @@ public class LinguisticsModel extends AbstractRemovableEntryModel<Identified> im
     };
     listener.addTraitTypes(AbilityType.Linguistics);
     context.getCharacterListening().addChangeListener(listener);
+    // Linguistic Genius (Merits & Flaws) can change while the character is edited
+    context.getCharacterListening().addChangeListener(new GlobalCharacterChangeAdapter() {
+      @Override
+      public void characterChanged() {
+        updateLanguagePointAllowance();
+      }
+    });
     updateLanguagePointAllowance();
   }
 
   private void updateLanguagePointAllowance() {
 	int currentPoints = languagePointsAllowed;
-    languagePointsAllowed = context.getTraitCollection().getTrait(AbilityType.Linguistics).getCurrentValue() + 1;
+    languagePointsAllowed = context.getTraitCollection().getTrait(AbilityType.Linguistics).getCurrentValue() + 1
+            + ModelBonuses.get(context.getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), ModelBonuses.LANGUAGE_POINTS);
     if (currentPoints != languagePointsAllowed)
     	pointControl.announce().changeOccurred();
   }

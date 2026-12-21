@@ -1,5 +1,6 @@
 package net.sf.anathema.character.reporting.second.rendering.health;
 
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.pdf.PdfPTable;
@@ -17,6 +18,7 @@ import net.sf.anathema.lib.resources.Resources;
 public class HealthAndMovementTableEncoder extends AbstractHealthAndMovementTableEncoder {
   
   private int mobilityPenalty;
+  private int dashBonus;
   
   public HealthAndMovementTableEncoder(Resources resources) {
     super(resources);
@@ -25,6 +27,8 @@ public class HealthAndMovementTableEncoder extends AbstractHealthAndMovementTabl
   @Override
   public final float encodeTable(SheetGraphics graphics, ReportSession session, Bounds bounds) throws DocumentException {
     mobilityPenalty = Math.min( 0, StatsModifierFactory.create(session.getCharacter()).getMobilityPenalty() );
+    // Fleet of Foot Merit: +2 yards per point to Dash
+    dashBonus = ModelBonuses.get(session.getCharacter().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), ModelBonuses.DASH_BONUS);
     return super.encodeTable(graphics, session, bounds);
   }
 
@@ -55,7 +59,7 @@ public class HealthAndMovementTableEncoder extends AbstractHealthAndMovementTabl
     
     // minimum move is 1, minimum dash is 2, minimum jump h/v, swim, & climb is unknown
     int move            = Math.max( dex + woundPenalty + mobilityPenalty    , 1 );
-    int dash            = Math.max( dex + woundPenalty + mobilityPenalty + 6, 2 );
+    int dash            = Math.max( dex + woundPenalty + mobilityPenalty + 6 + dashBonus, 2 );
     int verticalJump    = str + athletics + woundPenalty + mobilityPenalty;
     int horizontalJump  = verticalJump * 2;
 

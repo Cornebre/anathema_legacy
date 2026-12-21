@@ -2,6 +2,7 @@ package net.sf.anathema.character.impl.model.traits.essence;
 
 import net.sf.anathema.character.generic.additionalrules.IAdditionalEssencePool;
 import net.sf.anathema.character.generic.additionalrules.IAdditionalRules;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.character.IGenericTraitCollection;
 import net.sf.anathema.character.generic.character.IMagicCollection;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter;
@@ -92,7 +93,20 @@ public class EssencePoolStrategy implements IEssencePoolStrategy {
 
   @Override
   public int getUnmodifiedPersonalPool() {
-    return getPool(essenceTemplate.getPersonalTraits(getWillpower(), getVirtues(), getEssence()));
+    // Beacon of Power merges the Personal pool into the Peripheral one (Merits & Flaws)
+    if (meritBonus(ModelBonuses.BEACON_OF_POWER) > 0) {
+      return 0;
+    }
+    return getBasePersonalPool();
+  }
+
+  private int getBasePersonalPool() {
+    return getPool(essenceTemplate.getPersonalTraits(getWillpower(), getVirtues(), getEssence()))
+            + meritBonus(ModelBonuses.PERSONAL_ESSENCE);
+  }
+
+  private int meritBonus(String key) {
+    return ModelBonuses.get(context.getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), key);
   }
 
   @Override
@@ -128,7 +142,12 @@ public class EssencePoolStrategy implements IEssencePoolStrategy {
 
   @Override
   public int getUnmodifiedPeripheralPool() {
-    return getPool(essenceTemplate.getPeripheralTraits(getWillpower(), getVirtues(), getEssence()));
+    int peripheral = getPool(essenceTemplate.getPeripheralTraits(getWillpower(), getVirtues(), getEssence()))
+            + meritBonus(ModelBonuses.PERIPHERAL_ESSENCE);
+    if (meritBonus(ModelBonuses.BEACON_OF_POWER) > 0) {
+      peripheral += getBasePersonalPool();
+    }
+    return peripheral;
   }
 
   @Override

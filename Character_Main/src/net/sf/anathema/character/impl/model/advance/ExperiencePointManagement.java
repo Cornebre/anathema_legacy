@@ -1,5 +1,6 @@
 package net.sf.anathema.character.impl.model.advance;
 
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.impl.model.advance.models.AbilityExperienceModel;
@@ -47,7 +48,8 @@ public class ExperiencePointManagement implements IExperiencePointManagement {
   }
 
   private IValueModel<Integer> getBackgroundModel() {
-    return new BackgroundExperienceModel(traitConfiguration, character.getCharacterTemplate().getExperienceCost());
+    return new BackgroundExperienceModel(traitConfiguration, character.getCharacterTemplate().getExperienceCost(),
+            character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS));
   }
 
   private IValueModel<Integer> getCharmModel() {

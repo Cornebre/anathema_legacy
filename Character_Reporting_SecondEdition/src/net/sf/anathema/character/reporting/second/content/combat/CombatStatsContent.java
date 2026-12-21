@@ -1,5 +1,6 @@
 package net.sf.anathema.character.reporting.second.content.combat;
 
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.character.IGenericCharacter;
 import net.sf.anathema.character.generic.equipment.ICharacterStatsModifiers;
 import net.sf.anathema.character.generic.impl.CharacterUtilities;
@@ -19,12 +20,15 @@ public class CombatStatsContent extends AbstractCombatStatsContent {
   private HighestSpecialty dodgeSpecialty;
   private HighestSpecialty awarenessSpecialty;
   private ICharacterStatsModifiers equipment;
+  private final int joinBattleBonus;
 
   protected CombatStatsContent(IGenericCharacter character, Resources resources) {
     super(resources, character);
     dodgeSpecialty = new HighestSpecialty(character, AbilityType.Dodge);
     awarenessSpecialty = new HighestSpecialty(character, AbilityType.Awareness);
     this.equipment = StatsModifierFactory.create(character);
+    // Danger Sense / Improved Join Battle Merits
+    this.joinBattleBonus = ModelBonuses.get(character.getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), ModelBonuses.JOIN_BATTLE);
   }
 
   public String getJoinLabel() {
@@ -44,12 +48,12 @@ public class CombatStatsContent extends AbstractCombatStatsContent {
   }
 
   public int getJoinBattle() {
-    return CharacterUtilities.getJoinBattle(getTraitCollection(), equipment);
+    return CharacterUtilities.getJoinBattle(getTraitCollection(), equipment) + joinBattleBonus;
   }
 
   public int getJoinBattleWithSpecialty() {
     return CharacterUtilities.getJoinBattleWithSpecialty(getTraitCollection(), equipment,
-            awarenessSpecialty.getValue());
+            awarenessSpecialty.getValue()) + joinBattleBonus;
   }
 
   public int getDodgeDv() {

@@ -1,6 +1,7 @@
 package net.sf.anathema.character.impl.model.advance.models;
 
 import net.sf.anathema.character.generic.IBasicCharacterData;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfiguration;
 import net.sf.anathema.character.impl.model.advance.IPointCostCalculator;
@@ -34,6 +35,24 @@ public class CharmExperienceModel extends AbstractIntegerValueModel {
     return getCharmCosts();
   }
 
+  private boolean isExemptFromSorceryFocus(ICharm charm) {
+    return charm.getId().contains("OxBodyTechnique") || requiresSorceryInitiation(charm, new HashSet<ICharm>());
+  }
+
+  private boolean requiresSorceryInitiation(ICharm charm, Set<ICharm> visited) {
+    for (ICharm parent : charm.getParentCharms()) {
+      if (!visited.add(parent)) {
+        continue;
+      }
+      String id = parent.getId();
+      if (id.contains("TerrestrialCircleSorcery") || id.contains("CelestialCircleSorcery") || id.contains("SolarCircleSorcery")
+              || requiresSorceryInitiation(parent, visited)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   private int getCharmCosts() {
     int experienceCosts = 0;
     ICharmConfiguration charmConfiguration = character.getCharms();
@@ -41,6 +60,11 @@ public class CharmExperienceModel extends AbstractIntegerValueModel {
     for (ICharm charm : charmConfiguration.getLearnedCharms(true)) {
       int charmCosts = calculateCharmCost(charmConfiguration, charm, charmsCalculated);
       if (charmConfiguration.isAlienCharm(charm)) {
+        charmCosts *= 2;
+      }
+      // Sorcery Focus Merit (Scroll of Heroes p. 63): Charms cost double, except Ox-Body and the sorcery Charms themselves
+      if (ModelBonuses.get(character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS),
+              ModelBonuses.SORCERY_FOCUS) > 0 && !isExemptFromSorceryFocus(charm)) {
         charmCosts *= 2;
       }
       experienceCosts += charmCosts;
