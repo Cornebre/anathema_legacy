@@ -68,6 +68,8 @@ public class TaskedCharacterPane implements CharacterPane, OverviewDisplay {
             @Override
             public void changeOccurred() {
               entry.setVisible(visibility.isVisible());
+              pane.revalidate();
+              pane.repaint();
             }
           });
         }

@@ -177,6 +177,8 @@ public class BonusPointCostTemplateParser extends AbstractXmlTemplateParser<Gene
     Element maximumFreeRank = abilityElement.element(TAG_MAXIMUM_FREE_ABILITY_RANK);
     if (maximumFreeRank != null) {
       costs.setMaximumFreeAbilityRank(ElementUtilities.getRequiredIntAttrib(maximumFreeRank, ATTRIB_RANK));
+      costs.setFreeRankBonuses(ElementUtilities.getIntAttrib(maximumFreeRank, "casteBonus", 0),
+              ElementUtilities.getIntAttrib(maximumFreeRank, "favoredBonus", 0));
     }
     costs.setAbilityCosts(generalCost, favoredCost);
     setSpecialtyDots(abilityElement, costs);

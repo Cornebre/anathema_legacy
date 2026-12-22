@@ -5,6 +5,7 @@ import net.miginfocom.swing.MigLayout;
 import net.sf.anathema.character.equipment.character.view.IEquipmentAdditionalView;
 import net.sf.anathema.character.equipment.character.view.IEquipmentObjectView;
 import net.sf.anathema.character.equipment.character.view.IMagicalMaterialView;
+import net.sf.anathema.character.generic.framework.filter.ListFilter;
 import net.sf.anathema.character.library.taskpane.ITaskPaneGroupViewFactory;
 import net.sf.anathema.character.library.taskpane.TaskPaneView;
 import net.sf.anathema.framework.swing.IView;
@@ -23,7 +24,7 @@ import static net.sf.anathema.lib.gui.layout.LayoutUtils.withoutInsets;
 public class EquipmentAdditionalView implements IEquipmentAdditionalView, IView {
   private final ListObjectSelectionView<String> equipmentPickList = new ListObjectSelectionView<>(String.class);
   private final JPanel panel = new JPanel(new MigLayout(withoutInsets()));
-  private final JPanel buttonPanel = new JPanel(new MigLayout(withoutInsets().wrapAfter(1)));
+  private final JPanel buttonPanel = new JPanel(new MigLayout("insets 0, wrap 1, gapy 4", "[fill]"));
   private final TaskPaneView<EquipmentObjectView> taskPaneView = new TaskPaneView<>(
           new ITaskPaneGroupViewFactory<EquipmentObjectView>() {
             @Override
@@ -32,10 +33,13 @@ public class EquipmentAdditionalView implements IEquipmentAdditionalView, IView 
             }
           });
   private final MagicMaterialView magicMaterialView = new MagicMaterialView();
+  private final ListFilter filter;
 
   public EquipmentAdditionalView() {
     JScrollPane itemScrollpane = new JScrollPane(equipmentPickList.getComponent());
     itemScrollpane.setPreferredSize(new Dimension(150, 250));
+    filter = new ListFilter("Filter");
+    buttonPanel.add(filter.getButton());
     taskPaneView.getComponent().setPreferredSize(new Dimension(150, 250));
     JPanel selectionPanel = new JPanel(new MigLayout(withoutInsets().wrapAfter(1)));
     selectionPanel.add(itemScrollpane, new CC().grow().push());
@@ -63,8 +67,15 @@ public class EquipmentAdditionalView implements IEquipmentAdditionalView, IView 
   @Override
   public Tool addToolButton() {
     ActionInteraction tool = new ActionInteraction();
+    buttonPanel.remove(filter.getButton());
     tool.addTo(new AddToComponent(buttonPanel));
+    buttonPanel.add(filter.getButton());
     return tool;
+  }
+
+  @Override
+  public ListFilter getTemplateFilter() {
+    return filter;
   }
 
   @Override
@@ -81,4 +92,4 @@ public class EquipmentAdditionalView implements IEquipmentAdditionalView, IView 
   public IMagicalMaterialView getMagicMaterialView() {
     return magicMaterialView;
   }
-}
+}

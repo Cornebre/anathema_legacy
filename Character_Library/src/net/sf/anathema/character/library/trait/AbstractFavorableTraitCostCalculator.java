@@ -45,7 +45,7 @@ public abstract class AbstractFavorableTraitCostCalculator implements IFavorable
       int costFactor = getCostFactor(trait);
       FavorableTraitCost[] allCosts;
       if (trait.getFavorization().isCasteOrFavored()) {
-        allCosts = handleFavoredTrait(trait, costFactor);
+        allCosts = handleFavoredTrait(trait, costFactor, getFreeRankBonus(trait));
       } else {
         allCosts = handleGeneralTrait(trait, costFactor);
       }
@@ -131,8 +131,13 @@ public abstract class AbstractFavorableTraitCostCalculator implements IFavorable
     return traits;
   }
 
-  private FavorableTraitCost handleFavoredSingleTrait(IDefaultTrait trait, int bonusPointCostFactor) {
-    int freeTraitMax = Math.max(this.freeTraitMax, trait.getAbsoluteMinValue());
+  /** Extra ranks a Caste or Favored trait may reach without bonus points (free dots that do not count against the cap). */
+  protected int getFreeRankBonus(IFavorableTrait trait) {
+    return 0;
+  }
+
+  private FavorableTraitCost handleFavoredSingleTrait(IDefaultTrait trait, int bonusPointCostFactor, int freeRankBonus) {
+    int freeTraitMax = Math.max(this.freeTraitMax + freeRankBonus, trait.getAbsoluteMinValue());
     int freePointsToAdd = Math.min(trait.getCalculationValue(), freeTraitMax) - trait.getCalculationMinValue();
     int favoredDotsSpent = 0;
     int generalDotsSpent = 0;
@@ -166,20 +171,20 @@ public abstract class AbstractFavorableTraitCostCalculator implements IFavorable
     return new FavorableTraitCost(bonusPointsSpent, generalDotsSpent, favoredDotsSpent);
   }
 
-  private FavorableTraitCost[] handleFavoredTrait(ITrait trait, final int bonusPointCostFactor) {
+  private FavorableTraitCost[] handleFavoredTrait(ITrait trait, final int bonusPointCostFactor, final int freeRankBonus) {
     final List<FavorableTraitCost> allCosts = new ArrayList<>();
     trait.accept(new ITraitVisitor() {
 
       @Override
       public void visitAggregatedTrait(IAggregatedTrait visitedTrait) {
         for (ISubTrait subTrait : visitedTrait.getSubTraits().getSubTraits()) {
-          allCosts.add(handleFavoredSingleTrait(subTrait, bonusPointCostFactor));
+          allCosts.add(handleFavoredSingleTrait(subTrait, bonusPointCostFactor, freeRankBonus));
         }
       }
 
       @Override
       public void visitDefaultTrait(IDefaultTrait visitedTrait) {
-        allCosts.add(handleFavoredSingleTrait(visitedTrait, bonusPointCostFactor));
+        allCosts.add(handleFavoredSingleTrait(visitedTrait, bonusPointCostFactor, freeRankBonus));
       }
     });
     return allCosts.toArray(new FavorableTraitCost[allCosts.size()]);

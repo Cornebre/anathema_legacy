@@ -10,6 +10,9 @@ import net.sf.anathema.swing.interaction.ActionInteraction;
 import net.sf.anathema.view.interaction.AddToButton;
 import org.jmock.example.announcer.Announcer;
 
+import net.sf.anathema.character.generic.framework.filter.ListFilter;
+
+import javax.swing.AbstractButton;
 import javax.swing.Action;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -20,19 +23,22 @@ import javax.swing.ListModel;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.Dimension;
-import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
 
 import static javax.swing.ListSelectionModel.SINGLE_SELECTION;
 
 public class MagicLearnView implements IMagicLearnView {
 
   private final Announcer<IMagicViewListener> control = Announcer.to(IMagicViewListener.class);
+  private final DefaultListModel allOptions = new DefaultListModel();
   private final JList learnOptionsList = new JList(new DefaultListModel());
+  private ListFilter filter;
+  private Function<Object, ListFilter.Entry> entryProvider;
   private final JList learnedList = new JList(new DefaultListModel());
-  private final List<JButton> centerButtons = new ArrayList<>();
+  private final List<AbstractButton> centerButtons = new ArrayList<>();
   private final List<JButton> endButtons = new ArrayList<>();
 
   public void init(final IMagicLearnProperties properties) {
@@ -104,13 +110,39 @@ public class MagicLearnView implements IMagicLearnView {
 
   @Override
   public void setMagicOptions(Object[] magics) {
-    exchangeObjects((DefaultListModel) learnOptionsList.getModel(), magics);
+    exchangeObjects(allOptions, magics);
+    refilter();
   }
 
   private void exchangeObjects(DefaultListModel listModel, Object[] magic) {
     listModel.clear();
     for (Object spell : magic) {
       listModel.addElement(spell);
+    }
+  }
+
+  /** Adds a filter button below the arrows. The provider describes each option to the filter form. */
+  public void enableFilter(Function<Object, ListFilter.Entry> provider, List<String> types, List<String> tags) {
+    this.entryProvider = provider;
+    filter = new ListFilter("Filter");
+    filter.setChoices(types, tags);
+    filter.setListener(criteria -> refilter());
+    centerButtons.add(filter.getButton());
+  }
+
+  private void refilter() {
+    ListFilter.Criteria criteria = filter == null ? ListFilter.Criteria.NONE : filter.getCriteria();
+    DefaultListModel shown = (DefaultListModel) learnOptionsList.getModel();
+    Object selected = learnOptionsList.getSelectedValue();
+    shown.clear();
+    for (int index = 0; index < allOptions.getSize(); index++) {
+      Object option = allOptions.get(index);
+      if (criteria.isEmpty() || criteria.matches(entryProvider.apply(option))) {
+        shown.addElement(option);
+      }
+    }
+    if (selected != null && shown.contains(selected)) {
+      learnOptionsList.setSelectedValue(selected, true);
     }
   }
 
@@ -146,9 +178,9 @@ public class MagicLearnView implements IMagicLearnView {
     addButtonPanel(panel, buttons);
   }
 
-  private void addButtonPanel(JPanel panel, List<JButton> buttons) {
-    JPanel buttonPanel = new JPanel(new GridLayout(0, 1));
-    for (JButton button : buttons) {
+  private void addButtonPanel(JPanel panel, List<? extends AbstractButton> buttons) {
+    JPanel buttonPanel = new JPanel(new net.miginfocom.swing.MigLayout("insets 0, wrap 1, gapy 4", "[fill]"));
+    for (AbstractButton button : buttons) {
       buttonPanel.add(button);
     }
     panel.add(buttonPanel);
@@ -189,7 +221,7 @@ public class MagicLearnView implements IMagicLearnView {
 
   @Override
   public void addMagicOptions(Identified[] magics, Comparator<Identified> comparator) {
-    DefaultListModel listModel = (DefaultListModel) learnOptionsList.getModel();
+    DefaultListModel listModel = allOptions;
     for (Identified spell : magics) {
       boolean isInserted = false;
       for (int index = 0; index < listModel.getSize(); index++) {
@@ -207,6 +239,7 @@ public class MagicLearnView implements IMagicLearnView {
         listModel.addElement(spell);
       }
     }
+    refilter();
   }
 
   @Override
@@ -219,9 +252,9 @@ public class MagicLearnView implements IMagicLearnView {
 
   @Override
   public void removeMagicOptions(Object[] magics) {
-    DefaultListModel listModel = (DefaultListModel) learnOptionsList.getModel();
     for (Object spell : magics) {
-      listModel.removeElement(spell);
+      allOptions.removeElement(spell);
     }
+    refilter();
   }
-}
+}

@@ -3,7 +3,9 @@ package net.sf.anathema.character.mutations.view;
 import net.sf.anathema.character.generic.framework.magic.view.AbstractMagicLearnProperties;
 import net.sf.anathema.character.generic.rules.IExaltedSourceBook;
 import net.sf.anathema.character.library.quality.presenter.IQualitySelection;
+import net.sf.anathema.character.generic.framework.filter.ListFilter;
 import net.sf.anathema.character.mutations.model.IMutation;
+import net.sf.anathema.character.mutations.model.MutationType;
 import net.sf.anathema.character.mutations.model.IMutationsModel;
 import net.sf.anathema.lib.gui.TooltipBuilder;
 import net.sf.anathema.lib.gui.list.LegalityCheckListCellRenderer;
@@ -17,6 +19,9 @@ import javax.swing.ListCellRenderer;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.Component;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class MutationViewLearnProperties extends AbstractMagicLearnProperties implements IMutationLearnViewProperties {
 
@@ -58,6 +63,27 @@ public class MutationViewLearnProperties extends AbstractMagicLearnProperties im
         return getMutationString((IMutation) value, true);
       }
     };
+  }
+
+  @Override
+  public ListFilter.Entry getFilterEntry(Object obj) {
+    IMutation mutation = (IMutation) obj;
+    String source = getToolTipText(obj);
+    return new ListFilter.Entry(getMutationString(mutation, false), source, ListFilter.Entry.setOf(getTypeString(mutation)),
+            Collections.<String>emptySet());
+  }
+
+  @Override
+  public List<String> getFilterTypes() {
+    List<String> types = new ArrayList<>();
+    for (MutationType type : MutationType.values()) {
+      types.add(getResources().getString("Mutations.Type." + type.getId()));
+    }
+    return types;
+  }
+
+  private String getTypeString(IMutation mutation) {
+    return getResources().getString("Mutations.Type." + mutation.getType().getId());
   }
 
   private String getToolTipText(Object obj) {

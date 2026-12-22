@@ -9,4 +9,14 @@ public interface AbilityPointCosts {
   int getFavoredSpecialtyDotsPerPoint();
   
   int getMaximumFreeAbilityRank();
+
+  /** Ranks above the free maximum that a Caste Ability may reach without bonus points. */
+  default int getCasteFreeRankBonus() {
+    return 0;
+  }
+
+  /** Ranks above the free maximum that a Favored Ability may reach without bonus points. */
+  default int getFavoredFreeRankBonus() {
+    return 0;
+  }
 }

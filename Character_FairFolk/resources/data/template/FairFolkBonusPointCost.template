@@ -1,6 +1,6 @@
 <bonusPointCost uses="RevisedDefaultBonusPointCost.template">
   <abilities>
-    <maximumFreeAbilityRank rank="3" />
+    <maximumFreeAbilityRank rank="3" casteBonus="1" favoredBonus="2" />
     <generalAbility>
       <fixedCost cost="2" />
     </generalAbility>

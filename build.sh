@@ -1,10 +1,10 @@
 #!/bin/sh
-# Builds the current branch into the runnable folder (default: ../anathema 5.1.3-java21).
+# Builds the current branch into the runnable folder (default: ../anathema 5.2.0-java21).
 # Jars that this build does not produce (left by other branches) are moved to lib_other_branches/, never deleted.
 # Usage: ./build.sh [target-folder]
 set -e
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-TARGET="${1:-$ROOT/../anathema 5.1.3-java21}"
+TARGET="${1:-$ROOT/../anathema 5.2.0-java21}"
 GRADLE="${GRADLE:-$(command -v gradle || echo "$HOME/.sdkman/candidates/gradle/current/bin/gradle")}"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT

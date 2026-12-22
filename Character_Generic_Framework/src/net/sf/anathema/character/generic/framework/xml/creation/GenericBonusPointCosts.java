@@ -36,6 +36,8 @@ public class GenericBonusPointCosts extends ReflectionEqualsObject implements Bo
   private int favoredAttributeCost = 0;
   private int maximumFreeVirtueRank = 3;
   private int maximumFreeAbilityRank = 3;
+  private int casteFreeRankBonus = 0;
+  private int favoredFreeRankBonus = 0;
   private Map<String, Integer> generalKeywordCosts;
   private Map<String, Integer> favoredKeywordCosts;
   private CurrentRatingCosts backgroundCost;
@@ -76,6 +78,21 @@ public class GenericBonusPointCosts extends ReflectionEqualsObject implements Bo
   @Override
   public int getMaximumFreeVirtueRank() {
     return maximumFreeVirtueRank;
+  }
+
+  @Override
+  public int getCasteFreeRankBonus() {
+    return casteFreeRankBonus;
+  }
+
+  @Override
+  public int getFavoredFreeRankBonus() {
+    return favoredFreeRankBonus;
+  }
+
+  public void setFreeRankBonuses(int caste, int favored) {
+    this.casteFreeRankBonus = caste;
+    this.favoredFreeRankBonus = favored;
   }
 
   @Override

@@ -25,7 +25,7 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 ## Conventions
 - Files use LF line endings (`core.autocrlf=input`); upstream history had CRLF in some working trees.
 - Keep changes small and compile with `gradle classes` before committing; launch the app manually for UI changes (no automated UI tests).
-- User data lives outside the repo (runnable folder `../anathema 5.1.3-java21/`).
+- User data lives outside the repo (runnable folder `../anathema 5.2.0-java21/`).
 - Do not commit books, PDFs or generated `repository/` data from personal Exalted folders.
 
 ## Essence pools on the sheet
@@ -36,7 +36,7 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 ## Workflow: one session, one feature
 - The unit is the session, not the branch: one Claude session per feature or fix. The session's work goes on a `feature/<name>` branch from `java21-port-5.1.3`, committed locally (a session may use or continue an existing branch if that fits); push and merge only when the user asks.
 - Start each session from this file; keep the brief to: goal, files/area, what "done" looks like. Don't carry earlier features' history.
-- Build/test loop: `gradle :Anathema:dist -PdistDir="../anathema 5.1.3-java21"`, then launch `../anathema 5.1.3-java21/run.sh` (user data lives there, never in the repo).
+- Build/test loop: `gradle :Anathema:dist -PdistDir="../anathema 5.2.0-java21"`, then launch `../anathema 5.2.0-java21/run.sh` (user data lives there, never in the repo).
 - Pool/sheet code: see "Essence pools on the sheet". Per-character options (`Character_Options`): `ICharacterOptions`/`CharacterOptions` in `Character_Generic_Framework` give read access; add new options to `OptionsModel`, the persister and `OptionsViewFactory` (left column first, right column is free).
 
 ## Charm repurchases

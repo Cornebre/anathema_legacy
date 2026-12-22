@@ -10,4 +10,14 @@ public interface ICharacterType extends Identified {
   boolean isEssenceUser();
 
   FavoringTraitType getFavoringTraitType();
+
+  /** Dots a Caste trait is forced to have (Fair Folk: 1). */
+  default int getCasteTraitMinimum() {
+    return 0;
+  }
+
+  /** Dots a Favored trait is forced to have (usually 1, Fair Folk: 2). */
+  default int getFavoredTraitMinimum() {
+    return 1;
+  }
 }

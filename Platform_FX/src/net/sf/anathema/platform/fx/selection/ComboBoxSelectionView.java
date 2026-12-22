@@ -74,9 +74,14 @@ public class ComboBoxSelectionView<V> implements FxObjectSelectionView<V> {
   }
 
   @Override
-  public void setObjects(V[] objects) {
+  public void setObjects(final V[] objects) {
     waitForContent();
-    comboBox.setItems(new ObservableListWrapper<>(Arrays.asList(objects)));
+    FxThreading.runOnCorrectThread(new Runnable() {
+      @Override
+      public void run() {
+        comboBox.setItems(new ObservableListWrapper<>(Arrays.asList(objects)));
+      }
+    });
   }
 
   private void waitForContent() {

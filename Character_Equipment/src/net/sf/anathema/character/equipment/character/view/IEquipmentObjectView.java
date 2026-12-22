@@ -10,6 +10,9 @@ public interface IEquipmentObjectView {
   void setItemDescription(String text);
   
   void clearContents();
+
+  /** Removes the action buttons (quality, remove, ...), so that they can be added again. */
+  void clearActions();
   
   BooleanModel addStats(String description);
   

@@ -8,6 +8,7 @@ import net.sf.anathema.character.generic.framework.magic.view.MagicLearnView;
 import net.sf.anathema.character.library.overview.IOverviewCategory;
 import net.sf.anathema.character.library.overview.OverviewCategory;
 
+import java.util.Collections;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JList;
@@ -37,6 +38,7 @@ public class MutationsView implements IMutationsView {
       }
     };
     learnView.init(giftViewProperties);
+    learnView.enableFilter(giftViewProperties::getFilterEntry, giftViewProperties.getFilterTypes(), Collections.<String>emptyList());
     learnView.addTo(giftPanel);
     return learnView;
   }

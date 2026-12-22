@@ -28,7 +28,19 @@ import net.sf.anathema.lib.gui.dialog.userdialog.UserDialog;
 import net.sf.anathema.lib.gui.selection.IListObjectSelectionView;
 import net.sf.anathema.lib.resources.Resources;
 
+import net.sf.anathema.character.equipment.template.IEquipmentTemplate;
+import net.sf.anathema.character.generic.equipment.weapon.IArmourStats;
+import net.sf.anathema.character.generic.equipment.weapon.IEquipmentStats;
+import net.sf.anathema.character.generic.equipment.weapon.IWeaponStats;
+import net.sf.anathema.character.generic.framework.filter.ListFilter;
+import net.sf.anathema.lib.util.Identified;
+
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,6 +49,7 @@ public class EquipmentAdditionalPresenter implements Presenter {
   private final Resources resources;
   private final IEquipmentAdditionalModel model;
   private final IEquipmentAdditionalView view;
+  private String[] allTemplates = new String[0];
   private final Map<IEquipmentItem, IEquipmentObjectView> viewsByItem = new HashMap<>();
 
   public EquipmentAdditionalPresenter(Resources resources, final IEquipmentAdditionalModel model,
@@ -83,6 +96,7 @@ public class EquipmentAdditionalPresenter implements Presenter {
     initMaterialView(magicMaterialView);
     equipmentTemplatePickList.setCellRenderer(new EquipmentItemUIConfiguration(model));
     setObjects(equipmentTemplatePickList);
+    view.getTemplateFilter().setListener(criteria -> applyFilter(equipmentTemplatePickList));
     Tool addTool = view.addToolButton();
     createTemplateAddAction(equipmentTemplatePickList, magicMaterialView, addTool);
     Tool refreshTool = view.addToolButton();
@@ -125,7 +139,64 @@ public class EquipmentAdditionalPresenter implements Presenter {
   private void setObjects(IListObjectSelectionView<String> equipmentTemplatePickList) {
     String[] templates = model.getAvailableTemplateIds();
     Arrays.sort(templates, new EquipmentTemplateNameComparator());
-    equipmentTemplatePickList.setObjects(templates);
+    allTemplates = templates;
+    updateFilterChoices();
+    applyFilter(equipmentTemplatePickList);
+  }
+
+  private void applyFilter(IListObjectSelectionView<String> equipmentTemplatePickList) {
+    ListFilter.Criteria criteria = view.getTemplateFilter().getCriteria();
+    String selected = equipmentTemplatePickList.getSelectedObject();
+    List<String> shown = new ArrayList<>();
+    for (String templateId : allTemplates) {
+      if (criteria.isEmpty() || criteria.matches(filterEntry(templateId))) {
+        shown.add(templateId);
+      }
+    }
+    equipmentTemplatePickList.setObjects(shown.toArray(new String[shown.size()]));
+    if (selected != null && shown.contains(selected)) {
+      equipmentTemplatePickList.setSelectedObject(selected);
+    }
+  }
+
+  private void updateFilterChoices() {
+    Set<String> tags = new TreeSet<>();
+    for (String templateId : allTemplates) {
+      tags.addAll(filterEntry(templateId).tags());
+    }
+    view.getTemplateFilter().setChoices(Arrays.asList("Weapon", "Armour", "Item"), new ArrayList<>(tags));
+  }
+
+  private ListFilter.Entry filterEntry(String templateId) {
+    IEquipmentTemplate template = model.loadTemplate(templateId);
+    StringBuilder description = new StringBuilder();
+    Set<String> types = new LinkedHashSet<>();
+    Set<String> tags = new LinkedHashSet<>();
+    if (template != null) {
+      if (template.getDescription() != null) {
+        description.append(template.getDescription());
+      }
+      IEquipmentStats[] stats = template.getStats();
+      if (stats != null) {
+        for (IEquipmentStats stat : stats) {
+          description.append(' ').append(stat.getId());
+          if (stat instanceof IWeaponStats) {
+            types.add("Weapon");
+            for (Identified tag : ((IWeaponStats) stat).getTags()) {
+              tags.add(tag.getId());
+            }
+          } else if (stat instanceof IArmourStats) {
+            types.add("Armour");
+          }
+        }
+      }
+    }
+    if (types.contains("Weapon")) {
+      types.remove("Armour");
+    } else if (types.isEmpty()) {
+      types.add("Item");
+    }
+    return new ListFilter.Entry(templateId, description.toString(), types, tags);
   }
 
   private void createTemplateAddAction(final IListObjectSelectionView<String> equipmentTemplatePickList,
@@ -165,6 +236,7 @@ public class EquipmentAdditionalPresenter implements Presenter {
     IEquipmentObjectView objectView = viewsByItem.get(selectedObject);
     objectView = objectView == null ? view.addEquipmentObjectView() : objectView;
     IEquipmentStringBuilder resourceBuilder = new EquipmentStringBuilder(resources);
+    objectView.clearActions();
     viewsByItem.put(selectedObject, objectView);
     EquipmentObjectPresenter objectPresenter = new EquipmentObjectPresenter(selectedObject, objectView, resourceBuilder,
             model.getCharacterDataProvider(), model.getCharacterOptionProvider(), resources);
@@ -233,4 +305,4 @@ public class EquipmentAdditionalPresenter implements Presenter {
       }
     });
   }
-}
+}

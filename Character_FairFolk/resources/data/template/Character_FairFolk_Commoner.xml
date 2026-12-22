@@ -19,7 +19,7 @@
     <bonusPointCosts uses="template/FairFolkCommonerBonusPointCost.template"/>
     <creationPoints>
       <attributeDots primary="10" secondary="7" tertiary="4"/>
-      <abilityDots general="25" favored="7" favoredPicks="6"/>
+      <abilityDots general="25" favored="7" favoredPicks="1"/>
       <backgroundDots count="0"/>
       <virtueDots count="6"/>
       <specialtyDots count="5"/>

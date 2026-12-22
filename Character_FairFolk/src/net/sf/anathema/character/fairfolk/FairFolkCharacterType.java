@@ -28,6 +28,16 @@ public class FairFolkCharacterType implements ICharacterType {
   }
 
   @Override
+  public int getCasteTraitMinimum() {
+    return 1;
+  }
+
+  @Override
+  public int getFavoredTraitMinimum() {
+    return 2;
+  }
+
+  @Override
   public String getId() {
     return ID;
   }

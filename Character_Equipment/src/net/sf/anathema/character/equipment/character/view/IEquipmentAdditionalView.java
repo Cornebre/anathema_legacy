@@ -13,7 +13,9 @@ public interface IEquipmentAdditionalView {
 
   Tool addToolButton();
 
+  net.sf.anathema.character.generic.framework.filter.ListFilter getTemplateFilter();
+
   IMagicalMaterialView getMagicMaterialView();
 
   void revalidateEquipmentViews();
-}
+}

@@ -79,6 +79,15 @@ public class AbilityCostCalculator extends AbstractFavorableTraitCostCalculator 
   }
 
   @Override
+  protected int getFreeRankBonus(IFavorableTrait trait) {
+    ITraitFavorization favorization = trait.getFavorization();
+    if (favorization.isFavored()) {
+      return costs.getFavoredFreeRankBonus();
+    }
+    return favorization.isCaste() ? costs.getCasteFreeRankBonus() : 0;
+  }
+
+  @Override
   protected int getCostFactor(IFavorableTrait trait) {
     ITraitFavorization favorization = trait.getFavorization();
     return costs.getAbilityCosts(favorization.isCasteOrFavored()).getRatingCosts(((IFavorableDefaultTrait) trait).getCalculationValue());

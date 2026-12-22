@@ -2,6 +2,7 @@ package net.sf.anathema.character.library.trait.favorable;
 
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.caste.ICasteType;
+import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.character.library.ITraitFavorization;
 import net.sf.anathema.character.library.trait.ITrait;
 import net.sf.anathema.character.library.trait.visitor.IAggregatedTrait;
@@ -76,7 +77,11 @@ public class TraitFavorization implements ITraitFavorization {
 
   @Override
   public int getMinimalValue() {
-    return this.state == FavorableState.Favored ? 1 : 0;
+    ICharacterType type = basicData == null ? null : basicData.getCharacterType();
+    if (state == FavorableState.Favored) {
+      return type == null ? 1 : type.getFavoredTraitMinimum();
+    }
+    return state == FavorableState.Caste && type != null ? type.getCasteTraitMinimum() : 0;
   }
 
   @Override

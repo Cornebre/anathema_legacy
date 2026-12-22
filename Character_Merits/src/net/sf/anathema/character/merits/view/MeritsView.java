@@ -10,7 +10,10 @@ import net.sf.anathema.character.merits.model.MeritDefinition;
 import net.sf.anathema.character.merits.model.MeritLibrary;
 import net.sf.anathema.character.merits.model.MeritSelection;
 import net.sf.anathema.character.merits.model.MeritsModel;
+import net.sf.anathema.character.generic.framework.filter.ListFilter;
+import net.sf.anathema.framework.presenter.resources.BasicUi;
 import net.sf.anathema.framework.swing.IView;
+import net.sf.anathema.lib.gui.icon.ImageProvider;
 import net.sf.anathema.lib.control.IChangeListener;
 import net.sf.anathema.lib.resources.Resources;
 
@@ -49,13 +52,14 @@ public class MeritsView implements IView {
   private final DefaultListModel<MeritSelection> selectedModel = new DefaultListModel<>();
   private final JList<MeritDefinition> availableList = new JList<>(availableModel);
   private final JList<MeritSelection> selectedList = new JList<>(selectedModel);
-  private final JButton addButton = new JButton("\u2192");
-  private final JButton removeButton = new JButton("\u2190");
+  private final JButton addButton = new JButton(new ImageProvider().getImageIcon(new BasicUi().getRightArrowIconPath()));
+  private final JButton removeButton = new JButton(new ImageProvider().getImageIcon(new BasicUi().getLeftArrowIconPath()));
   private final JLabel bonusSpent = new JLabel();
   private final JLabel bonusGained = new JLabel();
   private final JLabel experienceSpent = new JLabel();
   private final JLabel experienceGained = new JLabel();
   private JPanel content;
+  private ListFilter.Criteria filterCriteria = ListFilter.Criteria.NONE;
 
   public MeritsView(MeritsModel model, Resources resources) {
     this.model = model;
@@ -81,9 +85,16 @@ public class MeritsView implements IView {
     selectedList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     availableList.setCellRenderer(new AvailableRenderer());
     selectedList.setCellRenderer(new SelectedRenderer());
-    JPanel buttons = new JPanel(new MigLayout(new LC().wrapAfter(1).insets("0")));
+    JPanel buttons = new JPanel(new MigLayout("insets 0, wrap 1, gapy 4", "[fill]"));
+    ListFilter filter = new ListFilter(text("MeritsAndFlaws.Tooltips.Filter", "Filter"));
+    filter.setChoices(java.util.Arrays.asList("Merit", "Flaw"), CATEGORY_ORDER);
+    filter.setListener(criteria -> {
+      filterCriteria = criteria;
+      refresh();
+    });
     buttons.add(addButton);
     buttons.add(removeButton);
+    buttons.add(filter.getButton());
     addButton.setToolTipText(text("MeritsAndFlaws.Tooltips.Add", "Add Merit or Flaw"));
     removeButton.setToolTipText(text("MeritsAndFlaws.Tooltips.Remove", "Remove Merit or Flaw"));
     content.add(new JScrollPane(availableList), new CC().grow().push().minWidth("260"));
@@ -165,7 +176,7 @@ public class MeritsView implements IView {
       }
     });
     for (MeritDefinition definition : definitions) {
-      if (model.canStillBeAdded(definition)) {
+      if (model.canStillBeAdded(definition) && (filterCriteria.isEmpty() || filterCriteria.matches(filterEntry(definition)))) {
         availableModel.addElement(definition);
       }
     }
@@ -182,6 +193,13 @@ public class MeritsView implements IView {
     experienceSpent.setText(String.valueOf(model.getExperienceCost()));
     experienceGained.setText(String.valueOf(model.getExperienceGain()));
     updateButtons();
+  }
+
+  private ListFilter.Entry filterEntry(MeritDefinition definition) {
+    String description = definition.getTypeLabel() + " " + definition.getRequire().replace(";", ", ").replace("|", " or ") + " "
+            + definition.getEffect();
+    return new ListFilter.Entry(definition.getBaseName(), description, ListFilter.Entry.setOf(definition.isFlaw() ? "Flaw" : "Merit"),
+            ListFilter.Entry.setOf(definition.getCategory()));
   }
 
   private void updateButtons() {
