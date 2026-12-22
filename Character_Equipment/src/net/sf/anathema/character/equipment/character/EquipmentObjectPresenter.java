@@ -1,5 +1,6 @@
 package net.sf.anathema.character.equipment.character;
 
+import net.sf.anathema.character.equipment.ItemQuality;
 import net.sf.anathema.character.equipment.MaterialComposition;
 import net.sf.anathema.character.equipment.character.model.IEquipmentItem;
 import net.sf.anathema.character.equipment.character.model.IEquipmentStatsOption;
@@ -53,6 +54,13 @@ public class EquipmentObjectPresenter implements Presenter {
     if (!customTitle && model.getMaterialComposition() == MaterialComposition.Variable) {
       String materialString = resources.getString("MagicMaterial." + model.getMaterial().name());
       itemTitle += " (" + materialString + ")";
+    }
+    if (!model.getQuality().isPlain()) {
+      ItemQuality quality = model.getQuality();
+      itemTitle += " (" + (quality.getLevel() != ItemQuality.Level.Mundane
+              ? resources.getString("Equipment.Quality." + quality.getLevel().name()) : "")
+              + (quality.isGossamer() ? (quality.getLevel() != ItemQuality.Level.Mundane ? ", " : "")
+              + resources.getString("Equipment.Quality.Gossamer") : "") + ")";
     }
     view.setItemTitle(itemTitle);
     String description = model.getDescription();

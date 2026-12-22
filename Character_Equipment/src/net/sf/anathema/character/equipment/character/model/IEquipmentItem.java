@@ -1,6 +1,7 @@
 package net.sf.anathema.character.equipment.character.model;
 
 import net.sf.anathema.character.equipment.ItemCost;
+import net.sf.anathema.character.equipment.ItemQuality;
 import net.sf.anathema.character.equipment.MagicalMaterial;
 import net.sf.anathema.character.equipment.MaterialComposition;
 import net.sf.anathema.character.generic.equipment.ArtifactAttuneType;
@@ -36,6 +37,14 @@ public interface IEquipmentItem {
   void setPrinted(String printedStatId);
 
   MagicalMaterial getMaterial();
+
+  /** Craftsmanship and gossamer enchantment; copy it before editing. */
+  ItemQuality getQuality();
+
+  void setQuality(ItemQuality quality);
+
+  /** Only mundane weapons and armour have a quality; artifacts do not. */
+  boolean canHaveQuality();
 
   MaterialComposition getMaterialComposition();
   

@@ -13,6 +13,7 @@ import net.sf.anathema.character.equipment.item.EquipmentTemplateNameComparator;
 import net.sf.anathema.character.equipment.item.personalization.EquipmentPersonalizationModel;
 import net.sf.anathema.character.equipment.item.personalization.EquipmentPersonalizationPresenterPage;
 import net.sf.anathema.character.equipment.item.personalization.EquipmentPersonalizationProperties;
+import net.sf.anathema.character.equipment.item.quality.EquipmentQualityDialog;
 import net.sf.anathema.framework.presenter.resources.BasicUi;
 import net.sf.anathema.framework.view.SwingApplicationFrame;
 import net.sf.anathema.interaction.Command;
@@ -177,8 +178,26 @@ public class EquipmentAdditionalPresenter implements Presenter {
       if (AnathemaEquipmentPreferences.getDefaultPreferences().getEnablePersonalization()) {
         createPersonalizeTool(selectedObject, objectPresenter);
       }
+      createQualityTool(selectedObject, objectPresenter);
       createRemoveItemTool(selectedObject, objectPresenter);
     }
+  }
+
+  private void createQualityTool(final IEquipmentItem selectedObject, EquipmentObjectPresenter objectPresenter) {
+    if (!selectedObject.canHaveQuality()) {
+      return;
+    }
+    Tool quality = objectPresenter.addContextTool();
+    quality.setIcon(new BasicUi().getEditIconPath());
+    quality.setText(resources.getString("Equipment.Quality.Action"));
+    quality.setCommand(new Command() {
+      @Override
+      public void execute() {
+        new EquipmentQualityDialog(resources, selectedObject).show(SwingApplicationFrame.getParentComponent());
+        initEquipmentObjectPresentation(selectedObject);
+        EquipmentAdditionalPresenter.this.model.updateItem(selectedObject);
+      }
+    });
   }
 
   private void createPersonalizeTool(final IEquipmentItem selectedObject, EquipmentObjectPresenter objectPresenter) {

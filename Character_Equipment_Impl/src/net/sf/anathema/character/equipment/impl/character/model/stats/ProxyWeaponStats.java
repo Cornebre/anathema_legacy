@@ -1,6 +1,8 @@
 package net.sf.anathema.character.equipment.impl.character.model.stats;
 
 import com.google.common.base.Objects;
+import net.sf.anathema.character.equipment.ItemQuality;
+import net.sf.anathema.character.equipment.ItemQuality.Bonus;
 import net.sf.anathema.character.equipment.impl.character.model.ModifierFactory;
 import net.sf.anathema.character.equipment.impl.character.model.stats.modification.AccuracyModification;
 import net.sf.anathema.character.equipment.impl.character.model.stats.modification.BaseMaterial;
@@ -40,8 +42,14 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
   private final IWeaponStats delegate;
   private final BaseMaterial material;
   private final ModifierFactory modifiers;
+  private final ItemQuality quality;
 
   public ProxyWeaponStats(IWeaponStats stats, BaseMaterial material, ModifierFactory modifiers) {
+    this(stats, material, modifiers, new ItemQuality());
+  }
+
+  public ProxyWeaponStats(IWeaponStats stats, BaseMaterial material, ModifierFactory modifiers, ItemQuality quality) {
+    this.quality = quality;
     this.delegate = stats;
     this.material = material;
     this.modifiers = modifiers;
@@ -73,7 +81,7 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
     StatModifier material = createAttunementModifier(new MaterialAccuracyModifier(this.material, type));
     StatModifier equipment = new EquipmentAccuracyModifier(modifiers.createModifiers(), type);
     StatModifier modifier = new BestModifier(material, equipment);
-    return getModifiedValue(new AccuracyModification(modifier), accuracy);
+    return getModifiedValue(new AccuracyModification(modifier), accuracy) + quality.getBonus(Bonus.Accuracy);
   }
 
   private WeaponStatsType getWeaponStatsType() {
@@ -99,7 +107,7 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
     StatModifier material = createAttunementModifier(new MaterialDamageModifier(this.material, getWeaponStatsType()));
     StatModifier equipment = new EquipmentDamageModifier(modifiers.createModifiers(), getWeaponStatsType());
     StatModifier modifier = new BestModifier(material, equipment);
-    return getModifiedValue(new DamageModification(modifier), damage);
+    return getModifiedValue(new DamageModification(modifier), damage) + quality.getBonus(Bonus.Damage);
   }
 
 
@@ -124,7 +132,7 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
     StatModifier material = createAttunementModifier(new MaterialDefenceModifier(this.material));
     StatModifier equipment = new EquipmentDefenceModifier(modifiers.createModifiers());
     StatModifier modifier = new BestModifier(material, equipment);
-    return getModifiedValue(new DefenseModification(modifier), defence);
+    return addQuality(getModifiedValue(new DefenseModification(modifier), defence), Bonus.Defence, 1);
   }
 
   @Override
@@ -136,7 +144,7 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
   public Integer getRange() {
     Integer range = delegate.getRange();
     StatModifier modifier = createAttunementModifier(new MaterialRangeModifier(material, getWeaponStatsType()));
-    return getModifiedValue(new RangeModification(modifier), range);
+    return addQuality(getModifiedValue(new RangeModification(modifier), range), Bonus.Range, getRangeStep());
   }
 
   @Override
@@ -146,7 +154,7 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
     StatModifier material = createAttunementModifier(new MaterialRateModifier(this.material, type));
     StatModifier equipment = new EquipmentRateModifier(modifiers.createModifiers(), type);
     StatModifier modifier = new BestModifier(material, equipment);
-    return getModifiedValue(new RateModification(modifier), rate);
+    return addQuality(getModifiedValue(new RateModification(modifier), rate), Bonus.Rate, 1);
   }
 
   @Override
@@ -200,6 +208,19 @@ public class ProxyWeaponStats extends AbstractStats implements IWeaponStats, IPr
   @Override
   public boolean representsItemForUseInCombat() {
     return delegate.representsItemForUseInCombat();
+  }
+
+  private Integer addQuality(Integer value, Bonus bonus, int step) {
+    return value == null ? null : value + quality.getBonus(bonus) * step;
+  }
+
+  /** Fine range bonus: thrown weapons add 10 yards, other ranged weapons (bows) add 50. */
+  private int getRangeStep() {
+    WeaponStatsType type = getWeaponStatsType();
+    if (type == WeaponStatsType.Thrown || type == WeaponStatsType.Thrown_BowBonuses) {
+      return 10;
+    }
+    return isRangedCombat() ? 50 : 0;
   }
 
   private Integer getModifiedValue(StatsModification modification, Integer unmodifiedValue) {

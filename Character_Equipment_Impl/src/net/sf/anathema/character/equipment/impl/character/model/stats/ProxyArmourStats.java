@@ -1,6 +1,8 @@
 package net.sf.anathema.character.equipment.impl.character.model.stats;
 
 import com.google.common.base.Objects;
+import net.sf.anathema.character.equipment.ItemQuality;
+import net.sf.anathema.character.equipment.ItemQuality.Bonus;
 import net.sf.anathema.character.equipment.impl.character.model.stats.modification.BaseMaterial;
 import net.sf.anathema.character.equipment.impl.character.model.stats.modification.FatigueModification;
 import net.sf.anathema.character.equipment.impl.character.model.stats.modification.HardnessModification;
@@ -23,7 +25,14 @@ public class ProxyArmourStats extends AbstractStats implements IArmourStats, IPr
   private final IArmourStats delegate;
   private final BaseMaterial material;
 
+  private final ItemQuality quality;
+
   public ProxyArmourStats(IArmourStats stats, BaseMaterial material) {
+    this(stats, material, new ItemQuality());
+  }
+
+  public ProxyArmourStats(IArmourStats stats, BaseMaterial material, ItemQuality quality) {
+    this.quality = quality;
     this.delegate = stats;
     this.material = material;
   }
@@ -37,7 +46,7 @@ public class ProxyArmourStats extends AbstractStats implements IArmourStats, IPr
   public Integer getFatigue() {
     Integer fatigue = delegate.getFatigue();
     StatModifier modifier = createAttunementModifier(new MaterialFatigueModifier(material, fatigue));
-    return getModifiedValue(new FatigueModification(modifier), fatigue);
+    return reducePenalty(getModifiedValue(new FatigueModification(modifier), fatigue), Bonus.Fatigue);
   }
 
   @Override
@@ -51,14 +60,27 @@ public class ProxyArmourStats extends AbstractStats implements IArmourStats, IPr
   public Integer getMobilityPenalty() {
     Integer mobilityPenalty = delegate.getMobilityPenalty();
     StatModifier modifier = createAttunementModifier(new MaterialMobilityPenaltyModifier(material, mobilityPenalty));
-    return getModifiedValue(new MobilityPenaltyModification(modifier), mobilityPenalty);
+    return reducePenalty(getModifiedValue(new MobilityPenaltyModification(modifier), mobilityPenalty), Bonus.Mobility);
   }
 
   @Override
   public Integer getSoak(HealthType type) {
     Integer soak = delegate.getSoak(type);
     StatModifier modifier = createAttunementModifier(new MaterialSoakModifier(material, type));
-    return getModifiedValue(new SoakModification(modifier), soak);
+    Integer modified = getModifiedValue(new SoakModification(modifier), soak);
+    return modified != null && type != HealthType.Aggravated ? modified + quality.getBonus(Bonus.Soak) : modified;
+  }
+
+  /** Penalties are stored with either sign (mobility negative, fatigue positive); reduce the magnitude. */
+  private Integer reducePenalty(Integer penalty, Bonus bonus) {
+    if (penalty == null || penalty == 0) {
+      return penalty;
+    }
+    if (quality.removesArmourPenalties()) {
+      return 0;
+    }
+    int magnitude = Math.max(0, Math.abs(penalty) - quality.getBonus(bonus));
+    return penalty < 0 ? -magnitude : magnitude;
   }
 
   private AttunementModifier createAttunementModifier(StatModifier modifier) {
