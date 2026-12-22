@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Heart. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.ExcellencyHeartFirst" exalt="FairFolk" group="Heart">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyHeartSecond" exalt="FairFolk" group="Heart">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per point" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyHeartThird" exalt="FairFolk" group="Heart">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ImpositionOfLaw" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1wp" />
+    </cost>
+    <duration duration="OneDay" />
+    <charmtype type="Reflexive" />
+    <repurchases limitingTrait="Heart" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BastionOfTheSelfCup" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BastionOfTheSelfRing" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BastionOfTheSelfStaff" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BastionOfTheSelfSword" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BastionOfTheSelfHeart" exalt="FairFolk" group="HeartName">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SpectacularInsanity" exalt="FairFolk" group="HeartBedlam">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AmbrosialAscension" exalt="FairFolk" group="HeartBedlam">
+    <prerequisite>
+      <trait id="Cup" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.SpectacularInsanity" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Compulsion" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BedlamMasterworks" exalt="FairFolk" group="HeartBedlam">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.SpectacularInsanity" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DrivenMadness" exalt="FairFolk" group="HeartBedlam">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.SpectacularInsanity" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RagingVortexForm" exalt="FairFolk" group="HeartBedlam">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.SpectacularInsanity" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssertionOfAGreaterVision" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencyHeart" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="2m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SapphireEmptinessKata" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencyHeart" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="2m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HowlingDreamConsumptionPrana" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.AssertionOfAGreaterVision" />
+      <charmReference id="FairFolk.SapphireEmptinessKata" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RecognitionOfHiddenPossibilities" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.AssertionOfAGreaterVision" />
+      <charmReference id="FairFolk.SapphireEmptinessKata" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WrithingEgoInvasion" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="7" />
+    </charmtype>
+    <dreaming cost="1m per soak" type="Reflexive (Step 7)" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SwallowedGraceDefense" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="1" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WrithingEgoInvasion" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="3m" type="Reflexive (Step 7)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PyreOfDreamsDefense" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.WrithingEgoInvasion" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="4m" type="Reflexive (Step 7)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AdaptationToAdversity" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="3" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 3g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="1m per two soak" type="Reflexive" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ImpossibleAdamantDefense" exalt="FairFolk" group="HeartSerenity">
+    <prerequisite>
+      <trait id="Heart" value="3" />
+      <essence value="3" />
+      <charmReference id="FairFolk.AdaptationToAdversity" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m, 1wp, 1g" type="Reflexive" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

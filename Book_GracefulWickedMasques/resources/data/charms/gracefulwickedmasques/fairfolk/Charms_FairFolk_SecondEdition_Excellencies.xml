@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Excellencies. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.ExcellencyCupFirst" exalt="FairFolk" group="Cup">
+    <prerequisite>
+      <trait id="Cup" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyCupSecond" exalt="FairFolk" group="Cup">
+    <prerequisite>
+      <trait id="Cup" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per success or soak dot" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyCupThird" exalt="FairFolk" group="Cup">
+    <prerequisite>
+      <trait id="Cup" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyRingFirst" exalt="FairFolk" group="Ring">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyRingSecond" exalt="FairFolk" group="Ring">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per success or soak dot" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyRingThird" exalt="FairFolk" group="Ring">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyStaffFirst" exalt="FairFolk" group="Staff">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyStaffSecond" exalt="FairFolk" group="Staff">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per success or soak dot" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyStaffThird" exalt="FairFolk" group="Staff">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencySwordFirst" exalt="FairFolk" group="Sword">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencySwordSecond" exalt="FairFolk" group="Sword">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per success or soak dot" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencySwordThird" exalt="FairFolk" group="Sword">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyWayFirst" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyWaySecond" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m per success or soak dot" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExcellencyWayThird" exalt="FairFolk" group="Way">
+    <prerequisite>
+      <trait id="Way" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="OneShapingAction" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
+    <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

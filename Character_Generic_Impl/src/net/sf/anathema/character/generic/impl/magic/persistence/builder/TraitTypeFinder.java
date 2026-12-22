@@ -3,6 +3,7 @@ package net.sf.anathema.character.generic.impl.magic.persistence.builder;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.generic.traits.types.AttributeType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.generic.traits.types.OtherTraitType;
 import net.sf.anathema.character.generic.traits.types.VirtueType;
 
@@ -13,7 +14,16 @@ public class TraitTypeFinder {
     trait = trait == null ? getAttributeType(value) : trait;
     trait = trait == null ? getVirtueType(value) : trait;
     trait = trait == null ? getOtherType(value) : trait;
+    trait = trait == null ? getGraceType(value) : trait;
     return trait;
+  }
+
+  private GraceType getGraceType(String value) {
+    try {
+      return GraceType.valueOf(value);
+    } catch (Exception e) {
+      return null;
+    }
   }
 
   private AbilityType getAbilityType(String value) {

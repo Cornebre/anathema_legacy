@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fair Folk charms of the Way Grace. The charm itself is the Waking form; <dreaming> embeds the Dreaming form. TEST DATA: stats partly placeholder. -->
+<!-- Fair Folk charms: Way. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
 <charmlist xmlns="http://anathema.sourceforge.net/charms">
   <charm id="FairFolk.PeerlessWaysOfTheWay" exalt="FairFolk" group="Way">
     <prerequisite>
-      <trait id="Way" value="5" />
+      <trait id="Way" value="3" />
       <essence value="3" />
     </prerequisite>
     <cost>
       <essence cost="-" />
     </cost>
-    <duration duration="Instant" />
+    <duration duration="Permanent" />
     <charmtype type="Permanent" />
-    <dreaming cost="3m, 1wp" type="Reflexive" duration="Instant" />
+    <dreaming cost="1m" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
   <charm id="FairFolk.RejectionOfDirection" exalt="FairFolk" group="Way">
@@ -24,40 +27,52 @@
       <essence cost="1g" />
     </cost>
     <duration duration="Instant" />
-    <charmtype type="Permanent" />
-    <dreaming cost="4m" type="Simple" duration="Instant" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m, 1wp" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
   <charm id="FairFolk.PerfectReckoningTechnique" exalt="FairFolk" group="Way">
     <prerequisite>
       <trait id="Way" value="3" />
-      <essence value="3" />
+      <essence value="1" />
     </prerequisite>
     <cost>
-      <essence cost="-(1m)" />
+      <essence cost="4m" />
     </cost>
     <duration duration="Instant" />
-    <charmtype type="Permanent" />
-    <dreaming cost="4m" type="Simple" duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="4" turntype="DramaticAction" />
+    </charmtype>
+    <dreaming cost="4m" type="Simple (Dramatic action)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
   <charm id="FairFolk.HoundOfLandAndSeas" exalt="FairFolk" group="Way">
     <prerequisite>
       <trait id="Way" value="3" />
-      <essence value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.PerfectReckoningTechnique" />
     </prerequisite>
     <cost>
       <essence cost="8m, 1wp" />
     </cost>
     <duration duration="Instant" />
     <charmtype type="Simple" />
-    <dreaming cost="-" type="Permanent" duration="Permanent" />
+    <dreaming cost="8m, 1wp" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
   <charm id="FairFolk.TracklessDreamscapeMovement" exalt="FairFolk" group="Way">
     <prerequisite>
       <trait id="Way" value="3" />
-      <essence value="3" />
+      <essence value="1" />
       <charmReference id="FairFolk.HoundOfLandAndSeas" />
     </prerequisite>
     <cost>
@@ -66,6 +81,9 @@
     <duration duration="Instant" />
     <charmtype type="Supplemental" />
     <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
 </charmlist>

@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Mask. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.UnassailableTowerOfGlamour" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfElementShape" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfBestialVisage" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <repurchases limit="10" />
+    <charmAttribute attribute="AssumptionBase" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfCerementsAndBone" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="AssumptionBase" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfDreamsAndPassion" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <repurchases limit="10" />
+    <charmAttribute attribute="AssumptionBase" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfThePersonsHeart" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="1" />
+      <charmAttributeRequirement attribute="AssumptionBase" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfTheLandsHeart" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="1" />
+      <charmAttributeRequirement attribute="AssumptionBase" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 2g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfTheCitysHeart" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfTheLandsHeart" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1wp, 4g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfTheLivingKingdom" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfTheLandsHeart" />
+    </prerequisite>
+    <cost>
+      <essence cost="15m, 1wp, 6g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AssumptionOfTheWyldTaintedLand" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfTheCitysHeart" />
+    </prerequisite>
+    <cost>
+      <essence cost="15m, 1wp, 6g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Assumption" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TerribleWonderlandInfliction" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="4" />
+      <charmReference id="FairFolk.AssumptionOfTheWyldTaintedLand" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limit="4" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ReignOfTheWyldEmpire" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="7" />
+      <charmReference id="FairFolk.AssumptionOfTheLivingKingdom" />
+      <charmReference id="FairFolk.AssumptionOfTheWyldTaintedLand" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MadGodMien" exalt="FairFolk" group="Assumption">
+    <prerequisite>
+      <essence value="2" />
+      <charmAttributeRequirement attribute="AssumptionBase" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SovereignElementShape" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="1" />
+      <charmReference id="FairFolk.AssumptionOfElementShape" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ElementWeavingStyle" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="1" />
+      <charmReference id="FairFolk.SovereignElementShape" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ElementalEvocation" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.ElementWeavingStyle" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Evocation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WorldAngeringElementalMastery" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfElementShape" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TeethOfTheWorld" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.WorldAngeringElementalMastery" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ElementalTransformation" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfElementShape" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m, 1wp" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Simple" />
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MercurialElementShape" exalt="FairFolk" group="Elemental">
+    <prerequisite>
+      <essence value="4" />
+      <charmReference id="FairFolk.SovereignElementShape" />
+      <charmReference id="FairFolk.ElementalTransformation" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m per die, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <subeffects bpCost="7">
+      <subeffect name="Air" />
+      <subeffect name="Earth" />
+      <subeffect name="Fire" />
+      <subeffect name="Water" />
+      <subeffect name="Wood" />
+    </subeffects>
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.KingOfBeastsMethod" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="1" />
+      <charmReference id="FairFolk.AssumptionOfBestialVisage" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BestialEvocation" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.KingOfBeastsMethod" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <charmAttribute attribute="Evocation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BestialTransformation" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfBestialVisage" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m, 1wp" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Simple" />
+    <repurchases limitingTrait="Essence" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MercurialBeastShape" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="4" />
+      <charmReference id="FairFolk.KingOfBeastsMethod" />
+      <charmReference id="FairFolk.BestialTransformation" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m per die, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WorldAngeringBestialMastery" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfBestialVisage" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ThousandGnawingFangs" exalt="FairFolk" group="Bestial">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.WorldAngeringBestialMastery" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ElegantMuseAttitude" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="1" />
+      <charmReference id="FairFolk.AssumptionOfDreamsAndPassion" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EmotionWeavingStyle" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="3" />
+      <charmReference id="FairFolk.ElegantMuseAttitude" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="6" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EmotionalEvocation" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.EmotionWeavingStyle" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <charmAttribute attribute="Evocation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnwantedObsessionProvocationTechnique" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfDreamsAndPassion" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EssenceDisrobingPassion" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.UnwantedObsessionProvocationTechnique" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="5" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MercurialPassionShape" exalt="FairFolk" group="Emotional">
+    <prerequisite>
+      <essence value="4" />
+      <charmReference id="FairFolk.ElegantMuseAttitude" />
+      <charmReference id="FairFolk.EssenceDisrobingPassion" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m per die, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SubtleWraithArts" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="1" />
+      <charmReference id="FairFolk.AssumptionOfCerementsAndBone" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per die" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.OssuaryEvocation" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.SubtleWraithArts" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <charmAttribute attribute="Evocation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WorldDarkeningGraveShadow" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfCerementsAndBone" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SpectralTransformation" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="2" />
+      <charmReference id="FairFolk.AssumptionOfCerementsAndBone" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m, 1wp" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MercurialGhostShape" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="4" />
+      <charmReference id="FairFolk.SpectralTransformation" />
+      <charmReference id="FairFolk.SubtleWraithArts" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m per die, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EphemeralPassage" exalt="FairFolk" group="Ossuary">
+    <prerequisite>
+      <essence value="3" />
+      <charmReference id="FairFolk.SpectralTransformation" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

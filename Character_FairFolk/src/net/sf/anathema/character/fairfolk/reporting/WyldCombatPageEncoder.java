@@ -21,6 +21,8 @@ import net.sf.anathema.character.reporting.pdf.rendering.page.PageConfiguration;
 import net.sf.anathema.character.reporting.pdf.rendering.page.PageEncoder;
 import net.sf.anathema.framework.reporting.pdf.PageSize;
 import net.sf.anathema.character.generic.magic.ICharm;
+import net.sf.anathema.character.generic.magic.IMagic;
+import net.sf.anathema.character.reporting.pdf.util.MagicLearnUtilities;
 import net.sf.anathema.character.generic.magic.IDreamingForm;
 import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.equipment.IEquipmentAdditionalModelTemplate;
@@ -89,7 +91,13 @@ public class WyldCombatPageEncoder implements PageEncoder {
         encodeArsenal(g, m, b);
       }
     }) + PADDING;
-    top += encodeBox(graphics, session, top, ACTIONS_HEIGHT, 3, 0, new Section("FairFolk.Wyld.Actions") {
+    encodeBox(graphics, session, top, ACTIONS_HEIGHT, 1, 2, new Section("Sheet.Header.GenericCharms") {
+      @Override
+      void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
+        encodeGenericCharms(g, b);
+      }
+    });
+    top += encodeBox(graphics, session, top, ACTIONS_HEIGHT, 2, 0, new Section("FairFolk.Wyld.Actions") {
       @Override
       void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
         encodeActions(g, m, b);
@@ -239,6 +247,38 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
     y -= LINE_HEIGHT;
     graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
+  }
+
+  private static final GraceType[] EXCELLENCY_GRACES = {GraceType.Cup, GraceType.Ring, GraceType.Staff, GraceType.Sword, GraceType.Way, GraceType.Heart};
+  private static final String[] EXCELLENCIES = {"First", "Second", "Third"};
+
+  /** Like the generic charms of the main sheet: one row per Excellency, one column per Grace, a dot if the charm is learned. */
+  private void encodeGenericCharms(SheetGraphics graphics, Bounds bounds) {
+    java.util.List<IMagic> learned = currentCharacter.getAllLearnedMagic();
+    float labelWidth = bounds.width * 0.32f;
+    float columnWidth = (bounds.width - labelWidth) / EXCELLENCY_GRACES.length;
+    float y = bounds.getMaxY() - LINE_HEIGHT;
+    for (int i = 0; i < EXCELLENCY_GRACES.length; i++) {
+      put(graphics, text(EXCELLENCY_GRACES[i].getId()), bounds.x + labelWidth + columnWidth * (i + 0.5f), y, PdfContentByte.ALIGN_CENTER);
+    }
+    PdfContentByte content = graphics.getDirectContent();
+    float radius = 2.6f;
+    for (String excellency : EXCELLENCIES) {
+      y -= LINE_HEIGHT;
+      put(graphics, text("FairFolk.Wyld.Excellency." + excellency), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+      for (int i = 0; i < EXCELLENCY_GRACES.length; i++) {
+        String charmId = "FairFolk.Excellency" + EXCELLENCY_GRACES[i].getId() + excellency;
+        boolean isLearned = MagicLearnUtilities.isCharmLearned(learned, charmId);
+        float x = bounds.x + labelWidth + columnWidth * (i + 0.5f);
+        content.setLineWidth(0.75f);
+        content.setColorStroke(BaseColor.BLACK);
+        content.setColorFill(isLearned ? BaseColor.BLACK : BaseColor.WHITE);
+        content.circle(x, y + 2.5f, radius);
+        content.fillStroke();
+      }
+    }
+    content.setColorFill(BaseColor.BLACK);
+    content.setColorStroke(BaseColor.BLACK);
   }
 
   private void graceAction(SheetGraphics graphics, float x, float width, float y, String nameKey, String grace, String pool) {
