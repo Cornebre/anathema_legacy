@@ -12,6 +12,7 @@
     <duration duration="OneShapingAction" />
     <charmtype type="Reflexive" />
     <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -28,6 +29,7 @@
     <duration duration="OneShapingAction" />
     <charmtype type="Reflexive" />
     <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -44,6 +46,7 @@
     <duration duration="OneShapingAction" />
     <charmtype type="Reflexive" />
     <charmAttribute attribute="ExcellencyHeart" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />

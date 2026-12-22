@@ -287,39 +287,12 @@ public class WyldCombatPageEncoder implements PageEncoder {
     put(graphics, pool, x + width * 0.30f, y, PdfContentByte.ALIGN_LEFT);
   }
 
-  /** The Dreaming form of every learned charm that has one; empty lines follow for charms to add by hand. */
+  /** The Dreaming form of every learned charm that has one, as a table like the normal charm list; empty lines follow for charms to add by hand. */
   private void encodeDreaming(SheetGraphics graphics, ReportSession session, Bounds bounds) {
-    float width = bounds.width;
-    float[] columns = {0, 0.27f, 0.42f, 0.55f, 0.66f};
-    String[] headers = {"FairFolk.Wyld.Charm", "FairFolk.Wyld.Cost", "FairFolk.Wyld.Type", "FairFolk.Wyld.Duration", "FairFolk.Wyld.Details"};
-    float y = bounds.getMaxY() - LINE_HEIGHT;
-    for (int i = 0; i < headers.length; i++) {
-      put(graphics, text(headers[i]), bounds.x + width * columns[i], y, PdfContentByte.ALIGN_LEFT);
-    }
-    java.util.List<ICharm> charms = new java.util.ArrayList<>();
-    for (ICharm charm : session.getCharacter().getLearnedCharms()) {
-      if (charm.getDreamingForm() != null) {
-        charms.add(charm);
-      }
-    }
-    int index = 0;
-    while (y - LINE_HEIGHT > bounds.getMinY()) {
-      y -= LINE_HEIGHT;
-      if (index < charms.size()) {
-        ICharm charm = charms.get(index++);
-        IDreamingForm form = charm.getDreamingForm();
-        put(graphics, text(charm.getId()), bounds.x + width * columns[0], y, PdfContentByte.ALIGN_LEFT);
-        put(graphics, form.getCost(), bounds.x + width * columns[1], y, PdfContentByte.ALIGN_LEFT);
-        put(graphics, form.getType(), bounds.x + width * columns[2], y, PdfContentByte.ALIGN_LEFT);
-        put(graphics, form.getDuration(), bounds.x + width * columns[3], y, PdfContentByte.ALIGN_LEFT);
-        blank(graphics, bounds.x + width * columns[4], y, width * 0.34f);
-      } else {
-        blank(graphics, bounds.x + width * columns[0], y, width * 0.25f);
-        for (int i = 1; i < 4; i++) {
-          blank(graphics, bounds.x + width * columns[i], y, width * (columns[i + 1] - columns[i] - 0.02f));
-        }
-        blank(graphics, bounds.x + width * columns[4], y, width * 0.34f);
-      }
+    try {
+      new DreamingTableEncoder(resources).encodeTable(graphics, session, bounds);
+    } catch (DocumentException e) {
+      throw new IllegalStateException(e);
     }
   }
 

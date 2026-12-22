@@ -14,6 +14,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -32,6 +33,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -50,6 +52,7 @@
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
     <charmAttribute attribute="ExcellencyCup" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -68,6 +71,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -86,6 +90,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -104,6 +109,7 @@
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
     <charmAttribute attribute="ExcellencyRing" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -122,6 +128,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -140,6 +147,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -158,6 +166,7 @@
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
     <charmAttribute attribute="ExcellencyStaff" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -176,6 +185,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -194,6 +204,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -212,6 +223,7 @@
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
     <charmAttribute attribute="ExcellencySword" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -230,6 +242,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -248,6 +261,7 @@
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
     <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -266,6 +280,7 @@
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
     <charmAttribute attribute="ExcellencyWay" />
+    <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
     <charmAttribute attribute="Shaping" visualize="true" />
     <source source="GracefulWickedMasques" />

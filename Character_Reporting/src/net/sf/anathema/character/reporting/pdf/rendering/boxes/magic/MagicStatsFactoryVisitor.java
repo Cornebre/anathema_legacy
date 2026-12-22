@@ -16,6 +16,8 @@ import java.util.List;
 
 public class MagicStatsFactoryVisitor implements IMagicVisitor {
   private final static Identified KNACK = new Identifier("Knack");
+  /** Charms listed in a generic-charm box of their own (the Grace Excellencies) are left out of the charm list. */
+  private final static Identified SHEET_GENERIC = new Identifier("SheetGeneric");
   private final IGenericCharacter character;
   private final List<IMagicStats> printStats;
 
@@ -29,7 +31,7 @@ public class MagicStatsFactoryVisitor implements IMagicVisitor {
     if (GenericCharmUtilities.isGenericCharmFor(charm, character)) {
       return;
     }
-    if (charm.hasAttribute(KNACK)) {
+    if (charm.hasAttribute(KNACK) || charm.hasAttribute(SHEET_GENERIC)) {
       return;
     }
     if (character.isMultipleEffectCharm(charm)) {

@@ -25,6 +25,7 @@ import java.util.List;
 
 public class ExtendedMagicEncoder<C extends AbstractMagicContent> implements ContentEncoder {
   static Identified KNACK = new Identifier("Knack");
+  static Identified SHEET_GENERIC = new Identifier("SheetGeneric");
   private Resources resources;
 
   public static List<IMagicStats> collectPrintCharms(ReportSession session) {
@@ -55,7 +56,7 @@ public class ExtendedMagicEncoder<C extends AbstractMagicContent> implements Con
         if (GenericCharmUtilities.isGenericCharmFor(charm, character)) {
           return;
         }
-        if (charm.hasAttribute(KNACK)) {
+        if (charm.hasAttribute(KNACK) || charm.hasAttribute(SHEET_GENERIC)) {
           return;
         }
 
