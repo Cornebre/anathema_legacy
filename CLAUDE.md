@@ -48,6 +48,10 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 ## Permanent Parry bonus
 - `<charmAttribute attribute="ParryBonus" value="n"/>` adds `n` to the final Parry DV of Melee and Martial Arts weapons on the sheet (learned charms are summed).
 
+## Game rules (source books)
+- All Exalted rulebooks (PDFs) are in `/mnt/data1/JDR/Exalted` (e.g. `1 - Core/Scroll of Errata 2.5.pdf`, `3 - Manuals of Exalted Power/[ww80003] Graceful Wicked Masques - The Fair Folk.pdf`). Extract text with `pdftotext -layout`; check the book/errata before guessing a rule or prerequisite.
+- Fair Folk charms are based on Graces (Heart, Cup, Ring, Staff, Sword), not Attributes/Abilities.
+
 ## Working with the user
 - If in any doubt, ask before proceeding (rules, layout, scope).
 - Show visual changes (PDF pages, UI) as pictures: render, then send the image to the user.
