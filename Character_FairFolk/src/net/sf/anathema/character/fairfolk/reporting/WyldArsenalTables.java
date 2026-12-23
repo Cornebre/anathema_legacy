@@ -274,7 +274,7 @@ class WyldArsenalTables {
                   int heart = model.getHeartDefence();
                   table.addCell(centeredCell(font, heart + " / " + Math.max(0, heart + mobility)));
                 } else if (!model.hasGrace(row.grace)) {
-                  table.addCell(emptyFinal(font));
+                  table.addCell(centeredCell(font, "0"));
                 } else {
                   table.addCell(centeredCell(font, model.getShapingDefence(row.grace) + " / " + model.getShapingDefence(row.grace, weaponDefence)));
                 }

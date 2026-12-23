@@ -110,7 +110,28 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
 
   @Override
   public int getShapingSoak(ShapingGrace grace) {
-    return value(grace.getSoakAttribute()) + value(OtherTraitType.Willpower);
+    if (hasGrace(grace)) {
+      return value(grace.getSoakAttribute()) + value(OtherTraitType.Willpower);
+    }
+    //without the Grace one counts as Creation-born against its attacks (Graceful Wicked Masques ch. 5)
+    return value(OtherTraitType.Willpower) + value(OtherTraitType.Essence) + exaltShapingBonus();
+  }
+
+  private int exaltShapingBonus() {
+    String type = context.getBasicCharacterContext().getCharacterType().getId();
+    switch (type) {
+      case "Dragon-Blooded":
+        return 2;
+      case "Sidereal":
+      case "Lunar":
+        return 4;
+      case "Solar":
+      case "Abyssal":
+      case "Infernal":
+        return 6;
+      default:
+        return 0;
+    }
   }
 
   @Override

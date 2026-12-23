@@ -366,17 +366,18 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float width = bounds.width;
     float gap = width * 0.03f;
     float left = width * 0.38f;
-    float height = bounds.height - LINE_HEIGHT;
+    float height = bounds.height - 2 * LINE_HEIGHT;
     try {
       WyldArsenalTables.panoplySummary(resources, model, soak, mobility, getBestWeaponDefence()).encodeTable(graphics, currentSession,
-              new Bounds(bounds.x, bounds.getMinY() + LINE_HEIGHT, left, height));
+              new Bounds(bounds.x, bounds.getMinY() + 2 * LINE_HEIGHT, left, height));
       IArmourStats[] shown = armours.length > 3 ? java.util.Arrays.copyOf(armours, 3) : armours;
       WyldArsenalTables.armours(resources, shown, 3).encodeTable(graphics, currentSession,
-              new Bounds(bounds.x + left + gap, bounds.getMinY() + LINE_HEIGHT, width - left - gap, height));
+              new Bounds(bounds.x + left + gap, bounds.getMinY() + 2 * LINE_HEIGHT, width - left - gap, height));
     } catch (DocumentException e) {
       throw new IllegalStateException(e);
     }
-    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, bounds.getMinY() + 2), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote"), new Position(bounds.x, bounds.getMinY() + 9), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.PanoplyNote2"), new Position(bounds.x, bounds.getMinY() + 2), PdfContentByte.ALIGN_LEFT);
   }
 
   private IArmourStats[] getShapingArmours() {
@@ -431,6 +432,12 @@ public class WyldCombatPageEncoder implements PageEncoder {
       int maximum = model.getHealthMaximum(grace);
       put(graphics, text(grace.name()) + " (" + text(grace.getVirtue() != null ? grace.getVirtue().getId() : "Willpower") + ")", bounds.x, y, PdfContentByte.ALIGN_LEFT);
       y -= LINE_HEIGHT - 1;
+      if (!model.hasGrace(grace)) {
+        //no Grace, no track: the Soak of the Panoply decides
+        put(graphics, text("FairFolk.Wyld.Track.None"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+        y -= LINE_HEIGHT + 3;
+        continue;
+      }
       for (int start = 0; start < maximum; start += perRow) {
         drawSquares(graphics, bounds.x, y, Math.max(0, levels - start), Math.min(perRow, maximum - start), 1f, step);
         y -= SQUARE + SQUARE_GAP + 1;
