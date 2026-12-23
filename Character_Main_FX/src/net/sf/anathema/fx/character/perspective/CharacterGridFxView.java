@@ -21,6 +21,7 @@ import net.sf.anathema.platform.fx.ParentHolder;
 import org.tbee.javafx.scene.layout.MigPane;
 
 import javax.swing.JComponent;
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -36,9 +37,7 @@ public class CharacterGridFxView implements IView, CharacterGridView {
   private final ToggleGroup toggleGroup = new ToggleGroup();
   private final MigPane gridPane = new MigPane(new LC().insets("0").gridGap("0", "2").wrapAfter(1), new AC().grow().fill());
   private final Map<CharacterIdentifier, CharacterGridButton> buttonsByIdentifier = new HashMap<>();
-  /** Newest first, the order of the list. */
   private final Map<CharacterIdentifier, CharacterButtonDto> characters = new LinkedHashMap<>();
-  private final List<CharacterIdentifier> order = new ArrayList<>();
   private final CharacterGridFilterBar filterBar;
 
   public CharacterGridFxView(Resources resources) {
@@ -81,8 +80,11 @@ public class CharacterGridFxView implements IView, CharacterGridView {
       @Override
       public void run() {
         buttonsByIdentifier.get(dto.identifier).setContent(dto);
-        characters.put(dto.identifier, dto);
+        CharacterButtonDto previous = characters.put(dto.identifier, dto);
         filterBar.setCharacters(characters.values());
+        if (!previous.text.equals(dto.text)) {
+          showMatchingButtons();
+        }
       }
     });
   }
@@ -93,22 +95,21 @@ public class CharacterGridFxView implements IView, CharacterGridView {
     characterGridButton.setToggleGroup(toggleGroup);
     buttonsByIdentifier.put(dto.identifier, characterGridButton);
     characters.put(dto.identifier, dto);
-    order.add(0, dto.identifier);
     filterBar.setCharacters(characters.values());
     showMatchingButtons();
     return characterGridButton;
   }
 
+  /** Shows the characters passing the filter, sorted by name. */
   private void showMatchingButtons() {
     CharacterFilter filter = filterBar.getFilter();
     List<Node> matching = new ArrayList<>();
-    for (CharacterIdentifier identifier : order) {
-      if (filter.matches(characters.get(identifier))) {
-        matching.add(buttonsByIdentifier.get(identifier).getNode());
-      }
-    }
+    Collator collator = Collator.getInstance();
+    characters.values().stream()
+            .filter(filter::matches)
+            .sorted((first, second) -> collator.compare(first.text, second.text))
+            .forEach(dto -> matching.add(buttonsByIdentifier.get(dto.identifier).getNode()));
     gridPane.getChildren().setAll(matching);
-    scrollPane.setVvalue(0);
   }
 
   public JComponent getComponent() {
