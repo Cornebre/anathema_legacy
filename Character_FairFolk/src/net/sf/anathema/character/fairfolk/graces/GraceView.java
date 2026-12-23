@@ -44,6 +44,33 @@ public class GraceView implements IView, IGraceView {
     inversionButton.setEnabled(enabled);
   }
 
+  private JPanel feedingPanel;
+
+  @Override
+  public javax.swing.JCheckBox addFeedingBox(String label, final Runnable onChange) {
+    if (feedingPanel == null) {
+      feedingPanel = new JPanel(new net.miginfocom.swing.MigLayout(new net.miginfocom.layout.LC().insets("4 0 0 0")));
+      feedingPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(feedingTitle));
+      getComponent().add(feedingPanel);
+    }
+    final javax.swing.JCheckBox box = new javax.swing.JCheckBox(label);
+    box.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent e) {
+        onChange.run();
+      }
+    });
+    feedingPanel.add(box);
+    return box;
+  }
+
+  private String feedingTitle = "";
+
+  @Override
+  public void setFeedingTitle(String title) {
+    feedingTitle = title;
+  }
+
   @Override
   public void startGroup(String groupLabel) {
     traitView.startNewTraitGroup(groupLabel);

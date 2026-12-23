@@ -39,6 +39,9 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   private final ICharacterModelContext context;
   private final GraceTemplate template;
   private final IFavorableDefaultTrait[] allGraces;
+  private static final int SECOND_FEEDING_GRACE_XP = 20;
+  private final java.util.Set<GraceType> creationFeeding = java.util.EnumSet.noneOf(GraceType.class);
+  private final java.util.Map<GraceType, Integer> openedFeeding = new java.util.EnumMap<>(GraceType.class);
 
   private final boolean fairFolk;
   private boolean optionsListening = false;
@@ -239,6 +242,104 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public boolean isMajorGrace(ITraitType grace) {
     return getGrace(grace).getFavorization().isFavored();
+  }
+
+  private void refreshCreationFeeding() {
+    if (context.getBasicCharacterContext().isExperienced()) {
+      return;
+    }
+    creationFeeding.clear();
+    if (fairFolk) {
+      for (GraceType type : GraceLinks.PURCHASABLE) {
+        if (isMajorGrace(type)) {
+          creationFeeding.add(type);
+        }
+      }
+    }
+  }
+
+  @Override
+  public boolean isCreationFeedingGrace(ITraitType grace) {
+    refreshCreationFeeding();
+    return creationFeeding.contains(grace);
+  }
+
+  @Override
+  public boolean isFeedingGrace(ITraitType grace) {
+    return isCreationFeedingGrace(grace) || openedFeeding.containsKey(grace);
+  }
+
+  @Override
+  public boolean isOpenedFeedingGrace(ITraitType grace) {
+    return openedFeeding.containsKey(grace);
+  }
+
+  @Override
+  public boolean isCreationFeedingStored(ITraitType grace) {
+    return creationFeeding.contains(grace);
+  }
+
+  @Override
+  public int getFeedingExperienceCost(ITraitType grace) {
+    Integer cost = openedFeeding.get(grace);
+    return cost == null ? 0 : cost;
+  }
+
+  @Override
+  public void restoreFeeding(ITraitType grace, boolean creation, boolean opened, int experienceCost) {
+    GraceType type = (GraceType) grace;
+    if (creation) {
+      creationFeeding.add(type);
+    }
+    if (opened) {
+      openedFeeding.put(type, experienceCost);
+    }
+  }
+
+  /** After character creation at most (Heart - 1) further feeding Graces can be gained. */
+  @Override
+  public boolean canAddFeedingGrace(ITraitType grace) {
+    if (!context.getBasicCharacterContext().isExperienced() || isFeedingGrace(grace) || GraceLinks.linkedTrait((GraceType) grace) == null) {
+      return false;
+    }
+    int heart = context.getTraitCollection().getTrait(GraceType.Heart).getCurrentValue();
+    return openedFeeding.size() < heart - 1;
+  }
+
+  @Override
+  public void setFeedingGrace(ITraitType grace, boolean feeding) {
+    GraceType type = (GraceType) grace;
+    if (feeding == openedFeeding.containsKey(type)) {
+      return;
+    }
+    if (!feeding) {
+      openedFeeding.remove(type);
+      notifyFeedingChange();
+      return;
+    }
+    if (!canAddFeedingGrace(grace)) {
+      return;
+    }
+    // a commoner's second feeding Grace is also Major, and it costs experience
+    boolean secondForCommoner = fairFolk && !isNoble() && creationFeeding.size() + openedFeeding.size() == 1;
+    openedFeeding.put(type, secondForCommoner ? SECOND_FEEDING_GRACE_XP : 0);
+    if (secondForCommoner && !isMajorGrace(type)) {
+      final IFavorableDefaultTrait trait = getGrace(type);
+      MajorGraceChecker.forced(new Runnable() {
+        @Override
+        public void run() {
+          trait.getFavorization().setFavored(true);
+        }
+      });
+      requestNobleCasteInPlay();
+    }
+    notifyFeedingChange();
+  }
+
+  private void notifyFeedingChange() {
+    for (IChangeListener listener : new ArrayList<>(visibilityListeners)) {
+      listener.changeOccurred();
+    }
   }
 
   @Override
@@ -500,6 +601,9 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
           for (int rating = grace.getCreationValue(); rating < grace.getCurrentValue(); rating++) {
             cost += Math.max(rating, 1) * multiplier;
           }
+        }
+        for (GraceType type : openedFeeding.keySet()) {
+          cost += openedFeeding.get(type);
         }
         return cost;
       }

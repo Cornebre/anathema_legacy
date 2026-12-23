@@ -10,6 +10,10 @@ public interface IGraceView {
 
   void setInversionEnabled(boolean enabled);
 
+  javax.swing.JCheckBox addFeedingBox(String label, Runnable onChange);
+
+  void setFeedingTitle(String title);
+
   void startGroup(String groupLabel);
 
   IToggleButtonTraitView<?> addGraceView(String label, int value, int maxValue, IModifiableCapTrait trait, boolean selected,

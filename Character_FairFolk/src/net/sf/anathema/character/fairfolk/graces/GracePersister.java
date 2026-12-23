@@ -12,6 +12,9 @@ public class GracePersister implements IAdditionalPersister {
   private static final String TAG_GRACE = "grace";
   private static final String ATTRIB_ID = "id";
   private static final String ATTRIB_MAJOR = "major";
+  private static final String ATTRIB_FEEDING_BASE = "creationFeeding";
+  private static final String ATTRIB_FEEDING_OPENED = "openedFeeding";
+  private static final String ATTRIB_FEEDING_XP = "feedingXp";
   private static final String ATTRIB_CREATION = "creationValue";
   private static final String ATTRIB_EXPERIENCED = "experiencedValue";
 
@@ -22,6 +25,9 @@ public class GracePersister implements IAdditionalPersister {
       Element element = graces.addElement(TAG_GRACE);
       element.addAttribute(ATTRIB_ID, grace.getType().getId());
       element.addAttribute(ATTRIB_MAJOR, String.valueOf(grace.getFavorization().isFavored()));
+      element.addAttribute(ATTRIB_FEEDING_BASE, String.valueOf(((IGraceModel) model).isCreationFeedingGrace(grace.getType())));
+      element.addAttribute(ATTRIB_FEEDING_OPENED, String.valueOf(((IGraceModel) model).isOpenedFeedingGrace(grace.getType())));
+      element.addAttribute(ATTRIB_FEEDING_XP, String.valueOf(((IGraceModel) model).getFeedingExperienceCost(grace.getType())));
       element.addAttribute(ATTRIB_CREATION, String.valueOf(grace.getCreationValue()));
       element.addAttribute(ATTRIB_EXPERIENCED, String.valueOf(grace.getExperiencedValue()));
     }
@@ -42,6 +48,9 @@ public class GracePersister implements IAdditionalPersister {
           grace.getFavorization().setFavored(Boolean.parseBoolean(element.attributeValue(ATTRIB_MAJOR)));
           grace.setCreationValue(Integer.parseInt(element.attributeValue(ATTRIB_CREATION)));
           grace.setExperiencedValue(Integer.parseInt(element.attributeValue(ATTRIB_EXPERIENCED)));
+          String xp = element.attributeValue(ATTRIB_FEEDING_XP);
+          graceModel.restoreFeeding(grace.getType(), Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_BASE)),
+                  Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_OPENED)), xp == null ? 0 : Integer.parseInt(xp));
         }
       }
     }

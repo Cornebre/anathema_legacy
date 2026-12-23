@@ -24,6 +24,8 @@ public class GracePresenter implements Presenter {
   private final IGraceView view;
   private final IGraceModel model;
   private final ICharacterModelContext context;
+  private final java.util.Map<GraceType, javax.swing.JCheckBox> feedingBoxes = new java.util.EnumMap<>(GraceType.class);
+  private boolean updatingFeeding = false;
   private final IdentityMapping<IFavorableDefaultTrait, IToggleButtonTraitView<?>> viewsByGrace = new IdentityMapping<>();
 
   public GracePresenter(Resources resources, IGraceView view, IGraceModel model) {
@@ -58,6 +60,23 @@ public class GracePresenter implements Presenter {
       viewsByGrace.put(grace, graceView);
       updateView(graceView, grace.getFavorization().getFavorableState());
     }
+    view.setFeedingTitle(resources.getString("FairFolk.Graces.Feeding"));
+    for (final IFavorableDefaultTrait grace : model.getAllGraces()) {
+      if (grace.getType() == GraceType.Heart) {
+        continue;
+      }
+      final GraceType type = (GraceType) grace.getType();
+      final javax.swing.JCheckBox box = view.addFeedingBox(resources.getString(type.getId()), new Runnable() {
+        @Override
+        public void run() {
+          if (!updatingFeeding) {
+            model.setFeedingGrace(type, feedingBoxes.get(type).isSelected());
+            updateButtons();
+          }
+        }
+      });
+      feedingBoxes.put(type, box);
+    }
     if (model.offersInversion()) {
       view.addInversionButton(resources.getString("FairFolk.Graces.Inversion"), new Runnable() {
         @Override
@@ -91,6 +110,14 @@ public class GracePresenter implements Presenter {
       view.setInversionEnabled(model.canInvert());
     }
     boolean experienced = context.getBasicCharacterContext().isExperienced();
+    updatingFeeding = true;
+    for (java.util.Map.Entry<GraceType, javax.swing.JCheckBox> entry : feedingBoxes.entrySet()) {
+      GraceType type = entry.getKey();
+      entry.getValue().setSelected(model.isFeedingGrace(type));
+      entry.getValue().setEnabled(experienced && !model.isCreationFeedingGrace(type)
+              && (model.isOpenedFeedingGrace(type) || model.canAddFeedingGrace(type)));
+    }
+    updatingFeeding = false;
     for (IFavorableDefaultTrait grace : model.getAllGraces()) {
       boolean isHeart = grace.getType() == GraceType.Heart;
       viewsByGrace.get(grace).setButtonState(model.isMajorGrace(grace.getType()),

@@ -21,8 +21,23 @@ public class MajorGraceChecker implements IIncrementChecker {
     return fairFolk && heart >= 3 ? 2 : 1;
   }
 
+  private static final ThreadLocal<Boolean> FORCED = new ThreadLocal<>();
+
+  /** A commoner's second feeding Grace becomes Major whatever the Heart says: the checker is bypassed for that one change. */
+  public static void forced(Runnable change) {
+    FORCED.set(Boolean.TRUE);
+    try {
+      change.run();
+    } finally {
+      FORCED.remove();
+    }
+  }
+
   @Override
   public boolean isValidIncrement(int increment) {
+    if (FORCED.get() != null) {
+      return true;
+    }
     int count = 0;
     for (IFavorableTrait trait : configuration.getFavorableTraits(GraceLinks.PURCHASABLE)) {
       if (trait.getFavorization().isFavored()) {

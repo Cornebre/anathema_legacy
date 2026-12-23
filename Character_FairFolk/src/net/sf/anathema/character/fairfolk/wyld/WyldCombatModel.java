@@ -160,9 +160,11 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
 
   @Override
   public int getJoinShapingBattle() {
+    net.sf.anathema.character.fairfolk.graces.IGraceModel graces =
+            (net.sf.anathema.character.fairfolk.graces.IGraceModel) context.getAdditionalModel(net.sf.anathema.character.fairfolk.graces.GraceTemplate.ID);
     int sum = 0;
     for (GraceType grace : GraceType.values()) {
-      if (context.getTraitCollection().getFavorableTrait(grace).isCasteOrFavored()) {
+      if (graces != null && graces.isFeedingGrace(grace)) {
         sum += value(grace);
       }
     }
