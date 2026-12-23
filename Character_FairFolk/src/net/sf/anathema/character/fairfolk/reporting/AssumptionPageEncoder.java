@@ -21,6 +21,15 @@ import net.sf.anathema.character.fairfolk.assumption.AssumptionModel;
 import net.sf.anathema.character.fairfolk.assumption.AssumptionTemplate;
 import net.sf.anathema.character.mutations.model.IMutation;
 
+import net.sf.anathema.character.generic.character.IGenericCharacter;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterOptions;
+import net.sf.anathema.character.library.quality.presenter.IQualitySelection;
+import net.sf.anathema.character.mutations.model.MutationsAdditionalModel;
+import net.sf.anathema.character.mutations.template.MutationsTemplate;
+import net.sf.anathema.character.generic.traits.types.AttributeType;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -136,10 +145,42 @@ class AssumptionPageEncoder implements PageEncoder {
     add(phrase, "Charms", String.join(", ", charms), bold, font);
     add(phrase, "Cost", motes + "m, " + gossamer + "g, " + willpower + "wp", bold, font);
     add(phrase, "Mutations", mutations.isEmpty() ? "" : String.join(", ", mutations) + " [" + points + " pt]", bold, font);
+    addEffects(phrase, session, form, bold, font);
     add(phrase, "Notes", form.notes, bold, font);
     float y = graphics.createSimpleColumn(bounds).withLeading(LINE_HEIGHT - 1).andTextPart(phrase).encode().getYLine();
     for (y -= LINE_HEIGHT; y > bounds.y; y -= LINE_HEIGHT) {
       graphics.createHorizontalLineByCoordinate(new Position(bounds.x, y), bounds.getMaxX()).encode();
+    }
+  }
+
+  /** The form's mutations together with the permanent ones of the character. */
+  private void addEffects(Phrase phrase, ReportSession session, AssumptionForm form, Font bold, Font font) {
+    Set<String> ids = new HashSet<>(form.mutationIds);
+    IGenericCharacter character = session.getCharacter();
+    MutationsAdditionalModel permanent = (MutationsAdditionalModel) character.getAdditionalModel(MutationsTemplate.ID);
+    ICharacterOptions options = CharacterOptions.of(character.getAdditionalModel(CharacterOptions.TEMPLATE_ID));
+    if (permanent != null && options != null && options.isMutationsEnabled()) {
+      for (IQualitySelection<IMutation> selection : permanent.getModel().getSelectedQualities()) {
+        ids.add(selection.getQuality().getId());
+      }
+    }
+    MutationEffects effects = new MutationEffects(value(character, AttributeType.Strength),
+            value(character, AttributeType.Dexterity), value(character, AttributeType.Stamina),
+            value(character, AttributeType.Appearance), ids);
+    addIfAny(phrase, "Attributes", effects.attributes(), bold, font);
+    addIfAny(phrase, "Health", effects.health(), bold, font);
+    addIfAny(phrase, "Soak", effects.soak(), bold, font);
+    addIfAny(phrase, "Movement", effects.movement(), bold, font);
+    addIfAny(phrase, "Attacks", effects.attacks(), bold, font);
+  }
+
+  private int value(IGenericCharacter character, AttributeType type) {
+    return character.getTraitCollection().getTrait(type).getCurrentValue();
+  }
+
+  private void addIfAny(Phrase phrase, String key, List<String> values, Font bold, Font font) {
+    if (!values.isEmpty()) {
+      add(phrase, key, String.join("; ", values), bold, font);
     }
   }
 
