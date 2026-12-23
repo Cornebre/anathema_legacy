@@ -198,7 +198,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
           if (grace.getCreationValue() != cap(linked.getCreationValue())) {
             grace.setCreationValue(cap(linked.getCreationValue()));
           }
-          if (grace.getExperiencedValue() != cap(linked.getExperiencedValue())) {
+          if (context.getBasicCharacterContext().isExperienced() && grace.getExperiencedValue() != cap(linked.getExperiencedValue())) {
             grace.setExperiencedValue(cap(linked.getExperiencedValue()));
           }
         } else if (grace.getCreationValue() > linked.getCreationValue()) {
@@ -557,6 +557,11 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public boolean isTabVisible() {
     listenToOptions();
+    return isActive();
+  }
+
+  /** Raksha always have Graces; for others they count, and cost, only while the option is on. */
+  private boolean isActive() {
     return fairFolk || CharacterOptions.gracesEnabled(context);
   }
 
@@ -569,6 +574,9 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
       @Override
       public int getBonusPointCost() {
+        if (!isActive()) {
+          return 0;
+        }
         int cost = 0;
         for (GraceType type : GraceLinks.PURCHASABLE) {
           IFavorableDefaultTrait grace = getGrace(type);
@@ -597,7 +605,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     return new IAdditionalModelExperienceCalculator() {
       @Override
       public int calculateCost() {
-        if (!context.getBasicCharacterContext().isExperienced()) {
+        if (!isActive() || !context.getBasicCharacterContext().isExperienced()) {
           return 0;
         }
         int cost = 0;

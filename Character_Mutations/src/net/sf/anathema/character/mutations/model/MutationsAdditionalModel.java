@@ -27,6 +27,13 @@ public class MutationsAdditionalModel implements IAdditionalModel, IOptionGatedM
     return model;
   }
 
+  /** For files older than the option. In newer ones the saved option, loaded after the mutations, decides. */
+  public void enableIfTaken() {
+    if (model.getSelectedQualities().length > 0) {
+      CharacterOptions.enableMutations(context);
+    }
+  }
+
   @Override
   public String getTemplateId() {
     return additionalTemplate.getId();

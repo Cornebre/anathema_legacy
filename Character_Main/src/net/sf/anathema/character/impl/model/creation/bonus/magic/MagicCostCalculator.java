@@ -1,6 +1,7 @@
 package net.sf.anathema.character.impl.model.creation.bonus.magic;
 
 import net.sf.anathema.character.generic.IBasicCharacterData;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.character.IGenericTraitCollection;
 import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.IMagic;
@@ -13,6 +14,7 @@ import net.sf.anathema.character.generic.template.magic.ICharmTemplate;
 import net.sf.anathema.character.generic.template.magic.IMagicTemplate;
 import net.sf.anathema.character.generic.template.magic.IUniqueCharmType;
 import net.sf.anathema.character.impl.model.advance.CostAnalyzer;
+import net.sf.anathema.character.impl.model.advance.SorceryFocus;
 import net.sf.anathema.character.impl.model.creation.bonus.IAdditionalMagicLearnPointManagement;
 import net.sf.anathema.character.impl.model.creation.bonus.additional.IAdditionalBonusPointManagment;
 import net.sf.anathema.character.model.ISpellConfiguration;
@@ -41,11 +43,22 @@ public class MagicCostCalculator {
   protected int bonusPointsSpentForSpells;
   private final IAdditionalMagicLearnPointManagement magicPools;
   private final IMagicTemplate magicTemplate;
+  private final IAdditionalModel merits;
 
   public MagicCostCalculator(IMagicTemplate magicTemplate, ICharmConfiguration charms, ISpellConfiguration spells, int favoredCreationCharmCount,
                              int defaultCreationCharmCount, BonusPointCosts costs, IAdditionalBonusPointManagment bonusPools,
                              IAdditionalMagicLearnPointManagement magicPools, IBasicCharacterData basicCharacter,
                              IGenericTraitCollection traitCollection) {
+    this(magicTemplate, charms, spells, favoredCreationCharmCount, defaultCreationCharmCount, costs, bonusPools, magicPools, basicCharacter,
+            traitCollection, null);
+  }
+
+  /** With the character's Merits & Flaws, for the changed costs of Sorcery Focus. */
+  public MagicCostCalculator(IMagicTemplate magicTemplate, ICharmConfiguration charms, ISpellConfiguration spells, int favoredCreationCharmCount,
+                             int defaultCreationCharmCount, BonusPointCosts costs, IAdditionalBonusPointManagment bonusPools,
+                             IAdditionalMagicLearnPointManagement magicPools, IBasicCharacterData basicCharacter,
+                             IGenericTraitCollection traitCollection, IAdditionalModel merits) {
+    this.merits = merits;
     this.magicTemplate = magicTemplate;
     this.charms = charms;
     this.spells = spells;
@@ -65,13 +78,18 @@ public class MagicCostCalculator {
     }
     int[] weights = new int[magicToHandle.size()];
     for (int index = 0; index < weights.length; index++) {
-      weights[index] = costs.getMagicCosts(magicToHandle.get(index), analyzer);
+      weights[index] = getBonusPointCost(magicToHandle.get(index));
     }
     List<IMagic> sortedMagicList = new WeightedMagicSorter().sortDescending(magicToHandle.toArray(new IMagic[magicToHandle.size()]), weights);
     Set<IMagic> handledMagic = new HashSet<>();
     for (IMagic magic : sortedMagicList) {
       handleMagic(magic, handledMagic);
     }
+  }
+
+  private int getBonusPointCost(IMagic magic) {
+    int cost = costs.getMagicCosts(magic, analyzer);
+    return magic instanceof ICharm ? SorceryFocus.charmCost(merits, (ICharm) magic, cost) : SorceryFocus.spellCost(merits, cost);
   }
 
   private class CountVisitor implements IMagicVisitor {
@@ -99,7 +117,7 @@ public class MagicCostCalculator {
   }
 
   private void handleMagic(IMagic magic, Set<IMagic> handledMagic) {
-    int bonusPointFactor = costs.getMagicCosts(magic, analyzer);
+    int bonusPointFactor = getBonusPointCost(magic);
     CountVisitor visitor = new CountVisitor(handledMagic);
     magic.accept(visitor);
     boolean favored = analyzer.isMagicFavored(magic);
@@ -121,7 +139,8 @@ public class MagicCostCalculator {
     }
     ISpecialCharmConfiguration specialCharmConfiguration = charms.getSpecialCharmConfiguration((ICharm) magic);
     if (specialCharmConfiguration instanceof IUpgradableCharmConfiguration) {
-      bonusPointsSpentForCharms += ((IUpgradableCharmConfiguration) specialCharmConfiguration).getUpgradeBPCost();
+      bonusPointsSpentForCharms +=
+              SorceryFocus.charmCost(merits, (ICharm) magic, ((IUpgradableCharmConfiguration) specialCharmConfiguration).getUpgradeBPCost());
     }
     if (!(specialCharmConfiguration instanceof ISubeffectCharmConfiguration)) {
       return;
@@ -129,7 +148,7 @@ public class MagicCostCalculator {
     ISubeffectCharmConfiguration configuration = (ISubeffectCharmConfiguration) specialCharmConfiguration;
     int count = Math.max(0, (configuration.getCreationLearnedSubeffectCount() - 1));
     int cost = (int) Math.ceil(count * configuration.getPointCostPerEffect());
-    bonusPointsSpentForCharms += cost;
+    bonusPointsSpentForCharms += SorceryFocus.charmCost(merits, (ICharm) magic, cost);
   }
 
   private List<IMagic> compileCompleteMagicList() {

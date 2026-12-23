@@ -50,10 +50,15 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
     this.creationValue = traitRules.getStartValue();
   }
 
+  public int getValueBonus() {
+    return valueBonus;
+  }
+
   public void applyValueBonus(int bonus) {
     valueBonus += bonus;
-    rangeControl.announce().changeOccurred();
+    //The value goes first: a view told of a new range writes back the value it shows.
     getCurrentValueControl().announce().valueChanged(getCurrentValue());
+    rangeControl.announce().changeOccurred();
   }
 
   @Override
@@ -203,6 +208,12 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
   @Override
   public void setModifiedCreationRange(int lowerBound, int upperBound) {
     getTraitRules().setModifiedCreationRange(new Range(lowerBound, upperBound));
+    resetCreationValue();
+  }
+
+  /** Undoes setModifiedCreationRange: the template's own range applies again. */
+  public void clearModifiedCreationRange() {
+    getTraitRules().setModifiedCreationRange(null);
     resetCreationValue();
   }
 

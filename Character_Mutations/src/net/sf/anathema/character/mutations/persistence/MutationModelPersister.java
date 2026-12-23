@@ -11,7 +11,9 @@ public class MutationModelPersister implements IAdditionalPersister {
 
   @Override
   public void load(Element parent, IAdditionalModel model) throws PersistenceException {
-    persister.load(parent, ((MutationsAdditionalModel) model).getModel());
+    MutationsAdditionalModel mutations = (MutationsAdditionalModel) model;
+    persister.load(parent, mutations.getModel());
+    mutations.enableIfTaken();
   }
 
   @Override

@@ -76,6 +76,7 @@ public class EquipmentItem implements IEquipmentItem {
   public void setPersonalization(IEquipmentItem item) {
     this.customTitle = ((EquipmentItem) item).customTitle;
     this.customDescription = ((EquipmentItem) item).customDescription;
+    setQuality(item.getQuality());
   }
 
   @Override

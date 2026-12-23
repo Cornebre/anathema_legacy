@@ -47,7 +47,8 @@ public abstract class CharacterChanger {
     if (!itemTypeFolder.exists()) {
       return Collections.emptyList();
     }
-    return Lists.newArrayList(itemTypeFolder.listFiles());
+    //Files only: converting a character leaves a Backups folder here
+    return Lists.newArrayList(itemTypeFolder.listFiles(File::isFile));
   }
 
   protected abstract void actWithCharacter(File character);

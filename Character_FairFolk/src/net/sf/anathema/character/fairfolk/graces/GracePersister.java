@@ -3,6 +3,7 @@ package net.sf.anathema.character.fairfolk.graces;
 import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersister;
+import net.sf.anathema.character.library.trait.rules.ITraitRules;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
 import net.sf.anathema.lib.exception.PersistenceException;
 import org.dom4j.Element;
@@ -52,7 +53,11 @@ public class GracePersister implements IAdditionalPersister {
         if (grace.getType().getId().equals(id)) {
           restoreMajor(grace, Boolean.parseBoolean(element.attributeValue(ATTRIB_MAJOR)));
           grace.setCreationValue(Integer.parseInt(element.attributeValue(ATTRIB_CREATION)));
-          grace.setExperiencedValue(Integer.parseInt(element.attributeValue(ATTRIB_EXPERIENCED)));
+          int experiencedValue = Integer.parseInt(element.attributeValue(ATTRIB_EXPERIENCED));
+          //Only in play: before that, a stored value would replace later changes made while creating
+          if (experiencedValue != ITraitRules.UNEXPERIENCED && graceModel.getContext().getBasicCharacterContext().isExperienced()) {
+            grace.setExperiencedValue(experiencedValue);
+          }
           graceModel.restoreFeeding(grace.getType(), Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_BASE)),
                   Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_OPENED)));
         }

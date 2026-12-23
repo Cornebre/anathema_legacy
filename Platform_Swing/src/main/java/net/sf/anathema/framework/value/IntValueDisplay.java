@@ -179,10 +179,12 @@ public class IntValueDisplay implements IIntValueDisplay {
   @Override
   public void setValue(int value) {
     currentValue = value;
-    for (int imageIndex = 0; imageIndex < value; imageIndex++) {
+    //A value can exceed the dots shown, e.g. a background above the current limit.
+    int shownValue = Math.min(value, getMaximumValue());
+    for (int imageIndex = 0; imageIndex < shownValue; imageIndex++) {
       imageList.get(imageIndex).setIcon(imageIndex + 1 > naturalMaximum ? capExceededImage : activeImage);
     }
-    for (int imageIndex = value; imageIndex < getMaximumValue(); imageIndex++) {
+    for (int imageIndex = shownValue; imageIndex < getMaximumValue(); imageIndex++) {
       imageList.get(imageIndex).setIcon(imageIndex + 1 > modifiedMaximum ? blockedImage : passiveImage);
     }
     fireValueChangedEvent(value);

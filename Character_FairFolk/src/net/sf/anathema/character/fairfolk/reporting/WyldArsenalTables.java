@@ -24,6 +24,7 @@ import net.sf.anathema.lib.util.Identifier;
 /** The Wyld Arsenal built from the same table parts as the normal weapon list (stats groups, boxed value cells). */
 class WyldArsenalTables {
   private static final String HEADER = "FairFolk.Wyld.Header.";
+  private static final String MAXIMUM_ATTRIBUTE_TAG = "MaximumAttribute";
 
   /** One line of the Grace summary table. */
   static class GraceRow implements IStats {
@@ -136,6 +137,17 @@ class WyldArsenalTables {
     return null;
   }
 
+  /** Ranged shaping weapons count the damage Attribute only up to a maximum (Graceful Wicked Masques p. 129-130). */
+  private static int baseDamage(IWyldCombatModel model, ShapingGrace grace, IWeaponStats weapon) {
+    int damage = model.getBaseDamage(grace);
+    for (Identified tag : weapon.getTags()) {
+      if (tag.getId().startsWith(MAXIMUM_ATTRIBUTE_TAG)) {
+        damage = Math.min(damage, Integer.parseInt(tag.getId().substring(MAXIMUM_ATTRIBUTE_TAG.length())));
+      }
+    }
+    return damage;
+  }
+
   static boolean hasTag(IWeaponStats weapon, String id) {
     for (Identified tag : weapon.getTags()) {
       if (tag.getId().equals(id)) {
@@ -192,7 +204,7 @@ class WyldArsenalTables {
                   table.addCell(finalCell(font, String.valueOf(weapon.getDamage())));
                 } else {
                   table.addCell(valueCell(font, weapon.getDamage()));
-                  table.addCell(finalCell(font, String.valueOf(model.getBaseDamage(grace) + weapon.getDamage())));
+                  table.addCell(finalCell(font, String.valueOf(baseDamage(model, grace, weapon) + weapon.getDamage())));
                 }
               }
             },

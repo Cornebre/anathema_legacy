@@ -108,6 +108,7 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
     return mutationsEnabled;
   }
 
+  @Override
   public void setMutationsEnabled(boolean value) {
     if (value != mutationsEnabled) {
       mutationsEnabled = value;

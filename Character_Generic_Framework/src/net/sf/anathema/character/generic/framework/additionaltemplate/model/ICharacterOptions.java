@@ -20,6 +20,9 @@ public interface ICharacterOptions {
 
   /** Mutations are hidden and without effect unless enabled. */
   boolean isMutationsEnabled();
+
+  void setMutationsEnabled(boolean enabled);
+
   /** Whether characters of any type may have Graces (Fair Folk characters always do). */
   boolean isGracesEnabled();
 

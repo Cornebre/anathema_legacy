@@ -23,7 +23,7 @@ public class WyldCombatPageFactory implements PageFactory {
   @Override
   public boolean supports(BasicContent content) {
     IWyldCombatModel model = (IWyldCombatModel) content.getAdditionalModel(WyldCombatTemplate.ID);
-    if (model == null) {
+    if (model == null || !model.isActive()) {
       return false;
     }
     for (ShapingGrace grace : ShapingGrace.values()) {

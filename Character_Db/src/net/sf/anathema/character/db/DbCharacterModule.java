@@ -24,6 +24,8 @@ import net.sf.anathema.lib.registry.IIdentificateRegistry;
 import net.sf.anathema.lib.registry.IRegistry;
 import net.sf.anathema.lib.util.Identifier;
 
+import java.util.Arrays;
+
 @CharacterModule
 public class DbCharacterModule extends CharacterTypeModule {
 
@@ -52,9 +54,9 @@ public class DbCharacterModule extends CharacterTypeModule {
           new Identifier("ImmaculateSubtype"));
   private static final TemplateType dreamsTemplateType = new TemplateType(type,
           new Identifier("DreamsSubtype"));
-  private static final TemplateType dreamsYoungType = new TemplateType(type, new Identifier("DreamsYoung"));
-  private static final TemplateType dreamsInfluentialType = new TemplateType(type, new Identifier("DreamsInfluential"));
-  private static final TemplateType dreamsLegendaryType = new TemplateType(type, new Identifier("DreamsLegendary"));
+  private static final TemplateType dreamsYoungType = new TemplateType(type, new Identifier("DreamsYoungSubtype"));
+  private static final TemplateType dreamsInfluentialType = new TemplateType(type, new Identifier("DreamsInfluentialSubtype"));
+  private static final TemplateType dreamsLegendaryType = new TemplateType(type, new Identifier("DreamsLegendarySubtype"));
   private static final TemplateType[] dreams = {dreamsTemplateType, dreamsYoungType, dreamsInfluentialType, dreamsLegendaryType};
 
   @Override
@@ -71,7 +73,7 @@ public class DbCharacterModule extends CharacterTypeModule {
     backgroundRegistry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_COMMAND, type));
     backgroundRegistry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_CONNECTIONS, type));
     backgroundRegistry.add(new TemplateTypeBackgroundTemplate(BACKGROUND_ID_FAMILY,
-            new ITemplateType[]{dynastTemplateType, lookshyNativeTemplateType, lookshyRealmTemplateType, dreamsTemplateType}));
+            withDreams(dynastTemplateType, lookshyNativeTemplateType, lookshyRealmTemplateType)));
     backgroundRegistry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_HENCHMEN, type));
     backgroundRegistry.add(new CharacterTypeBackgroundTemplate(BACKGROUND_ID_REPUTATION, type));
     addLookshyBackgrounds(backgroundRegistry);
@@ -84,9 +86,17 @@ public class DbCharacterModule extends CharacterTypeModule {
             new TemplateTypeBackgroundTemplate(BACKGROUND_ID_SIFU, dreams));
   }
 
+  /** The given templates and all First Age ones. */
+  private static ITemplateType[] withDreams(ITemplateType... others) {
+    ITemplateType[] types = Arrays.copyOf(others, others.length + dreams.length);
+    System.arraycopy(dreams, 0, types, others.length, dreams.length);
+    return types;
+  }
+
   private void addLookshyBackgrounds(IIdentificateRegistry<IBackgroundTemplate> backgroundRegistry) {
-    ITemplateType[] lookshyTemplateTypes = new ITemplateType[]{lookshyNativeTemplateType, lookshyRealmTemplateType, lookshyOutcasteTemplateType, dreamsTemplateType};
-    ITemplateType[] retainerTemplateTypes = new ITemplateType[]{dynastTemplateType, immaculateTemplateType, cherakiTemplateType, lookshyNativeTemplateType, lookshyRealmTemplateType, lookshyOutcasteTemplateType, dreamsTemplateType};
+    ITemplateType[] lookshyTemplateTypes = withDreams(lookshyNativeTemplateType, lookshyRealmTemplateType, lookshyOutcasteTemplateType);
+    ITemplateType[] retainerTemplateTypes = withDreams(dynastTemplateType, immaculateTemplateType, cherakiTemplateType, lookshyNativeTemplateType,
+            lookshyRealmTemplateType, lookshyOutcasteTemplateType);
     backgroundRegistry.add(new TemplateTypeBackgroundTemplate(BACKGROUND_ID_ARSENAL, lookshyTemplateTypes));
     backgroundRegistry.add(new TemplateTypeBackgroundTemplate(BACKGROUND_ID_RETAINERS, retainerTemplateTypes));
   }

@@ -57,13 +57,14 @@
           <charmAttribute attribute="Social" visualize="true" />
           <charmAttribute attribute="Obvious" visualize="true" />
           <repurchases trait="Performance">
+               <repurchase essence="6" trait="6" />
                <repurchase essence="7" trait="7" />
                <repurchase essence="9" trait="9" />
           </repurchases>
           <source source="GloriesUCS" />
      </charm>
      <renames>
-          <rename from="Solar.HorizonToHorizonPerformanceMethod7" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase1" />
-          <rename from="Solar.HorizonToHorizonPerformanceMethod9" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase2" />
+          <rename from="Solar.HorizonToHorizonPerformanceMethod7" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase2" />
+          <rename from="Solar.HorizonToHorizonPerformanceMethod9" to="Solar.HorizonToHorizonPerformanceMethod6.Subeffects.Repurchase3" />
      </renames>
 </charmlist>

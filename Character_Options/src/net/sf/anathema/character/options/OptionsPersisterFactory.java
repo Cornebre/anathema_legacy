@@ -44,7 +44,9 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
         options.setFirstAttributeDotCost(read(element, ATTRIB_FIRST_ATTRIBUTE_DOT, options.getFirstAttributeDotCost()));
         options.setMeritsFlawsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MERITS)));
-        options.setMutationsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MUTATIONS)));
+        String mutations = element.attributeValue(ATTRIB_MUTATIONS);
+        //Absent in older files: saved mutations, which are loaded first, have then switched the option on
+        options.setMutationsEnabled(mutations == null ? options.isMutationsEnabled() : Boolean.parseBoolean(mutations));
         options.setGracesEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_GRACES)));
         String locked = element.attributeValue(ATTRIB_GRACE_LOCK);
         options.setMajorGraceLocked(locked == null ? options.isMajorGraceLocked() : Boolean.parseBoolean(locked));

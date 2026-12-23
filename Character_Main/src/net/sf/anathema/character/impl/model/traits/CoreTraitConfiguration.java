@@ -71,7 +71,7 @@ public class CoreTraitConfiguration extends AbstractTraitCollection implements I
     addVirtues(traitContext, traitTemplateCollection, additionalTraitRules);
     addWillpower(traitContext, traitTemplateCollection, additionalTraitRules);
     addAttributes(template);
-    addAbilities(template);
+    addAbilities(template, modelContext);
     for (TraitRegistrar registrar : registrars) {
       registrar.addTraits(this, template);
     }
@@ -123,8 +123,8 @@ public class CoreTraitConfiguration extends AbstractTraitCollection implements I
     }
   }
 
-  private void addAbilities(ICharacterTemplate template) {
-    IIncrementChecker incrementChecker = FavoredIncrementChecker.createFavoredAbilityIncrementChecker(template, this);
+  private void addAbilities(ICharacterTemplate template, ICharacterModelContext modelContext) {
+    IIncrementChecker incrementChecker = FavoredIncrementChecker.createFavoredAbilityIncrementChecker(template, this, modelContext);
     addFavorableTraits(abilityTraitGroups, incrementChecker, new AbilityTemplateFactory(traitTemplateCollection.getTraitTemplateFactory()));
   }
 

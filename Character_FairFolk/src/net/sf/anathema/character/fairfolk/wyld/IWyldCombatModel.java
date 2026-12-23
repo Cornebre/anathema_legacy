@@ -6,6 +6,9 @@ import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 /** Derived values of shaping combat, read by the PDF sheet. */
 public interface IWyldCombatModel extends IAdditionalModel {
 
+  /** Raksha always take part in shaping combat, others only while their Graces option is on. */
+  boolean isActive();
+
   /** Shaping attack dice pool without weapon accuracy. */
   int getShapingPool(ShapingGrace grace);
 

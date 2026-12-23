@@ -4,6 +4,7 @@ import net.sf.anathema.character.fairfolk.grace.GraceLinks;
 import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
 import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
@@ -29,11 +30,25 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
     this.fairFolk = FairFolkCharacterType.isRaksha(context.getBasicCharacterContext().getTemplateType());
   }
 
-  /** Noble raksha round fractions up, commoners (heroic commoners included) down (Graceful Wicked Masques p. 123). */
+  @Override
+  public boolean isActive() {
+    return fairFolk || CharacterOptions.gracesEnabled(context);
+  }
+
+  /**
+   * Noble raksha round fractions up, commoners (heroic commoners included) down (Graceful Wicked Masques p. 123).
+   * The book has no rule for others: they round like their normal DVs, up for Essence users and down for mortals.
+   */
   private int half(double sum) {
+    return (int) (roundsUp() ? Math.ceil(sum / 2.0) : Math.floor(sum / 2.0));
+  }
+
+  private boolean roundsUp() {
+    if (!fairFolk) {
+      return context.getBasicCharacterContext().getCharacterType().isEssenceUser();
+    }
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
-    boolean commoner = "Commoner".equals(subType) || "HeroicCommoner".equals(subType);
-    return (int) (commoner ? Math.floor(sum / 2.0) : Math.ceil(sum / 2.0));
+    return !"Commoner".equals(subType) && !"HeroicCommoner".equals(subType);
   }
 
   private int value(ITraitType type) {

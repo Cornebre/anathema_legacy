@@ -26,5 +26,6 @@ private boolean isNotSelf(project) {
 task dist(type: Copy) {
   from configurations.runtimeClasspath
   from jar
-  into "${findProperty('distDir') ?: "$rootDir/dist"}/lib"
+  //a relative distDir starts at the repository root, not at this module
+  into new File(rootProject.file(findProperty('distDir') ?: 'dist'), 'lib')
 }

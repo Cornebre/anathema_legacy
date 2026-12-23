@@ -1,5 +1,6 @@
 package net.sf.anathema.character.impl.persistence;
 
+import net.sf.anathema.character.impl.model.traits.creation.FavoredIncrementChecker;
 import net.sf.anathema.character.generic.framework.ITraitReference;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
@@ -96,8 +97,8 @@ public class AbilityConfigurationPersister {
     AbilityType abilityType = AbilityType.valueOf(abilityElement.getName());
     IFavorableTrait ability = configuration.getFavorableTrait(abilityType);
     persister.restoreTrait(abilityElement, ability);
-    boolean favored = ElementUtilities.getBooleanAttribute(abilityElement, ATTRIB_FAVORED, false);
-    ability.getFavorization().setFavored(favored);
+    final boolean favored = ElementUtilities.getBooleanAttribute(abilityElement, ATTRIB_FAVORED, false);
+    FavoredIncrementChecker.forced(() -> ability.getFavorization().setFavored(favored));
     final ISpecialtiesConfiguration specialtyConfiguration = configuration.getSpecialtyConfiguration();
     ability.accept(new ITraitVisitor() {
       @Override

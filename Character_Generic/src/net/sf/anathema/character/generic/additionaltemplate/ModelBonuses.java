@@ -12,6 +12,8 @@ public final class ModelBonuses {
   public static final String PERIPHERAL_ESSENCE = "PeripheralEssence";
   public static final String BEACON_OF_POWER = "BeaconOfPower";
   public static final String SORCERY_FOCUS = "SorceryFocus";
+  /** Number of Abilities that are Favored beyond the picks of the template. */
+  public static final String EXTRA_FAVORED_ABILITIES = "ExtraFavoredAbilities";
   public static final String LIMIT_REDUCTION = "LimitReduction";
   public static final String DOUBLE_BACKGROUND_PREFIX = "DoubleBackground:";
 

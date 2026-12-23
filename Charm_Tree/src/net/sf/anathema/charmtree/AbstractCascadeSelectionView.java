@@ -2,6 +2,7 @@ package net.sf.anathema.charmtree;
 
 import net.miginfocom.layout.CC;
 import net.miginfocom.swing.MigLayout;
+import net.sf.anathema.character.generic.magic.charms.ICharmGroup;
 import net.sf.anathema.charmtree.presenter.view.CharmTreeRenderer;
 import net.sf.anathema.charmtree.presenter.view.ICascadeSelectionView;
 import net.sf.anathema.charmtree.presenter.view.ICharmGroupChangeListener;
@@ -74,39 +75,48 @@ public abstract class AbstractCascadeSelectionView implements ICascadeSelectionV
   /** Keeps a still-valid selection untouched, otherwise the displayed tree is reloaded and loses its position. */
   private void updateEntries(IChangeableJComboBox<Identified> comboBox, Identified[] entries) {
     Identified selected = comboBox.getSelectedObject();
-    if (selected == null || !containsId(entries, selected.getId())) {
+    if (selected == null || !contains(entries, selected)) {
       comboBox.setObjects(entries);
       return;
     }
     MutableComboBoxModel model = (MutableComboBoxModel) comboBox.getComponent().getModel();
     for (int index = model.getSize() - 1; index >= 0; index--) {
-      if (!containsId(entries, ((Identified) model.getElementAt(index)).getId())) {
+      if (!contains(entries, (Identified) model.getElementAt(index))) {
         model.removeElementAt(index);
       }
     }
     for (int index = 0; index < entries.length; index++) {
-      if (!containsId(model, entries[index].getId())) {
+      if (!contains(model, entries[index])) {
         model.insertElementAt(entries[index], Math.min(index, model.getSize()));
       }
     }
   }
 
-  private boolean containsId(Identified[] types, String id) {
-    for (Identified type : types) {
-      if (type.getId().equals(id)) {
+  private boolean contains(Identified[] entries, Identified searched) {
+    for (Identified entry : entries) {
+      if (isSame(entry, searched)) {
         return true;
       }
     }
     return false;
   }
 
-  private boolean containsId(MutableComboBoxModel model, String id) {
+  private boolean contains(MutableComboBoxModel model, Identified searched) {
     for (int index = 0; index < model.getSize(); index++) {
-      if (((Identified) model.getElementAt(index)).getId().equals(id)) {
+      if (isSame((Identified) model.getElementAt(index), searched)) {
         return true;
       }
     }
     return false;
+  }
+
+  /** Several character types have a group of the same id, e.g. Melee. */
+  private boolean isSame(Identified first, Identified second) {
+    if (first instanceof ICharmGroup && second instanceof ICharmGroup
+            && !((ICharmGroup) first).getCharacterType().equals(((ICharmGroup) second).getCharacterType())) {
+      return false;
+    }
+    return first.getId().equals(second.getId());
   }
 
   @Override

@@ -2,6 +2,7 @@ package net.sf.anathema.character.impl.model.creation.bonus;
 
 import net.sf.anathema.character.generic.additionalrules.IAdditionalRules;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.template.ICharacterTemplate;
 import net.sf.anathema.character.generic.template.creation.BonusPointCosts;
 import net.sf.anathema.character.generic.template.creation.ICreationPoints;
@@ -62,12 +63,14 @@ public class BonusPointManagement implements IBonusPointManagement {
   private final IDefaultTrait essence;
   private final ICreationPoints creationPoints;
   private final ICharacter character;
+  private final IAdditionalModel merits;
   private int essenceBonusPoints;
   private int willpowerBonusPoints;
   private final BonusPointCalculator bonusPointCalculator = new BonusPointCalculator();
 
   public BonusPointManagement(ICharacter character) {
     this.character = character;
+    this.merits = character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS);
     this.creationPoints = character.getCharacterTemplate().getCreationPoints();
     for (IAdditionalModel model : character.getExtendedConfiguration().getAdditionalModels()) {
       bonusPointCalculator.addAdditionalBonusPointCalculator(model.getBonusPointCalculator());
@@ -84,14 +87,14 @@ public class BonusPointManagement implements IBonusPointManagement {
     this.attributeCalculator =
             new AttributeCostCalculator(traitConfiguration, creationPoints.getAttributeCreationPoints(), cost, bonusAdditionalPools);
     this.backgroundCalculator = new BackgroundBonusPointCostCalculator(bonusAdditionalPools, traitConfiguration.getBackgrounds(), cost,
-            creationPoints.getBackgroundPointCount(), characterTemplate.getAdditionalRules());
+            creationPoints.getBackgroundPointCount(), characterTemplate.getAdditionalRules(), merits);
     IDefaultTrait[] virtues = TraitCollectionUtilities.getVirtues(traitConfiguration);
     this.virtueCalculator = new VirtueCostCalculator(virtues, creationPoints.getVirtueCreationPoints(), cost);
     magicAdditionalPools =
             new AdditionalMagicLearnPointManagement(characterTemplate.getAdditionalRules().getAdditionalMagicLearnPools(), characterAbstraction);
     this.magicCalculator = new MagicCostCalculator(characterTemplate.getMagicTemplate(), character.getCharms(), character.getSpells(),
             creationPoints.getFavoredCreationCharmCount(), creationPoints.getDefaultCreationCharmCount(), cost, bonusAdditionalPools,
-            magicAdditionalPools, character.getCharacterContext().getBasicCharacterContext(), character.getCharacterContext().getTraitCollection());
+            magicAdditionalPools, character.getCharacterContext().getBasicCharacterContext(), character.getCharacterContext().getTraitCollection(), merits);
     this.willpower = TraitCollectionUtilities.getWillpower(traitConfiguration);
     this.essence = TraitCollectionUtilities.getEssence(traitConfiguration);
   }
@@ -157,7 +160,7 @@ public class BonusPointManagement implements IBonusPointManagement {
 
   @Override
   public ISpendingModel getFavoredAbilityPickModel() {
-    return new FavoredAbilityPickModel(abilityCalculator, creationPoints);
+    return new FavoredAbilityPickModel(abilityCalculator, creationPoints, merits);
   }
 
   public ISpendingModel getSpecialtiesModel() {

@@ -244,8 +244,12 @@ public class GuiUtilities {
     }
   }
 
+  /** The size is a wish: the frame never gets larger than the usable part of the screen. */
   public static void displayOnScreenCenter(JFrame frame, Dimension size) {
-    frame.setSize(size);
+    Rectangle screen = getScreenBounds(frame);
+    Insets insets = frame.getToolkit().getScreenInsets(frame.getGraphicsConfiguration());
+    frame.setSize(Math.min(size.width, screen.width - insets.left - insets.right),
+            Math.min(size.height, screen.height - insets.top - insets.bottom));
     centerOnScreen(frame);
     frame.setVisible(true);
   }

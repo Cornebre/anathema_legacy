@@ -1,6 +1,7 @@
 package net.sf.anathema.character.impl.model.advance.models;
 
 import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
+import net.sf.anathema.character.impl.model.advance.SorceryFocus;
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.magic.ISpell;
 import net.sf.anathema.character.impl.model.advance.IPointCostCalculator;
@@ -32,12 +33,8 @@ public class SpellExperienceModel extends AbstractIntegerValueModel {
     for (ISpell spell : character.getSpells().getLearnedSpells(true)) {
       if (!character.getSpells().isLearnedOnCreation(spell)) {
         int cost = calculator.getSpellCosts(spell, basicCharacter, traitConfiguration);
-        // Sorcery Focus Merit halves spell costs (Scroll of Heroes p. 63)
-        if (ModelBonuses.get(character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS),
-                ModelBonuses.SORCERY_FOCUS) > 0) {
-          cost = (cost + 1) / 2;
-        }
-        experienceCosts += cost;
+        experienceCosts += SorceryFocus.spellCost(
+                character.getExtendedConfiguration().getAdditionalModel(ModelBonuses.MERITS_AND_FLAWS), cost);
       }
     }
     return experienceCosts;

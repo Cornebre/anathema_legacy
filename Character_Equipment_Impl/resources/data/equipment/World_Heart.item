@@ -11,7 +11,8 @@
         "inflictsNoDamage": false,
         "tags": [
           "RingShaping",
-          "Gossamer"
+          "Gossamer",
+          "MaximumAttribute4"
         ],
         "minimumDamage": 0,
         "name": "Ring",

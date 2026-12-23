@@ -29,6 +29,14 @@ public final class CharacterOptions {
     return options != null && options.isMutationsEnabled();
   }
 
+  /** For characters saved before the option existed, whose mutations were always shown. */
+  public static void enableMutations(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    if (options != null) {
+      options.setMutationsEnabled(true);
+    }
+  }
+
   /** Same lookup for code that only has an IGenericCharacter's additional models. */
   public static ICharacterOptions of(IAdditionalModel model) {
     return model instanceof ICharacterOptions ? (ICharacterOptions) model : null;

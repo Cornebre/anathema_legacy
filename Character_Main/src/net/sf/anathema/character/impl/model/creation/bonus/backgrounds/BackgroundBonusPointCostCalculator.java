@@ -1,6 +1,8 @@
 package net.sf.anathema.character.impl.model.creation.bonus.backgrounds;
 
 import net.sf.anathema.character.generic.additionalrules.IAdditionalRules;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.additionalrules.ITraitCostModifier;
 import net.sf.anathema.character.generic.template.creation.BackgroundCreationPointCosts;
 import net.sf.anathema.character.impl.model.creation.bonus.additional.AdditionalBonusPointPoolManagement;
@@ -17,14 +19,17 @@ public class BackgroundBonusPointCostCalculator {
   private final AdditionalBonusPointPoolManagement additionalPools;
   private final int freeBackgroundDots;
   private final IAdditionalRules rules;
+  private final IAdditionalModel merits;
 
   public BackgroundBonusPointCostCalculator(AdditionalBonusPointPoolManagement additionalPools, IBackgroundConfiguration backgroundConfiguration,
-                                            BackgroundCreationPointCosts costs, int freeBackgroundDots, IAdditionalRules rules) {
+                                            BackgroundCreationPointCosts costs, int freeBackgroundDots, IAdditionalRules rules,
+                                            IAdditionalModel merits) {
     this.additionalPools = additionalPools;
     this.backgroundConfiguration = backgroundConfiguration;
     this.costs = costs;
     this.freeBackgroundDots = freeBackgroundDots;
     this.rules = rules;
+    this.merits = merits;
   }
 
   public void calculateBonusPoints() {
@@ -42,13 +47,16 @@ public class BackgroundBonusPointCostCalculator {
     int additionalDotsToSpend = costModifier.getAdditionalDotsToSpend(backgroundValue);
     int additionalBonusPointsToSpend = costModifier.getAdditionalBonusPointsToSpend(backgroundValue);
     int modifiedTotalBackgroundValue = backgroundValue + additionalDotsToSpend;
-    int dotsToSpent = Math.max(0, Math.min(backgroundValue, MAXIMUM_VALUE_FOR_FREEBIE_POINTS) - background.getInitialValue()) + additionalDotsToSpend;
+    // Wanted and Known Anathema double the cost of some Backgrounds (Scroll of Heroes p. 75): each dot is paid twice
+    int factor = ModelBonuses.get(merits, ModelBonuses.DOUBLE_BACKGROUND_PREFIX + background.getType().getId()) > 0 ? 2 : 1;
+    int dotsToSpent = factor * (Math.max(0, Math.min(backgroundValue, MAXIMUM_VALUE_FOR_FREEBIE_POINTS) - background.getInitialValue()) + additionalDotsToSpend);
     int remainingDots = freeBackgroundDots - dotsSpent;
     int dotsSpentOnBackground = Math.min(remainingDots, dotsToSpent);
     dotsSpent += dotsSpentOnBackground;
     int bonusPointsSpentOnBackground = 0;
-    for (int value = dotsSpentOnBackground + background.getInitialValue(); value < modifiedTotalBackgroundValue; value++) {
-      bonusPointsSpentOnBackground += costs.getBackgroundBonusPointCost().getRatingCosts(value);
+    int paymentsNeeded = factor * (modifiedTotalBackgroundValue - background.getInitialValue());
+    for (int payment = dotsSpentOnBackground; payment < paymentsNeeded; payment++) {
+      bonusPointsSpentOnBackground += costs.getBackgroundBonusPointCost().getRatingCosts(background.getInitialValue() + payment / factor);
     }
     bonusPointsSpentOnBackground += additionalBonusPointsToSpend;
     bonusPointsSpent += bonusPointsSpentOnBackground;

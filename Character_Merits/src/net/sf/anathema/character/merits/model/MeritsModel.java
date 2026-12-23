@@ -22,8 +22,10 @@ import org.jmock.example.announcer.Announcer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class MeritsModel {
   public static final int MAXIMUM_FLAW_POINTS = 10;
@@ -33,12 +35,11 @@ public class MeritsModel {
   private final Announcer<IChangeListener> control = Announcer.to(IChangeListener.class);
   /** Cap modifiers applied by "fixed cap" Flaws (Disfigured, Barbarian), so they can be recomputed. */
   private final Map<ITraitType, Integer> appliedFixedCaps = new HashMap<>();
-  /** Abilities made favored by Extra Favored Ability, so removing the Merit can undo exactly that. */
-  private final List<ITraitType> favoredByMerit = new ArrayList<>();
   private boolean updatingFixedCaps = false;
   private int appliedLimitModifier = 0;
   private boolean willpowerRangeApplied = false;
   private Integer essenceOriginalMinimum = null;
+  private boolean appearanceStartsAtZero = false;
   /** True while the trait-level effects of the selections (caps, favored) are applied to the character. */
   private boolean effectsApplied = false;
   private boolean listeningToOptions = false;
@@ -54,6 +55,11 @@ public class MeritsModel {
       @Override
       public void experiencedChanged(boolean experienced) {
         updateFixedCaps();
+      }
+
+      @Override
+      public void casteChanged() {
+        restoreFavored();
       }
     });
     // Registered after the core Willpower listening, so Weak-Willed is applied on top of it
@@ -192,7 +198,8 @@ public class MeritsModel {
     }
     DefaultTrait trait = (DefaultTrait) essence;
     if (weak && essenceOriginalMinimum == null) {
-      essenceOriginalMinimum = trait.getMinimalValue();
+      // Not getMinimalValue: in play that is the saved, already reduced starting Essence
+      essenceOriginalMinimum = trait.getAbsoluteMinValue();
       int start = Math.max(1, essenceOriginalMinimum - 1);
       trait.setModifiedCreationRange(start, start);
     } else if (!weak && essenceOriginalMinimum != null) {
@@ -390,13 +397,36 @@ public class MeritsModel {
     IFavorableTrait favorable = (IFavorableTrait) trait;
     if (sign > 0 && !favorable.getFavorization().isCasteOrFavored()) {
       favorable.getFavorization().setFavored(true);
-      favoredByMerit.add(type);
-    } else if (sign < 0 && favoredByMerit.remove(type)) {
+    } else if (sign < 0 && favorable.getFavorization().isFavored()) {
       favorable.getFavorization().setFavored(false);
     }
   }
 
-  /** Disfigured fixes Appearance at 1, Barbarian bans Lore: lower the cap to the target, whatever raised it. */
+  /** The Abilities chosen for Extra Favored Ability; each is Favored through the Merit, not through a normal pick. */
+  private Set<ITraitType> extraFavoredAbilities() {
+    Set<ITraitType> types = new HashSet<>();
+    for (MeritSelection selection : active()) {
+      ITraitType type = findTraitType(selection.getChoice());
+      if (type != null && selection.getDefinition().getEffect().equals("FavoredAbility") && !isCaste(type)) {
+        types.add(type);
+      }
+    }
+    return types;
+  }
+
+  private boolean isCaste(ITraitType type) {
+    IGenericTrait trait = context.getTraitCollection().getTrait(type);
+    return trait instanceof IFavorableTrait && ((IFavorableTrait) trait).getFavorization().isCaste();
+  }
+
+  /** An Ability that stops being a Caste Ability is again Favored through its Merit. */
+  private void restoreFavored() {
+    for (ITraitType type : extraFavoredAbilities()) {
+      applyFavored(type, 1);
+    }
+  }
+
+  /** Disfigured fixes Appearance at 1 (at 0 when creating with the 5-point version), Barbarian bans Lore: lower the cap to the target, whatever raised it. */
   private void updateFixedCaps() {
     if (updatingFixedCaps) {
       return;
@@ -408,9 +438,11 @@ public class MeritsModel {
       updateWillpowerRange();
       updateEssenceRange();
       Map<ITraitType, Integer> targets = new HashMap<>();
+      boolean startsAtZero = false;
       for (MeritSelection selection : active()) {
         if (selection.getDefinition().getEffect().equals("AppearanceFixed")) {
-          targets.put(AttributeType.Appearance, 1);
+          startsAtZero = !selection.isExperienced() && selection.getPoints() >= 5;
+          targets.put(AttributeType.Appearance, startsAtZero ? 0 : 1);
         }
         if (selection.getDefinition().getEffect().equals("LoreBan")) {
           targets.put(AbilityType.Lore, 0);
@@ -431,16 +463,33 @@ public class MeritsModel {
         int applied = appliedFixedCaps.containsKey(type) ? appliedFixedCaps.get(type) : 0;
         int wanted = 0;
         if (targets.containsKey(type)) {
-          int maximumWithoutUs = defaultTrait.getModifiedMaximalValue() - applied;
+          int maximumWithoutUs = defaultTrait.getModifiedMaximalValue() - defaultTrait.getValueBonus() - applied;
           wanted = Math.min(0, targets.get(type) - maximumWithoutUs);
         }
         if (wanted != applied) {
           defaultTrait.applyCapModifier(wanted - applied);
           appliedFixedCaps.put(type, wanted);
+          if (defaultTrait.getCurrentValue() > defaultTrait.getModifiedMaximalValue()) {
+            defaultTrait.setCurrentValue(defaultTrait.getModifiedMaximalValue());
+          }
         }
       }
+      updateAppearanceRange(startsAtZero);
     } finally {
       updatingFixedCaps = false;
+    }
+  }
+
+  private void updateAppearanceRange(boolean startsAtZero) {
+    IGenericTrait appearance = context.getTraitCollection().getTrait(AttributeType.Appearance);
+    if (startsAtZero == appearanceStartsAtZero || !(appearance instanceof DefaultTrait)) {
+      return;
+    }
+    appearanceStartsAtZero = startsAtZero;
+    if (startsAtZero) {
+      ((DefaultTrait) appearance).setModifiedCreationRange(0, 0);
+    } else {
+      ((DefaultTrait) appearance).clearModifiedCreationRange();
     }
   }
 
@@ -479,6 +528,8 @@ public class MeritsModel {
         return sumOfEffect("BeaconOfPower", false) > 0 ? 1 : 0;
       case ModelBonuses.SORCERY_FOCUS:
         return sumOfEffect("SorceryFocus", false) > 0 ? 1 : 0;
+      case ModelBonuses.EXTRA_FAVORED_ABILITIES:
+        return extraFavoredAbilities().size();
       default:
         if (key.startsWith(ModelBonuses.DOUBLE_BACKGROUND_PREFIX)) {
           String background = key.substring(ModelBonuses.DOUBLE_BACKGROUND_PREFIX.length());

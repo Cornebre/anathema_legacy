@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static javafx.scene.control.ScrollPane.ScrollBarPolicy.NEVER;
 
@@ -69,9 +70,30 @@ public class CharacterGridFxView implements IView, CharacterGridView {
         if (!filterBar.getFilter().matches(characters.get(identifier))) {
           filterBar.clear();
         }
-        buttonsByIdentifier.get(identifier).setSelected(true);
+        CharacterGridButton button = buttonsByIdentifier.get(identifier);
+        button.setSelected(true);
+        scrollTo(button.getNode());
       }
     });
+  }
+
+  /** Scrolls just far enough to show the whole button; a button already in view stays where it is. */
+  private void scrollTo(Node button) {
+    root.applyCss();
+    root.layout();
+    double viewHeight = scrollPane.getViewportBounds().getHeight();
+    double hiddenHeight = gridPane.getHeight() - viewHeight;
+    if (viewHeight <= 0 || hiddenHeight <= 0) {
+      return;
+    }
+    double viewTop = scrollPane.getVvalue() * hiddenHeight;
+    double buttonTop = button.getBoundsInParent().getMinY();
+    double buttonBottom = button.getBoundsInParent().getMaxY();
+    if (buttonTop < viewTop) {
+      scrollPane.setVvalue(buttonTop / hiddenHeight);
+    } else if (buttonBottom > viewTop + viewHeight) {
+      scrollPane.setVvalue((buttonBottom - viewHeight) / hiddenHeight);
+    }
   }
 
   @Override
@@ -82,7 +104,7 @@ public class CharacterGridFxView implements IView, CharacterGridView {
         buttonsByIdentifier.get(dto.identifier).setContent(dto);
         CharacterButtonDto previous = characters.put(dto.identifier, dto);
         filterBar.setCharacters(characters.values());
-        if (!previous.text.equals(dto.text)) {
+        if (!previous.text.equals(dto.text) || !Objects.equals(previous.typeId, dto.typeId) || !Objects.equals(previous.casteId, dto.casteId)) {
           showMatchingButtons();
         }
       }

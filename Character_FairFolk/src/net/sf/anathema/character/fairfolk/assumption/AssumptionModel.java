@@ -3,6 +3,7 @@ package net.sf.anathema.character.fairfolk.assumption;
 import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
 import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ConditionallyVisibleModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
@@ -21,6 +22,7 @@ public class AssumptionModel extends AbstractAdditionalModelAdapter implements C
   private final ICharacterModelContext context;
   private final List<AssumptionForm> forms = new ArrayList<>();
   private final List<IChangeListener> listeners = new ArrayList<>();
+  private boolean optionsListening = false;
 
   public AssumptionModel(ICharacterModelContext context) {
     this.context = context;
@@ -38,6 +40,7 @@ public class AssumptionModel extends AbstractAdditionalModelAdapter implements C
 
   @Override
   public boolean isTabVisible() {
+    listenToOptions();
     return FairFolkCharacterType.isRaksha(context.getBasicCharacterContext().getTemplateType())
             || CharacterOptions.gracesEnabled(context);
   }
@@ -45,6 +48,22 @@ public class AssumptionModel extends AbstractAdditionalModelAdapter implements C
   @Override
   public void addChangeListener(IChangeListener listener) {
     listeners.add(listener);
+    listenToOptions();
+  }
+
+  /** The tab of a non-raksha appears and disappears with the Graces option. */
+  private void listenToOptions() {
+    IAdditionalModel options = CharacterOptions.model(context);
+    if (optionsListening || options == null) {
+      return;
+    }
+    optionsListening = true;
+    options.addChangeListener(new IChangeListener() {
+      @Override
+      public void changeOccurred() {
+        fireChanged();
+      }
+    });
   }
 
   public void fireChanged() {
