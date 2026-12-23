@@ -88,7 +88,7 @@ public class GraceRegistrar implements TraitRegistrar {
   }
 
   private boolean isFairFolk(ICharacterTemplate template) {
-    return FairFolkCharacterType.ID.equals(template.getTemplateType().getCharacterType().getId());
+    return FairFolkCharacterType.isRaksha(template.getTemplateType());
   }
 
   private int heartFor(String subType) {

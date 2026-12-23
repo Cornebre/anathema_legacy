@@ -26,7 +26,7 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   public WyldCombatModel(WyldCombatTemplate template, ICharacterModelContext context) {
     this.template = template;
     this.context = context;
-    this.fairFolk = FairFolkCharacterType.ID.equals(context.getBasicCharacterContext().getCharacterType().getId());
+    this.fairFolk = FairFolkCharacterType.isRaksha(context.getBasicCharacterContext().getTemplateType());
   }
 
   /** Noble raksha round fractions up, commoners (heroic commoners included) down (Graceful Wicked Masques p. 123). */

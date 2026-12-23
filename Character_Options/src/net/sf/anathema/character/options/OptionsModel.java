@@ -18,10 +18,16 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private boolean majorGraceLocked = DEFAULT_MAJOR_GRACE_LOCKED;
 
   private int firstAttributeDotCost = DEFAULT_FIRST_ATTRIBUTE_DOT_COST;
+  private final boolean raksha;
   private final boolean commonerFairFolk;
 
-  public OptionsModel(boolean commonerFairFolk) {
+  public OptionsModel(boolean raksha, boolean commonerFairFolk) {
+    this.raksha = raksha;
     this.commonerFairFolk = commonerFairFolk;
+  }
+
+  boolean isRaksha() {
+    return raksha;
   }
 
   boolean isCommonerFairFolk() {

@@ -1,0 +1,7 @@
+<essence isEssenceUser="true">
+  <personalPool>
+    <essencePart multiplier="8" />
+  </personalPool>
+  <peripheralPool>
+  </peripheralPool>
+</essence>

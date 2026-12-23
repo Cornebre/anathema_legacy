@@ -38,7 +38,9 @@ public class PersonalInfoEncoder implements IVariableContentEncoder {
     String conceptContent = reportSession.getDescription().getConceptText();
     String conceptLabel = getLabel("Concept");
     //Fair Folk are no Exalts, but have castes all the same
-    if (characterType.isExaltType() || "FairFolk".equals(characterType.getId())) {
+    boolean raksha = "FairFolk".equals(characterType.getId())
+            && !"FaeBlooded".equals(reportSession.getCharacter().getTemplate().getTemplateType().getSubType().getId());
+    if (characterType.isExaltType() || raksha) {
       graphics.drawLabelledContent(conceptLabel, conceptContent, new Position(firstColumnX, firstRowY), entryWidth);
       String casteContent = getCasteString(reportSession.getCharacter().getConcept().getCasteType());
       graphics.drawLabelledContent(getLabel("Caste." + characterType.getId()), casteContent, new Position(secondColumnX, firstRowY), entryWidth);

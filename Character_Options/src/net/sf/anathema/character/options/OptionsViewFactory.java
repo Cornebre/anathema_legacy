@@ -20,7 +20,6 @@ import java.awt.Insets;
 
 public class OptionsViewFactory implements IAdditionalViewFactory {
 
-  private static final String FAIR_FOLK_ID = "FairFolk";
   private static final Dimension SPINNER_SIZE = new Dimension(70, new JSpinner().getPreferredSize().height);
 
   @Override
@@ -44,7 +43,7 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
               }
             }));
     int row = 2;
-    if (FAIR_FOLK_ID.equals(type.getId())) {
+    if (options.isRaksha()) {
       //Fair Folk always have Graces; whether Major Graces follow their Virtue is up to the player.
       addCheckBox(leftColumn, row++, resources.getString("Options.MajorGraceLocked"), options.isMajorGraceLocked(), new BooleanConsumer() {
         @Override

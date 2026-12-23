@@ -44,6 +44,7 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
     templateMap.put(new TemplateType(type), FairFolkCaste.nobleValues());
     templateMap.put(new TemplateType(type, new Identifier("Commoner")), FairFolkCaste.values());
     templateMap.put(new TemplateType(type, new Identifier("HeroicCommoner")), FairFolkCaste.values());
+    templateMap.put(new TemplateType(type, new Identifier(FairFolkCharacterType.FAE_BLOODED)), new ICasteType[0]);
     characterGenerics.getCasteCollectionRegistry().register(type, new CasteCollection(FairFolkCaste.values(), templateMap));
   }
 

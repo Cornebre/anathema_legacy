@@ -193,7 +193,7 @@ public class CharacterConceptAndRulesPresenter implements IContentPresenter {
 
   private boolean initCastePresentation() {
     ICharacterTemplate template = character.getCharacterTemplate();
-    if (template.getCasteCollection().isEmpty()) {
+    if (template.getCasteCollection().getAllCasteTypes(template.getTemplateType()).length == 0) {
       return false;
     }
     String casteLabelResourceKey = template.getPresentationProperties().getCasteLabelResource();

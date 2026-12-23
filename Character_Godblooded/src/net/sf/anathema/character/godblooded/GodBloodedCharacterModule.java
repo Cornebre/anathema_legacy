@@ -1,6 +1,7 @@
 package net.sf.anathema.character.godblooded;
 
 import net.sf.anathema.character.abyssal.AbyssalCharacterType;
+import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
 import net.sf.anathema.character.generic.backgrounds.IBackgroundTemplate;
 import net.sf.anathema.character.generic.framework.ICharacterGenerics;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.IAdditionalModelFactory;
@@ -29,6 +30,8 @@ public class GodBloodedCharacterModule extends CharacterModuleAdapter {
           "GodBlooded"));
   private static final TemplateType demonBloodedType = new TemplateType(new SpiritCharacterType(), new Identifier(
           "DemonBlooded"));
+  private static final TemplateType faeBloodedType = new TemplateType(new FairFolkCharacterType(), new Identifier(
+          FairFolkCharacterType.FAE_BLOODED));
   private static final TemplateType ghostBloodedType = new TemplateType(new GhostCharacterType(), new Identifier(
           "GhostBlooded"));
   private static final TemplateType halfCasteAbyssalType = new TemplateType(new AbyssalCharacterType(), new Identifier(
@@ -44,6 +47,7 @@ public class GodBloodedCharacterModule extends CharacterModuleAdapter {
   public void addCharacterTemplates(ICharacterGenerics characterGenerics) {
     registerParsedTemplate(characterGenerics, "template/GodBlooded2nd.template", "godblooded/");
     registerParsedTemplate(characterGenerics, "template/DemonBlooded2nd.template", "godblooded/");
+    registerParsedTemplate(characterGenerics, "template/FaeBlooded2nd.template", "godblooded/");
     registerParsedTemplate(characterGenerics, "template/GhostBlooded2nd.template", "godblooded/");
     registerParsedTemplate(characterGenerics, "template/HalfCasteAbyssal2nd.template", "godblooded/");
     registerParsedTemplate(characterGenerics, "template/HalfCasteLunar2nd.template", "godblooded/");
@@ -57,6 +61,7 @@ public class GodBloodedCharacterModule extends CharacterModuleAdapter {
     ITemplateType[] templates = new TemplateType[]{
             godBloodedType,
             demonBloodedType,
+            faeBloodedType,
             ghostBloodedType,
             halfCasteAbyssalType,
             halfCasteLunarType,

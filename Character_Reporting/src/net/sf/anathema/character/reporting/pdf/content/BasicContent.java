@@ -29,6 +29,10 @@ public class BasicContent implements SubContent {
     return getCharacterType().equals(type);
   }
 
+  public boolean isOfSubType(String subTypeId) {
+    return character.getTemplate().getTemplateType().getSubType().getId().equals(subTypeId);
+  }
+
   public IAdditionalModel getAdditionalModel(String id) {
     return character.getAdditionalModel(id);
   }

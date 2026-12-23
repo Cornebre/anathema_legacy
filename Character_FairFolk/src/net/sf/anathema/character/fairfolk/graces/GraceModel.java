@@ -57,7 +57,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   public GraceModel(GraceTemplate template, ICharacterModelContext context) {
     this.template = template;
     this.context = context;
-    this.fairFolk = FairFolkCharacterType.ID.equals(context.getBasicCharacterContext().getCharacterType().getId());
+    this.fairFolk = FairFolkCharacterType.isRaksha(context.getBasicCharacterContext().getTemplateType());
     List<IFavorableDefaultTrait> graces = new ArrayList<>();
     for (GraceType type : GraceType.values()) {
       if (type == GraceType.Heart && !fairFolk) {

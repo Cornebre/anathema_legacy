@@ -1,5 +1,6 @@
 package net.sf.anathema.character.fairfolk.assumption;
 
+import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
 import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
@@ -37,7 +38,7 @@ public class AssumptionModel extends AbstractAdditionalModelAdapter implements C
 
   @Override
   public boolean isTabVisible() {
-    return "FairFolk".equals(context.getBasicCharacterContext().getCharacterType().getId())
+    return FairFolkCharacterType.isRaksha(context.getBasicCharacterContext().getTemplateType())
             || CharacterOptions.gracesEnabled(context);
   }
 

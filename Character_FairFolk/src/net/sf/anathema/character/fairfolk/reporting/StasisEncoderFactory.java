@@ -23,6 +23,6 @@ public class StasisEncoderFactory extends AbstractEncoderFactory {
 
   @Override
   public boolean supports(BasicContent content) {
-    return content.isOfType(new FairFolkCharacterType());
+    return content.isOfType(new FairFolkCharacterType()) && !content.isOfSubType(FairFolkCharacterType.FAE_BLOODED);
   }
 }

@@ -8,4 +8,5 @@ dependencies {
   api project(':Character_Sidereal')
   api project(':Character_Spirit')
   api project(':Character_Ghost')
+  api project(':Character_FairFolk')
 }
