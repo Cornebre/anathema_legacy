@@ -1,5 +1,6 @@
 package net.sf.anathema.character.fairfolk.wyld;
 
+import net.sf.anathema.character.fairfolk.grace.GraceLinks;
 import net.sf.anathema.character.fairfolk.FairFolkCharacterType;
 import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
@@ -172,12 +173,15 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   }
 
   @Override
-  public int getDisplayMaximum() {
-    int maximum = 5;
-    for (GraceType grace : GraceType.values()) {
-      maximum = Math.max(maximum, value(grace));
+  public int getDisplayMaximum(GraceType grace) {
+    boolean way = grace == GraceType.Way;
+    int maximum = way ? 10 : 5;
+    for (GraceType linked : GraceLinks.PURCHASABLE) {
+      if ((linked == GraceType.Way) == way) {
+        maximum = Math.max(maximum, value(GraceLinks.linkedTrait(linked)));
+      }
     }
-    return maximum;
+    return Math.max(maximum, value(grace));
   }
 
   @Override

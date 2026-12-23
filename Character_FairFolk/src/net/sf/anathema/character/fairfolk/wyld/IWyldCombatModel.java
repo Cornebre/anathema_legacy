@@ -1,5 +1,6 @@
 package net.sf.anathema.character.fairfolk.wyld;
 
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 
 /** Derived values of shaping combat, read by the PDF sheet. */
@@ -49,8 +50,8 @@ public interface IWyldCombatModel extends IAdditionalModel {
   /** Rating of any of the six Graces (Heart and Way included). */
   int getGraceRating(net.sf.anathema.character.generic.traits.types.GraceType grace);
 
-  /** Number of dots or squares to draw for a Grace: at least 5, more if a Grace is higher. */
-  int getDisplayMaximum();
+  /** Dots to print for a Grace: ten for the Way; for the others five, or the highest of their four Virtue caps. */
+  int getDisplayMaximum(GraceType grace);
 
   /** Join Shaping Battle dice pool: the sum of the feeding (Major) Graces. */
   int getJoinShapingBattle();

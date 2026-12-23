@@ -3,15 +3,18 @@ package net.sf.anathema.character.fairfolk.grace;
 import net.sf.anathema.character.generic.character.ILimitationContext;
 import net.sf.anathema.character.generic.template.ITraitLimitation;
 import net.sf.anathema.character.generic.traits.ITraitType;
+import net.sf.anathema.character.generic.traits.types.GraceType;
 import net.sf.anathema.lib.exception.UnreachableCodeReachedException;
 
 /**
  * Limits a Grace to the current value of the trait it is tied to (or to a fixed value for the Heart).
- * All Graces display the same number of dots: five at least, more when any linked trait goes beyond them.
+ * The Way (tied to Perception) displays ten dots; the other Graces and the Heart display the same number:
+ * five at least, more when any of the four linked Virtues goes beyond them.
  */
 public class TraitBasedLimitation implements ITraitLimitation {
 
   private static final int MINIMUM_DISPLAYED = 5;
+  private static final int MINIMUM_DISPLAYED_WAY = 10;
   private final ITraitType limitingType;
   private final int fixedLimit;
   private final int absoluteLimit;
@@ -34,9 +37,13 @@ public class TraitBasedLimitation implements ITraitLimitation {
 
   @Override
   public int getAbsoluteLimit(ILimitationContext limitationContext) {
-    int displayed = MINIMUM_DISPLAYED;
+    ITraitType way = GraceLinks.linkedTrait(GraceType.Way);
+    boolean isWay = way.equals(limitingType);
+    int displayed = isWay ? MINIMUM_DISPLAYED_WAY : MINIMUM_DISPLAYED;
     for (ITraitType type : allLinkedTypes) {
-      displayed = Math.max(displayed, limitationContext.getTraitCollection().getTrait(type).getCurrentValue());
+      if (way.equals(type) == isWay) {
+        displayed = Math.max(displayed, limitationContext.getTraitCollection().getTrait(type).getCurrentValue());
+      }
     }
     return Math.min(absoluteLimit, displayed);
   }

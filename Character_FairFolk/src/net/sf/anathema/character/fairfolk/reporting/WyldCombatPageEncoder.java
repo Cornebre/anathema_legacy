@@ -386,9 +386,8 @@ public class WyldCombatPageEncoder implements PageEncoder {
 
   /** The six Graces like the Virtues: name, rating as dots (empty up to the maximum), and the channels as squares. */
   private void encodeGraces(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
-    GraceType[] graces = {GraceType.Cup, GraceType.Ring, GraceType.Staff, GraceType.Sword, GraceType.Way, GraceType.Heart};
+    GraceType[] graces = {GraceType.Cup, GraceType.Heart, GraceType.Ring, GraceType.Staff, GraceType.Way, GraceType.Sword};
     PdfTraitEncoder traitEncoder = PdfTraitEncoder.createSmallTraitEncoder();
-    int maximum = model.getDisplayMaximum();
     float cellWidth = bounds.width / 3;
     float padding = cellWidth / 8;
     for (int i = 0; i < graces.length; i++) {
@@ -396,6 +395,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
       float width = cellWidth - padding;
       float y = (i < 3 ? bounds.getMaxY() : bounds.getCenterY()) - (LINE_HEIGHT - 3);
       int rating = model.getGraceRating(graces[i]);
+      int maximum = model.getDisplayMaximum(graces[i]);
       graphics.drawText(text(graces[i].getId()), new Position(x + width / 2, y), PdfContentByte.ALIGN_CENTER);
       y -= traitEncoder.getTraitHeight() - 1;
       traitEncoder.encodeDotsCenteredAndUngrouped(graphics, new Position(x, y), width, rating, maximum);
