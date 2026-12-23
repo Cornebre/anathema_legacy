@@ -25,6 +25,9 @@ public class DefaultMartialArtsRules implements MartialArtsRules {
       ICharm martialArtsCharm,
       MartialArtsCharmConfiguration charmConfiguration,
       boolean isExperienced) {
+    if (MartialArtsUtilities.isShapingStance(martialArtsCharm)) {
+      return true;
+    }
     int comparedLevel = MartialArtsUtilities.getLevel(martialArtsCharm).compareTo(level);
     if (comparedLevel <= 0) {
       return true;

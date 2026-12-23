@@ -23,6 +23,6 @@ public class MartialArtsCharmTree extends CharmTree {
       String format = MessageFormat.format("The charm {0} is not a Martial Arts charm.\nTry naming Martial Arts as the first prerequisite trait.", charm.getId());
       throw new IllegalStateException(format);
     }
-    return level.compareTo(standardLevel) <= 1;
+    return MartialArtsUtilities.isShapingStance(charm) || level.compareTo(standardLevel) <= 1;
   }
 }

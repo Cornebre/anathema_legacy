@@ -13,8 +13,15 @@ public class MartialArtsUtilities {
 
   public static final Identifier MARTIAL_ARTS = new Identifier(AbilityType.MartialArts.name());
 
+  private static final Identifier SHAPING_STANCE = new Identifier("ShapingStance");
+
   public static boolean isMartialArtsCharm(ICharm charm) {
     return charm.hasAttribute(MARTIAL_ARTS);
+  }
+
+  /** Fair Folk shaping stances are gated by Graces, not by martial arts level. */
+  public static boolean isShapingStance(ICharm charm) {
+    return charm.hasAttribute(SHAPING_STANCE);
   }
 
   public static boolean isFormCharm(ICharm charm) {
