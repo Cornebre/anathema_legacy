@@ -140,7 +140,7 @@ class WyldArsenalTables {
       rows[i] = new GraceRow(ShapingGrace.values()[i]);
     }
     IStatsGroup<GraceRow>[] groups = new IStatsGroup[]{
-            new Group<GraceRow>(resources, "Grace", 1, 1.6f) {
+            new Group<GraceRow>(resources, "Grace", 1, 1.3f) {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 table.addCell(textCell(font, resources.getString(row.grace.name())));
@@ -171,10 +171,16 @@ class WyldArsenalTables {
                 table.addCell(textCell(font, grace == null ? " " : resources.getString("FairFolk.Wyld.Short." + grace.name())));
               }
             },
-            new Group<IWeaponStats>(resources, "Weapon", 1, 4.6f) {
+            new Group<IWeaponStats>(resources, "Weapon", 1, 4.0f) {
               @Override
               public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
                 table.addCell(textCell(font, weapon == null ? " " : weaponName(resources, weapon)));
+              }
+            },
+            new Group<IWeaponStats>(resources, "Speed", 1, 0.7f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
+                table.addCell(weapon == null || graceOf(weapon) == null ? emptyFinal(font) : finalCell(font, String.valueOf(weapon.getSpeed())));
               }
             },
             new Group<IWeaponStats>(resources, "Accuracy", 2, 0.8f, 1f) {
@@ -242,7 +248,7 @@ class WyldArsenalTables {
     }
     rows[graces.length] = new GraceRow(null);
     IStatsGroup<GraceRow>[] groups = new IStatsGroup[]{
-            new Group<GraceRow>(resources, "Grace", 1, 1.2f) {
+            new Group<GraceRow>(resources, "Grace", 1, 0.72f) {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 table.addCell(textCell(font, resources.getString(row.getName().getId())));
@@ -252,7 +258,7 @@ class WyldArsenalTables {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 if (row.grace == null) {
-                  table.addCell(emptyFinal(font));
+                  table.addCell(finalCell(font, null));
                 } else {
                   int base = model.getShapingSoak(row.grace);
                   table.addCell(finalCell(font, base + " / " + (base + armourSoak)));

@@ -178,7 +178,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     int rows = ShapingGrace.values().length;
     float width = bounds.width;
     float gap = width * 0.015f;
-    float summaryWidth = width * 0.14f;
+    float summaryWidth = width * 0.115f;
     float tableWidth = (width - summaryWidth - 2 * gap) / 2;
     float height = bounds.height - LINE_HEIGHT;
     try {
@@ -239,7 +239,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
     table.setWidthPercentage(100);
     table.addCell(new TableCell(createEventList(graphics), Rectangle.BOX));
     table.addCell(new TableCell(new Phrase(" ", graphics.createTextFont()), Rectangle.NO_BORDER));
-    table.addCell(new TableCell(createCommonActions(graphics, model), Rectangle.BOX));
+    TableCell commonActions = new TableCell(createCommonActions(graphics, model), Rectangle.BOX);
+    commonActions.setPaddingLeft(5);
+    table.addCell(commonActions);
     graphics.createSimpleColumn(tableBounds).withElement(table).encode();
   }
 
@@ -366,7 +368,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     int mobility = best == null || best.getMobilityPenalty() == null ? 0 : best.getMobilityPenalty();
     float width = bounds.width;
     float gap = width * 0.03f;
-    float left = width * 0.40f;
+    float left = width * 0.31f;
     float height = bounds.height - LINE_HEIGHT;
     try {
       WyldArsenalTables.panoplySummary(resources, model, soak, mobility, getBestWeaponDefence()).encodeTable(graphics, currentSession,
