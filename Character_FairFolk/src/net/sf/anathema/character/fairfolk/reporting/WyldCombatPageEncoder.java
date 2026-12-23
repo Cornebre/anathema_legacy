@@ -43,7 +43,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 10;
-  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 2 + 5 + (8f + 1f) * 10 + 16;
+  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 2 + 5 + 9.5f * 10 + 25;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -216,7 +216,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
           {"Aim", "3", "-1"}, {"Guard", "3", "None"}, {"Miscellaneous", "5", "Varies"}, {"Inactive", "5", "Special"}};
   private static final String[] ATTACK_EVENTS = {"DeclareAttack", "DeclareDefence", "AttackRoll", "AttackReroll", "SubtractPenalties", "DefenceReroll",
           "CalculateRawDamage", "ApplySoak", "RollDamage", "ApplyDamage"};
-  private static final float SMALL_LINE = 8f;
+  private static final float EVENT_STEP = 9.5f;
+  private static final float ACTION_STEP = 7.5f;
+  private static final float BOTTOM_GAP = 4;
 
   /** Like the combat box of the main sheet: Join Shaping Battle, the order of shaping attack events and the common shaping actions (with those of one Grace). */
   private void encodeCombat(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
@@ -228,18 +230,18 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.createBox(valueBox).outlineTotalType();
     put(graphics, String.valueOf(model.getJoinShapingBattle()), valueBox.getCenterX(), y, PdfContentByte.ALIGN_CENTER);
     float boxTop = y - 5;
-    float boxHeight = boxTop - bounds.y;
+    float boxHeight = boxTop - bounds.y - BOTTOM_GAP;
     float gap = 6;
     float leftWidth = width * 0.34f;
-    box(graphics, bounds.x, bounds.y, leftWidth, boxHeight);
-    box(graphics, bounds.x + leftWidth + gap, bounds.y, width - leftWidth - gap, boxHeight);
+    box(graphics, bounds.x, bounds.y + BOTTOM_GAP, leftWidth, boxHeight);
+    box(graphics, bounds.x + leftWidth + gap, bounds.y + BOTTOM_GAP, width - leftWidth - gap, boxHeight);
     // order of shaping attack events
     float x = bounds.x + 4;
     float ty = boxTop - LINE_HEIGHT + 2;
     put(graphics, text("FairFolk.Wyld.OrderOfEvents"), x, ty, PdfContentByte.ALIGN_LEFT);
     int number = 1;
     for (String event : ATTACK_EVENTS) {
-      ty -= SMALL_LINE + 1f;
+      ty -= EVENT_STEP;
       graphics.drawComment(number++ + ". " + text("FairFolk.Wyld.Event." + event), new Position(x, ty), PdfContentByte.ALIGN_LEFT);
     }
     // common shaping actions
@@ -248,7 +250,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float rightX = cx + cw * 0.46f;
     ty = boxTop - LINE_HEIGHT + 2;
     put(graphics, text("FairFolk.Wyld.CommonActions"), cx, ty, PdfContentByte.ALIGN_LEFT);
-    ty -= SMALL_LINE + 2;
+    ty -= ACTION_STEP + 2;
     float headerY = ty;
     graphics.drawComment(text("FairFolk.Wyld.Action"), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
     graphics.drawComment(text("FairFolk.Wyld.Speed"), new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
@@ -257,7 +259,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.drawComment(text("FairFolk.Wyld.Grace"), new Position(rightX + cw * 0.30f, ty), PdfContentByte.ALIGN_LEFT);
     graphics.drawComment(text("FairFolk.Wyld.Dice"), new Position(rightX + cw * 0.42f, ty), PdfContentByte.ALIGN_LEFT);
     for (String[] action : COMMON_ACTIONS) {
-      ty -= SMALL_LINE + 1f;
+      ty -= ACTION_STEP;
       graphics.drawComment(text("FairFolk.Wyld.Action." + action[0]), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
       graphics.drawComment(action[1], new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
       graphics.drawComment(action[2], new Position(cx + cw * 0.36f, ty), PdfContentByte.ALIGN_LEFT);
@@ -266,15 +268,15 @@ public class WyldCombatPageEncoder implements PageEncoder {
     for (ShapingGrace grace : ShapingGrace.values()) {
       int pool = model.getEntanglementPool(grace);
       if (pool >= 0) {
-        ty -= SMALL_LINE + 1f;
+        ty -= ACTION_STEP;
         graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Entanglement", grace.name(), model.hasGrace(grace) ? "(" + pool + ")" : "-");
       }
     }
-    ty -= SMALL_LINE + 1f;
+    ty -= ACTION_STEP;
     graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Survey", "Ring", "(" + model.getSurveyPool() + ")");
-    ty -= SMALL_LINE + 1f;
+    ty -= ACTION_STEP;
     graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
-    ty -= SMALL_LINE + 1f;
+    ty -= ACTION_STEP;
     graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
   }
 
