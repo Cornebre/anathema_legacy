@@ -434,7 +434,7 @@
       <charmReference id="FairFolk.MaddeningSummons" />
     </prerequisite>
     <cost>
-      <essence cost="-" />
+      <essence cost="3m" />
     </cost>
     <duration duration="Permanent" />
     <charmtype type="Permanent" />
@@ -639,6 +639,7 @@
     <charmAttribute attribute="Mutation" visualize="true" />
     <charmAttribute attribute="Shaped-Only" visualize="true" />
     <charmAttribute attribute="Stackable" visualize="true" />
+    <repurchases limitingTrait="Essence" />
     <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>

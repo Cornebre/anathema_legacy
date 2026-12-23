@@ -7,7 +7,7 @@
       <essence value="2" />
     </prerequisite>
     <cost>
-      <essence cost="-" />
+      <essence cost="1g" />
     </cost>
     <duration duration="Permanent" />
     <charmtype type="Permanent" />
@@ -22,8 +22,10 @@
     <cost>
       <essence cost="10m, 1g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <subeffects bpCost="7">
       <subeffect name="Air" />
       <subeffect name="Earth" />
@@ -45,8 +47,10 @@
     <cost>
       <essence cost="10m, 1g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <repurchases limit="10" />
     <charmAttribute attribute="AssumptionBase" />
     <charmAttribute attribute="Assumption" visualize="true" />
@@ -63,8 +67,10 @@
     <cost>
       <essence cost="10m, 1g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="AssumptionBase" />
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Glamour" visualize="true" />
@@ -80,8 +86,10 @@
     <cost>
       <essence cost="10m, 1g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <repurchases limit="10" />
     <charmAttribute attribute="AssumptionBase" />
     <charmAttribute attribute="Assumption" visualize="true" />
@@ -99,8 +107,10 @@
     <cost>
       <essence cost="10m, 1g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Glamour" visualize="true" />
     <charmAttribute attribute="Mutation" visualize="true" />
@@ -117,8 +127,10 @@
     <cost>
       <essence cost="10m, 2g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Glamour" visualize="true" />
     <charmAttribute attribute="Mutation" visualize="true" />
@@ -134,8 +146,10 @@
     <cost>
       <essence cost="10m, 1wp, 4g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Glamour" visualize="true" />
     <charmAttribute attribute="Mutation" visualize="true" />
@@ -151,8 +165,10 @@
     <cost>
       <essence cost="15m, 1wp, 6g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Shaped-Only" visualize="true" />
     <source source="GracefulWickedMasques" />
@@ -166,8 +182,10 @@
     <cost>
       <essence cost="15m, 1wp, 6g" />
     </cost>
-    <duration duration="Indefinite" />
-    <charmtype type="Reflexive" />
+    <duration duration="IndefiniteOrPermanent" />
+    <charmtype type="Reflexive">
+      <special orPermanent="true" />
+    </charmtype>
     <charmAttribute attribute="Assumption" visualize="true" />
     <charmAttribute attribute="Glamour" visualize="true" />
     <charmAttribute attribute="Mutation" visualize="true" />
@@ -249,7 +267,7 @@
       <charmReference id="FairFolk.SovereignElementShape" />
     </prerequisite>
     <cost>
-      <essence cost="-" />
+      <essence cost="2m" />
     </cost>
     <duration duration="Permanent" />
     <charmtype type="Permanent" />

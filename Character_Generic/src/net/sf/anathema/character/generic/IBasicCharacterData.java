@@ -13,4 +13,7 @@ public interface IBasicCharacterData {
   ITemplateType getTemplateType();
 
   boolean isExperienced();
+
+  int getTotalExperiencePoints();
+
 }

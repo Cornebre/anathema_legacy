@@ -11,23 +11,26 @@ public class GracePersister implements IAdditionalPersister {
   private static final String TAG_GRACES = "graces";
   private static final String TAG_GRACE = "grace";
   private static final String ATTRIB_ID = "id";
+  private static final String ATTRIB_CASTE_ABILITIES = "casteAbilities";
   private static final String ATTRIB_MAJOR = "major";
   private static final String ATTRIB_FEEDING_BASE = "creationFeeding";
   private static final String ATTRIB_FEEDING_OPENED = "openedFeeding";
-  private static final String ATTRIB_FEEDING_XP = "feedingXp";
   private static final String ATTRIB_CREATION = "creationValue";
   private static final String ATTRIB_EXPERIENCED = "experiencedValue";
 
   @Override
   public void save(Element parent, IAdditionalModel model) {
     Element graces = parent.addElement(TAG_GRACES);
+    String casteAbilities = ((IGraceModel) model).getStoredCasteAbilities();
+    if (casteAbilities != null) {
+      graces.addAttribute(ATTRIB_CASTE_ABILITIES, casteAbilities);
+    }
     for (IFavorableDefaultTrait grace : ((IGraceModel) model).getAllGraces()) {
       Element element = graces.addElement(TAG_GRACE);
       element.addAttribute(ATTRIB_ID, grace.getType().getId());
       element.addAttribute(ATTRIB_MAJOR, String.valueOf(grace.getFavorization().isFavored()));
       element.addAttribute(ATTRIB_FEEDING_BASE, String.valueOf(((IGraceModel) model).isCreationFeedingGrace(grace.getType())));
       element.addAttribute(ATTRIB_FEEDING_OPENED, String.valueOf(((IGraceModel) model).isOpenedFeedingGrace(grace.getType())));
-      element.addAttribute(ATTRIB_FEEDING_XP, String.valueOf(((IGraceModel) model).getFeedingExperienceCost(grace.getType())));
       element.addAttribute(ATTRIB_CREATION, String.valueOf(grace.getCreationValue()));
       element.addAttribute(ATTRIB_EXPERIENCED, String.valueOf(grace.getExperiencedValue()));
     }
@@ -40,6 +43,7 @@ public class GracePersister implements IAdditionalPersister {
       return;
     }
     IGraceModel graceModel = (IGraceModel) model;
+    String casteAbilities = graces.attributeValue(ATTRIB_CASTE_ABILITIES);
     for (Object object : graces.elements(TAG_GRACE)) {
       Element element = (Element) object;
       String id = element.attributeValue(ATTRIB_ID);
@@ -48,11 +52,13 @@ public class GracePersister implements IAdditionalPersister {
           grace.getFavorization().setFavored(Boolean.parseBoolean(element.attributeValue(ATTRIB_MAJOR)));
           grace.setCreationValue(Integer.parseInt(element.attributeValue(ATTRIB_CREATION)));
           grace.setExperiencedValue(Integer.parseInt(element.attributeValue(ATTRIB_EXPERIENCED)));
-          String xp = element.attributeValue(ATTRIB_FEEDING_XP);
           graceModel.restoreFeeding(grace.getType(), Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_BASE)),
-                  Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_OPENED)), xp == null ? 0 : Integer.parseInt(xp));
+                  Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_OPENED)));
         }
       }
+    }
+    if (casteAbilities != null) {
+      graceModel.restoreCasteAbilities(casteAbilities);
     }
   }
 }

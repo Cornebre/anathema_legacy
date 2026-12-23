@@ -9,6 +9,7 @@ public interface ICharmXMLConstants {
   String ATTRIB_DEFENSE = "defense";
   String ATTRIB_PRIMARY_STEP = "primaryStep";
   String ATTRIB_SECONDARY_STEP = "secondaryStep";
+  String ATTRIB_OR_PERMANENT = "orPermanent";
   String ATTRIB_PERMANENT = "permanent";
 
   String ATTRIB_ALL_ABILITIES = "allAbilities";

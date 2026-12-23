@@ -7,10 +7,12 @@
       <essence value="1" />
     </prerequisite>
     <cost>
-      <essence cost="4m" />
+      <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
-    <charmtype type="Reflexive" />
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
     <charmAttribute attribute="ExcellencyHeart" />
     <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
@@ -24,10 +26,12 @@
       <essence value="1" />
     </prerequisite>
     <cost>
-      <essence cost="2m per point" />
+      <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
-    <charmtype type="Reflexive" />
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" secondaryStep="2" />
+    </charmtype>
     <charmAttribute attribute="ExcellencyHeart" />
     <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />
@@ -43,8 +47,10 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
-    <charmtype type="Reflexive" />
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" secondaryStep="6" />
+    </charmtype>
     <charmAttribute attribute="ExcellencyHeart" />
     <charmAttribute attribute="SheetGeneric" />
     <charmAttribute attribute="Combo-OK" visualize="true" />

@@ -7,4 +7,7 @@ public interface IReflexiveSpecialsModel extends ITypeSpecialsModel {
   Integer getSecondaryStep();
 
   boolean isSplitEnabled();
+
+  /** The charm may also be learned as a permanent one ("Reflexive or Permanent"). */
+  boolean isOrPermanent();
 }

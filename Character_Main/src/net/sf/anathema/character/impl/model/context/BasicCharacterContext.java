@@ -30,6 +30,11 @@ public class BasicCharacterContext implements IBasicCharacterData {
   }
 
   @Override
+  public int getTotalExperiencePoints() {
+    return character.getTotalExperiencePoints();
+  }
+
+  @Override
   public ITemplateType getTemplateType() {
     return character.getTemplate().getTemplateType();
   }

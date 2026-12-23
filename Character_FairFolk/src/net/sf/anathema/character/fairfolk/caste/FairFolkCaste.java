@@ -47,6 +47,23 @@ public enum FairFolkCaste implements ICasteType {
     return name();
   }
 
+  /** The commoner caste of the ascendant Grace, or null for commoner castes. */
+  public FairFolkCaste ascendantCommoner() {
+    return commonerOf(ascendant);
+  }
+
+  /** The commoner caste of the shadowed Grace, or null for commoner castes. */
+  public FairFolkCaste shadowedCommoner() {
+    return commonerOf(shadowed);
+  }
+
+  private static FairFolkCaste commonerOf(String grace) {
+    if (grace == null) {
+      return null;
+    }
+    return "Way".equals(grace) ? Guide : valueOf(grace);
+  }
+
   public boolean isNoble() {
     return ascendant != null;
   }

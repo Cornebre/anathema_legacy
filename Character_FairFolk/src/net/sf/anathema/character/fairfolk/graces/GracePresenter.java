@@ -77,6 +77,9 @@ public class GracePresenter implements Presenter {
       });
       feedingBoxes.put(type, box);
     }
+    if (model.offersCasteAbilityChoice()) {
+      casteAbilityPanel = view.addCasteAbilityPanel(resources.getString("FairFolk.Graces.CasteAbilities"));
+    }
     if (model.offersInversion()) {
       view.addInversionButton(resources.getString("FairFolk.Graces.Inversion"), new Runnable() {
         @Override
@@ -105,7 +108,49 @@ public class GracePresenter implements Presenter {
     updateButtons();
   }
 
+  private javax.swing.JPanel casteAbilityPanel;
+  private java.util.List<? extends net.sf.anathema.character.generic.traits.ITraitType> shownAbilities = new java.util.ArrayList<>();
+  private final java.util.Map<net.sf.anathema.character.generic.traits.ITraitType, javax.swing.JCheckBox> abilityBoxes = new java.util.LinkedHashMap<>();
+
+  private void updateCasteAbilities() {
+    if (casteAbilityPanel == null) {
+      return;
+    }
+    final java.util.List<? extends net.sf.anathema.character.generic.traits.ITraitType> candidates = model.getCasteAbilityCandidates();
+    casteAbilityPanel.setVisible(!candidates.isEmpty());
+    if (!candidates.equals(shownAbilities)) {
+      casteAbilityPanel.removeAll();
+      abilityBoxes.clear();
+      for (final net.sf.anathema.character.generic.traits.ITraitType ability : candidates) {
+        final javax.swing.JCheckBox box = new javax.swing.JCheckBox(resources.getString(ability.getId()));
+        box.addActionListener(new java.awt.event.ActionListener() {
+          @Override
+          public void actionPerformed(java.awt.event.ActionEvent e) {
+            if (!updatingFeeding) {
+              model.setCasteAbilityChosen(ability, box.isSelected());
+              updateButtons();
+            }
+          }
+        });
+        abilityBoxes.put(ability, box);
+        casteAbilityPanel.add(box);
+      }
+      shownAbilities = candidates;
+      casteAbilityPanel.revalidate();
+      casteAbilityPanel.repaint();
+    }
+    boolean experienced = context.getBasicCharacterContext().isExperienced();
+    updatingFeeding = true;
+    for (java.util.Map.Entry<net.sf.anathema.character.generic.traits.ITraitType, javax.swing.JCheckBox> entry : abilityBoxes.entrySet()) {
+      boolean chosen = model.isCasteAbilityChosen(entry.getKey());
+      entry.getValue().setSelected(chosen);
+      entry.getValue().setEnabled(!experienced && model.canChooseCasteAbility(entry.getKey()));
+    }
+    updatingFeeding = false;
+  }
+
   private void updateButtons() {
+    updateCasteAbilities();
     if (model.offersInversion()) {
       view.setInversionEnabled(model.canInvert());
     }

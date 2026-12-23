@@ -9,7 +9,7 @@
     <cost>
       <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -28,7 +28,7 @@
     <cost>
       <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -47,7 +47,7 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
@@ -66,7 +66,7 @@
     <cost>
       <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -85,7 +85,7 @@
     <cost>
       <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -104,7 +104,7 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
@@ -123,7 +123,7 @@
     <cost>
       <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -142,7 +142,7 @@
     <cost>
       <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -161,7 +161,7 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
@@ -180,7 +180,7 @@
     <cost>
       <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -199,7 +199,7 @@
     <cost>
       <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -218,7 +218,7 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>
@@ -237,7 +237,7 @@
     <cost>
       <essence cost="1m per die" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -256,7 +256,7 @@
     <cost>
       <essence cost="2m per success or soak dot" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="1" secondaryStep="2" />
     </charmtype>
@@ -275,7 +275,7 @@
     <cost>
       <essence cost="4m" />
     </cost>
-    <duration duration="OneShapingAction" />
+    <duration duration="Instant" />
     <charmtype type="Reflexive">
       <special primaryStep="4" secondaryStep="6" />
     </charmtype>

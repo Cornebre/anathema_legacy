@@ -6,10 +6,16 @@ public class ReflexiveSpecialsModel implements IReflexiveSpecialsModel {
 
   private final Integer primaryStep;
   private final Integer secondaryStep;
+  private final boolean orPermanent;
 
   public ReflexiveSpecialsModel(Integer primaryStep, Integer secondaryStep) {
+    this(primaryStep, secondaryStep, false);
+  }
+
+  public ReflexiveSpecialsModel(Integer primaryStep, Integer secondaryStep, boolean orPermanent) {
     this.primaryStep = primaryStep;
     this.secondaryStep = secondaryStep;
+    this.orPermanent = orPermanent;
   }
 
   @Override
@@ -25,5 +31,10 @@ public class ReflexiveSpecialsModel implements IReflexiveSpecialsModel {
   @Override
   public boolean isSplitEnabled() {
     return secondaryStep != null;
+  }
+
+  @Override
+  public boolean isOrPermanent() {
+    return orPermanent;
   }
 }

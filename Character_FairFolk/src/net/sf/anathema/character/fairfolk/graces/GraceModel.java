@@ -39,11 +39,13 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   private final ICharacterModelContext context;
   private final GraceTemplate template;
   private final IFavorableDefaultTrait[] allGraces;
-  private static final int SECOND_FEEDING_GRACE_XP = 20;
+  private static final int HEART_FOUR_XP = 20;
+  private static final int HEART_FOUR_MINIMUM_EXPERIENCE = 200;
   private final java.util.Set<GraceType> creationFeeding = java.util.EnumSet.noneOf(GraceType.class);
-  private final java.util.Map<GraceType, Integer> openedFeeding = new java.util.EnumMap<>(GraceType.class);
+  private final java.util.Set<GraceType> openedFeeding = java.util.EnumSet.noneOf(GraceType.class);
 
   private final boolean fairFolk;
+  private final CasteAbilityChoice casteAbilities;
   private boolean optionsListening = false;
   private final List<IChangeListener> visibilityListeners = new ArrayList<>();
 
@@ -59,6 +61,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       graces.add((IFavorableDefaultTrait) context.getTraitCollection().getTrait(type));
     }
     this.allGraces = graces.toArray(new IFavorableDefaultTrait[graces.size()]);
+    this.casteAbilities = new CasteAbilityChoice(context);
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
     boolean noble = fairFolk && !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
     if (fairFolk) {
@@ -81,6 +84,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         @Override
         public void valueChanged(int newValue) {
           synchroniseLater();
+          notifyFeedingChange(); //the Heart's experience cost changes with it
         }
       });
     }
@@ -266,12 +270,12 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public boolean isFeedingGrace(ITraitType grace) {
-    return isCreationFeedingGrace(grace) || openedFeeding.containsKey(grace);
+    return isCreationFeedingGrace(grace) || openedFeeding.contains(grace);
   }
 
   @Override
   public boolean isOpenedFeedingGrace(ITraitType grace) {
-    return openedFeeding.containsKey(grace);
+    return openedFeeding.contains(grace);
   }
 
   @Override
@@ -280,19 +284,13 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   }
 
   @Override
-  public int getFeedingExperienceCost(ITraitType grace) {
-    Integer cost = openedFeeding.get(grace);
-    return cost == null ? 0 : cost;
-  }
-
-  @Override
-  public void restoreFeeding(ITraitType grace, boolean creation, boolean opened, int experienceCost) {
+  public void restoreFeeding(ITraitType grace, boolean creation, boolean opened) {
     GraceType type = (GraceType) grace;
     if (creation) {
       creationFeeding.add(type);
     }
     if (opened) {
-      openedFeeding.put(type, experienceCost);
+      openedFeeding.add(type);
     }
   }
 
@@ -309,7 +307,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public void setFeedingGrace(ITraitType grace, boolean feeding) {
     GraceType type = (GraceType) grace;
-    if (feeding == openedFeeding.containsKey(type)) {
+    if (feeding == openedFeeding.contains(type)) {
       return;
     }
     if (!feeding) {
@@ -320,9 +318,9 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     if (!canAddFeedingGrace(grace)) {
       return;
     }
-    // a commoner's second feeding Grace is also Major, and it costs experience
+    // a commoner's second feeding Grace is also Major (its experience cost is entered by hand in the experience list)
     boolean secondForCommoner = fairFolk && !isNoble() && creationFeeding.size() + openedFeeding.size() == 1;
-    openedFeeding.put(type, secondForCommoner ? SECOND_FEEDING_GRACE_XP : 0);
+    openedFeeding.add(type);
     if (secondForCommoner && !isMajorGrace(type)) {
       final IFavorableDefaultTrait trait = getGrace(type);
       MajorGraceChecker.forced(new Runnable() {
@@ -375,6 +373,41 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
         listener.changeOccurred();
       }
     }
+  }
+
+  @Override
+  public boolean offersCasteAbilityChoice() {
+    return fairFolk;
+  }
+
+  @Override
+  public List<? extends ITraitType> getCasteAbilityCandidates() {
+    return casteAbilities.candidates();
+  }
+
+  @Override
+  public boolean isCasteAbilityChosen(ITraitType ability) {
+    return casteAbilities.isChosen(ability);
+  }
+
+  @Override
+  public boolean canChooseCasteAbility(ITraitType ability) {
+    return casteAbilities.canChoose(ability);
+  }
+
+  @Override
+  public void setCasteAbilityChosen(ITraitType ability, boolean chosen) {
+    casteAbilities.setChosen(ability, chosen);
+  }
+
+  @Override
+  public String getStoredCasteAbilities() {
+    return casteAbilities.serialise();
+  }
+
+  @Override
+  public void restoreCasteAbilities(String abilities) {
+    casteAbilities.restore(abilities);
   }
 
   @Override
@@ -533,6 +566,20 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     return ids;
   }
 
+  @Override
+  public int getHeartCap() {
+    IFavorableDefaultTrait heart = getGrace(GraceType.Heart);
+    int cap = heart.getMinimalValue();
+    if (!context.getBasicCharacterContext().isExperienced()) {
+      return cap;
+    }
+    cap = Math.max(cap, 3); //raised freely in play up to 3
+    if (context.getBasicCharacterContext().getTotalExperiencePoints() >= HEART_FOUR_MINIMUM_EXPERIENCE) {
+      cap = Math.max(cap, 4);
+    }
+    return cap;
+  }
+
   /** Noble by template, or a commoner whose Heart has been raised to 3 or more. */
   private boolean isNoble() {
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
@@ -602,8 +649,13 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
             cost += Math.max(rating, 1) * multiplier;
           }
         }
-        for (GraceType type : openedFeeding.keySet()) {
-          cost += openedFeeding.get(type);
+        if (fairFolk) {
+          IFavorableDefaultTrait heart = getGrace(GraceType.Heart);
+          for (int rating = heart.getCreationValue(); rating < heart.getCurrentValue(); rating++) {
+            if (rating + 1 == 4) {
+              cost += HEART_FOUR_XP;
+            }
+          }
         }
         return cost;
       }

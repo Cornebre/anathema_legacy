@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Ring. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.ShudderingWyldInference" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencyRing" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="1m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WaypointKnife" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ShudderingWyldInference" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Simple" />
+    <dreaming cost="3m" type="Supplemental" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MindsGripRigor" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ShudderingWyldInference" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m, 1wp" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.CreatorsFugue" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencyRing" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m per extra attack" type="Extra Action" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ImpingingWebOfDream" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.CreatorsFugue" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="4" />
+    </charmtype>
+    <dreaming cost="4m, 1wp" type="Extra Action" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.CripplingDestinyBurden" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencyRing" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="3m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WyldCurdlingAttack" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g, 1ahl" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="2m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EndlessYawningVoid" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WyldCurdlingAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m, 2g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="1m per 2 dice" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.LuminousExhalation" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WyldCurdlingAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="2m per attack" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TheseDreamsAreClay" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.LuminousExhalation" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="5m" type="Reflexive" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TwistingSerpentShape" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WyldCurdlingAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="4m" type="Simple (Speed 4)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GapingWoundLens" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.WyldCurdlingAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PoundingDreamHarmony" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.WyldCurdlingAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="8m, 1wp" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <dreaming cost="1m per soak reduction" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SorrowfulFirmamentResonance" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.WaypointKnife" />
+      <charmReference id="FairFolk.PoundingDreamHarmony" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-Basic" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PeerlessWaysOfTheRing" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="1m" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RejectionOfPurpose" exalt="FairFolk" group="RingCombat">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.PeerlessWaysOfTheRing" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m, 1wp" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.KnifeHandDream" exalt="FairFolk" group="RingBodyStrengthening">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.OpalescentGossamerRaiment" exalt="FairFolk" group="RingBodyStrengthening">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+      <charmReference id="FairFolk.KnifeHandDream" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BladeTurningSkin" exalt="FairFolk" group="RingBodyStrengthening">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.OpalescentGossamerRaiment" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.InviolablePresence" exalt="FairFolk" group="RingBodyStrengthening">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.BladeTurningSkin" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.OxBodyTechnique" exalt="FairFolk" group="RingBodyStrengthening">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <repurchases limitingTrait="Ring" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.OrdinaryObjectConjuration" exalt="FairFolk" group="RingCreationCrafting">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="4" turntype="DramaticAction" />
+    </charmtype>
+    <charmAttribute attribute="Combo-Basic" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.LimitlessWealthConjurationTechnique" exalt="FairFolk" group="RingCreationCrafting">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.OrdinaryObjectConjuration" />
+    </prerequisite>
+    <cost>
+      <essence cost="2g" />
+    </cost>
+    <duration duration="OneStory" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Illusion" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HatefulCoinCurse" exalt="FairFolk" group="RingCreationCrafting">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.OrdinaryObjectConjuration" />
+    </prerequisite>
+    <cost>
+      <essence cost="3g" />
+    </cost>
+    <duration duration="OneStory" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WorkersGift" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limitingTrait="Ring" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.StyleImprovingSpirit" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WorkersGift" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EssenceForgingArt" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 0g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GossamerForgingArt" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.EssenceForgingArt" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1+g" />
+    </cost>
+    <duration duration="OneSeason" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.CraftersArsenal" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="1" />
+      <charmReference id="FairFolk.GossamerForgingArt" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1+g" />
+    </cost>
+    <duration duration="OneSeason" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ArmorWhichIsNot" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.GossamerForgingArt" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1+g" />
+    </cost>
+    <duration duration="OneSeason" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnrealShipwrightsMethod" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.GossamerForgingArt" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1+g" />
+    </cost>
+    <duration duration="OneSeason" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PrincipleOfWorlds" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.EssenceForgingArt" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 0g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TranslucentDreamSheathingTechnology" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.GossamerForgingArt" />
+      <charmReference id="FairFolk.UnrealShipwrightsMethod" />
+      <charmReference id="FairFolk.PrincipleOfWorlds" />
+    </prerequisite>
+    <cost>
+      <essence cost="+3m, +1g per difficulty point" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BurdenGhostGlamour" exalt="FairFolk" group="RingWyldCrafting">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.TranslucentDreamSheathingTechnology" />
+      <charmReference id="FairFolk.ShapeForgedServant" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1wp, 0g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

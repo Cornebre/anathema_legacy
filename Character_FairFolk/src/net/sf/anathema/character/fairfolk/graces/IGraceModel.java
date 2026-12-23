@@ -25,7 +25,7 @@ public interface IGraceModel extends IAdditionalModel {
 
   boolean canAddFeedingGrace(ITraitType grace);
 
-  /** Opens or closes a Grace opened in play. A commoner's second feeding Grace is also Major and costs 20 experience points. */
+  /** Opens or closes a Grace opened in play. */
   void setFeedingGrace(ITraitType grace, boolean feeding);
 
   /** Feeding Graces opened after creation: the stored state for the persister. */
@@ -33,14 +33,31 @@ public interface IGraceModel extends IAdditionalModel {
 
   boolean isCreationFeedingStored(ITraitType grace);
 
-  int getFeedingExperienceCost(ITraitType grace);
-
-  void restoreFeeding(ITraitType grace, boolean creationFeeding, boolean opened, int experienceCost);
+  void restoreFeeding(ITraitType grace, boolean creationFeeding, boolean opened);
 
   void setMajorGrace(ITraitType grace, boolean major);
 
   /** A Fair Folk whose Heart rose can take a further Major Grace while playing. */
   boolean canAddMajorInPlay(ITraitType grace);
+
+  /** The highest Heart the character can have now: Heart 4 needs 200+ experience. */
+  int getHeartCap();
+
+  /** A noble chooses five Caste Abilities out of the ten of his two castes. */
+  boolean offersCasteAbilityChoice();
+
+  java.util.List<? extends ITraitType> getCasteAbilityCandidates();
+
+  boolean isCasteAbilityChosen(ITraitType ability);
+
+  boolean canChooseCasteAbility(ITraitType ability);
+
+  void setCasteAbilityChosen(ITraitType ability, boolean chosen);
+
+  /** The stored choice, null while the ascendant caste's Abilities are used. */
+  String getStoredCasteAbilities();
+
+  void restoreCasteAbilities(String abilities);
 
   /** Only noble Fair Folk can invert their nature. */
   boolean offersInversion();

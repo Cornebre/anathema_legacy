@@ -111,7 +111,12 @@ public abstract class AbstractCharmTypeStringBuilder implements ICharmTypeString
 
         @Override
         public void visitReflexive(CharmType visitedType) {
-          builder.append(buildReflexiveModelString((IReflexiveSpecialsModel) charmTypeModel.getSpecialsModel()));
+          IReflexiveSpecialsModel model = (IReflexiveSpecialsModel) charmTypeModel.getSpecialsModel();
+          if (model.isOrPermanent()) {
+            builder.append(" ").append(getResources().getString("Charm.Type.Or")).append(" ").append(getResources().getString(CharmType.Permanent.getId()));
+          } else {
+            builder.append(buildReflexiveModelString(model));
+          }
         }
 
         @Override

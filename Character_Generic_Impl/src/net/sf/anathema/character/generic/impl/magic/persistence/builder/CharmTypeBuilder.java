@@ -16,6 +16,7 @@ import net.sf.anathema.lib.xml.ElementUtilities;
 import org.dom4j.Element;
 
 import static net.sf.anathema.character.generic.impl.magic.ICharmXMLConstants.ATTRIB_DEFENSE;
+import static net.sf.anathema.character.generic.impl.magic.ICharmXMLConstants.ATTRIB_OR_PERMANENT;
 import static net.sf.anathema.character.generic.impl.magic.ICharmXMLConstants.ATTRIB_PRIMARY_STEP;
 import static net.sf.anathema.character.generic.impl.magic.ICharmXMLConstants.ATTRIB_SECONDARY_STEP;
 import static net.sf.anathema.character.generic.impl.magic.ICharmXMLConstants.ATTRIB_SPEED;
@@ -79,6 +80,9 @@ public class CharmTypeBuilder {
     Element element = typeElement.element(TAG_SPECIAL);
     if (element == null) {
       return null;
+    }
+    if (Boolean.parseBoolean(element.attributeValue(ATTRIB_OR_PERMANENT))) {
+      return new ReflexiveSpecialsModel(null, null, true);
     }
     try {
       Integer primaryStep = ElementUtilities.getRequiredIntOrVariesAttrib(element, ATTRIB_PRIMARY_STEP);

@@ -64,6 +64,15 @@ public class GraceView implements IView, IGraceView {
     return box;
   }
 
+  @Override
+  public javax.swing.JPanel addCasteAbilityPanel(String title) {
+    JPanel panel = new JPanel(new net.miginfocom.swing.MigLayout(new net.miginfocom.layout.LC().insets("4 0 0 0").wrapAfter(5)));
+    panel.setBorder(javax.swing.BorderFactory.createTitledBorder(title));
+    panel.setVisible(false);
+    getComponent().add(panel);
+    return panel;
+  }
+
   private String feedingTitle = "";
 
   @Override

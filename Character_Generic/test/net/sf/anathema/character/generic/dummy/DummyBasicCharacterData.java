@@ -25,6 +25,11 @@ public class DummyBasicCharacterData implements IBasicCharacterData {
     return false;
   }
 
+  @Override
+  public int getTotalExperiencePoints() {
+    return 0;
+  }
+
   public void setCasteType(ICasteType casteType) {
     this.casteType = casteType;
   }

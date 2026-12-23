@@ -55,6 +55,11 @@ public abstract class AbstractBonusPointTestCase {
               }
 
               @Override
+              public int getTotalExperiencePoints() {
+                return 0;
+              }
+
+              @Override
               public ITemplateType getTemplateType() {
                 return new TemplateType(new DummyExaltCharacterType());
               }
