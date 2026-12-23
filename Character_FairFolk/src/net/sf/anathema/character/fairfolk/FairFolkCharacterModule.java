@@ -2,6 +2,9 @@ package net.sf.anathema.character.fairfolk;
 
 import net.sf.anathema.character.fairfolk.assumption.AssumptionFactories;
 import net.sf.anathema.character.fairfolk.assumption.AssumptionTemplate;
+import net.sf.anathema.character.fairfolk.stasis.StasisFactories;
+import net.sf.anathema.character.fairfolk.stasis.StasisTemplate;
+import net.sf.anathema.character.library.virtueflaw.persistence.DefaultVirtueFlawPersisterFactory;
 import net.sf.anathema.character.fairfolk.wyld.WyldCombatFactories;
 import net.sf.anathema.character.fairfolk.wyld.WyldCombatTemplate;
 import net.sf.anathema.character.fairfolk.graces.GraceModelFactory;
@@ -64,6 +67,9 @@ public class FairFolkCharacterModule extends CharacterTypeModule {
     views.register(AssumptionTemplate.ID, new AssumptionFactories.View());
     characterGenerics.getGlobalAdditionalTemplateRegistry().add(new AssumptionTemplate());
     persisters.register(AssumptionTemplate.ID, new AssumptionFactories.Persister());
+    models.register(StasisTemplate.ID, new StasisFactories.Model());
+    views.register(StasisTemplate.ID, new StasisFactories.View());
+    persisters.register(StasisTemplate.ID, new DefaultVirtueFlawPersisterFactory());
   }
 
   @Override
