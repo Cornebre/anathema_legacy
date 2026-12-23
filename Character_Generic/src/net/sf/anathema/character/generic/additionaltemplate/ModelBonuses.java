@@ -14,6 +14,8 @@ public final class ModelBonuses {
   public static final String SORCERY_FOCUS = "SorceryFocus";
   /** Number of Abilities that are Favored beyond the picks of the template. */
   public static final String EXTRA_FAVORED_ABILITIES = "ExtraFavoredAbilities";
+  /** Free dots the character cannot spend on Social Attributes at creation. */
+  public static final String LOST_SOCIAL_DOTS = "LostSocialDots";
   public static final String LIMIT_REDUCTION = "LimitReduction";
   public static final String DOUBLE_BACKGROUND_PREFIX = "DoubleBackground:";
 

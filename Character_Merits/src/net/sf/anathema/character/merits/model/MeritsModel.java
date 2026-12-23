@@ -441,7 +441,7 @@ public class MeritsModel {
       boolean startsAtZero = false;
       for (MeritSelection selection : active()) {
         if (selection.getDefinition().getEffect().equals("AppearanceFixed")) {
-          startsAtZero = !selection.isExperienced() && selection.getPoints() >= 5;
+          startsAtZero = startsWithoutAppearance(selection);
           targets.put(AttributeType.Appearance, startsAtZero ? 0 : 1);
         }
         if (selection.getDefinition().getEffect().equals("LoreBan")) {
@@ -478,6 +478,11 @@ public class MeritsModel {
     } finally {
       updatingFixedCaps = false;
     }
+  }
+
+  /** The 5-point version of Disfigured, taken at creation (Scroll of Heroes p. 68). */
+  private boolean startsWithoutAppearance(MeritSelection selection) {
+    return selection.getDefinition().getEffect().equals("AppearanceFixed") && !selection.isExperienced() && selection.getPoints() >= 5;
   }
 
   private void updateAppearanceRange(boolean startsAtZero) {
@@ -528,6 +533,13 @@ public class MeritsModel {
         return sumOfEffect("BeaconOfPower", false) > 0 ? 1 : 0;
       case ModelBonuses.SORCERY_FOCUS:
         return sumOfEffect("SorceryFocus", false) > 0 ? 1 : 0;
+      case ModelBonuses.LOST_SOCIAL_DOTS:
+        for (MeritSelection selection : active()) {
+          if (startsWithoutAppearance(selection)) {
+            return 1;
+          }
+        }
+        return 0;
       case ModelBonuses.EXTRA_FAVORED_ABILITIES:
         return extraFavoredAbilities().size();
       default:

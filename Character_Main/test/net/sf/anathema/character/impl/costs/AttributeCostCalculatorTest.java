@@ -1,5 +1,8 @@
 package net.sf.anathema.character.impl.costs;
 
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.additionaltemplate.IModelBonusSource;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.dummy.generic.DummyAdditionalBonusPointManagment;
 import net.sf.anathema.character.dummy.trait.DummyCoreTraitConfiguration;
 import net.sf.anathema.character.dummy.trait.DummyTraitContext;
@@ -36,6 +39,9 @@ import org.junit.Test;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 import static net.sf.anathema.character.generic.traits.types.AttributeGroupType.Mental;
 import static net.sf.anathema.character.generic.traits.types.AttributeGroupType.Physical;
 import static net.sf.anathema.character.generic.traits.types.AttributeGroupType.Social;
@@ -95,6 +101,7 @@ public class AttributeCostCalculatorTest {
     assertTrue(dotsToSpendList.isEmpty());
   }
 
+  private final IAdditionalModel merits = mock(IAdditionalModel.class, withSettings().extraInterfaces(IModelBonusSource.class));
   private IAttributeCreationPoints creationPoint;
   private AttributeCostCalculator calculator;
   private DummyCoreTraitConfiguration traitConfiguration;
@@ -106,7 +113,7 @@ public class AttributeCostCalculatorTest {
     DummyAdditionalBonusPointManagment additionalBonusPointManagement = new DummyAdditionalBonusPointManagment();
     addAttributesAndEssence(traitConfiguration);
     DefaultBonusPointCosts cost = new DefaultBonusPointCosts();
-    this.calculator = new AttributeCostCalculator(traitConfiguration, creationPoint, cost, additionalBonusPointManagement);
+    this.calculator = new AttributeCostCalculator(traitConfiguration, creationPoint, cost, additionalBonusPointManagement, merits);
   }
 
   private void addAttributesAndEssence(DummyCoreTraitConfiguration coreTraits) {
@@ -187,5 +194,17 @@ public class AttributeCostCalculatorTest {
     assertOverlearned(Physical, creationPoint.getPrimaryCount(), ATTRIBUTE_BONUS_POINT_COST);
     assertOverlearned(Mental, creationPoint.getSecondaryCount(), ATTRIBUTE_BONUS_POINT_COST);
     assertOverlearned(Social, creationPoint.getTertiaryCount(), ATTRIBUTE_BONUS_POINT_COST);
+  }
+
+  @Test
+  public void testLostSocialDotReducesTheSocialGroupOnly() throws Exception {
+    when(((IModelBonusSource) merits).getBonus(ModelBonuses.LOST_SOCIAL_DOTS)).thenReturn(1);
+    spendPoints(Physical, creationPoint.getPrimaryCount());
+    spendPoints(Mental, creationPoint.getSecondaryCount());
+    spendPoints(Social, creationPoint.getTertiaryCount());
+    calculator.calculateAttributeCosts();
+    assertFullyLearned(Physical, creationPoint.getPrimaryCount());
+    assertFullyLearned(Mental, creationPoint.getSecondaryCount());
+    assertOverlearned(Social, creationPoint.getTertiaryCount() - 1, ATTRIBUTE_BONUS_POINT_COST);
   }
 }

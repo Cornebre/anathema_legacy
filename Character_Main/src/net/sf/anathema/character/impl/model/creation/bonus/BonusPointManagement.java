@@ -85,7 +85,7 @@ public class BonusPointManagement implements IBonusPointManagement {
             new AbilityCostCalculator(traitConfiguration, creationPoints.getAbilityCreationPoints(), creationPoints.getSpecialtyCreationPoints(),
                     cost, bonusAdditionalPools);
     this.attributeCalculator =
-            new AttributeCostCalculator(traitConfiguration, creationPoints.getAttributeCreationPoints(), cost, bonusAdditionalPools);
+            new AttributeCostCalculator(traitConfiguration, creationPoints.getAttributeCreationPoints(), cost, bonusAdditionalPools, merits);
     this.backgroundCalculator = new BackgroundBonusPointCostCalculator(bonusAdditionalPools, traitConfiguration.getBackgrounds(), cost,
             creationPoints.getBackgroundPointCount(), characterTemplate.getAdditionalRules(), merits);
     IDefaultTrait[] virtues = TraitCollectionUtilities.getVirtues(traitConfiguration);
@@ -169,7 +169,7 @@ public class BonusPointManagement implements IBonusPointManagement {
 
   @Override
   public ISpendingModel getAttributeModel(AttributeGroupPriority priority) {
-    return new AttributeBonusModel(attributeCalculator, priority, creationPoints);
+    return new AttributeBonusModel(attributeCalculator, priority);
   }
 
   public ISpendingModel getFavoredAttributeDotModel() {

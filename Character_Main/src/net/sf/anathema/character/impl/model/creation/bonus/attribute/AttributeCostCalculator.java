@@ -1,5 +1,7 @@
 package net.sf.anathema.character.impl.model.creation.bonus.attribute;
 
+import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
+import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.template.creation.BonusPointCosts;
 import net.sf.anathema.character.generic.template.points.AttributeGroupPriority;
 import net.sf.anathema.character.generic.template.points.IAttributeCreationPoints;
@@ -40,14 +42,21 @@ public class AttributeCostCalculator extends AbstractFavorableTraitCostCalculato
   private List<TraitGroupCost> orderedGroups;
   private final TraitGroup[] traitGroups;
   private final BonusPointCosts costs;
+  private final IAdditionalModel merits;
   private final List<List<TraitGroup>> priorityPermutations = new ArrayList<>();
   private static final int SORTING_BONUS_COST_SCALE_FACTOR = 1000;
 
   public AttributeCostCalculator(ICoreTraitConfiguration traitConfiguration, IAttributeCreationPoints points, BonusPointCosts costs,
                                  IAdditionalBonusPointManagment additionalPools) {
+    this(traitConfiguration, points, costs, additionalPools, null);
+  }
+
+  public AttributeCostCalculator(ICoreTraitConfiguration traitConfiguration, IAttributeCreationPoints points, BonusPointCosts costs,
+                                 IAdditionalBonusPointManagment additionalPools, IAdditionalModel merits) {
     super(additionalPools, points, costs.getMaximumFreeAbilityRank(), getAllAttributes(traitConfiguration));
     this.traitGroups = createTraitGroups(traitConfiguration);
     this.costs = costs;
+    this.merits = merits;
     createPermutations(new ArrayList<TraitGroup>());
   }
 
@@ -104,7 +113,7 @@ public class AttributeCostCalculator extends AbstractFavorableTraitCostCalculato
     int extraGenericDotsLeft = this.getExtraGenericDotCount();
     for (int i = 0; i != permutation.size(); i++) {
       TraitGroup group = permutation.get(i);
-      int freePointsLeft = points.getCounts()[i];
+      int freePointsLeft = getFreeDots(points, i, group);
       boolean favoredInGroup = false;
       IFavorableTrait[] unsortedTraits = group.getGroupTraits();
       int[] sums = new int[unsortedTraits.length];
@@ -134,6 +143,15 @@ public class AttributeCostCalculator extends AbstractFavorableTraitCostCalculato
     return SORTING_BONUS_COST_SCALE_FACTOR * bonusCost + wastedFreeDots;
   }
 
+  /** The dots of the template, minus the Social ones a Flaw takes away. */
+  private int getFreeDots(IAttributeCreationPoints points, int groupIndex, TraitGroup group) {
+    int count = points.getCounts()[groupIndex];
+    if (group.getGroupId() != AttributeGroupType.Social) {
+      return count;
+    }
+    return Math.max(0, count - ModelBonuses.get(merits, ModelBonuses.LOST_SOCIAL_DOTS));
+  }
+
   private ElementCreationCost handleAttribute(IDefaultTrait attribute, int freeDots, int extraFavoredDots, int extraGenericDots,
                                               int bonusPointCostFactor) {
     ICostElement element = new TraitCostElement(attribute);
@@ -144,7 +162,7 @@ public class AttributeCostCalculator extends AbstractFavorableTraitCostCalculato
   private List<TraitGroupCost> createGroupCost(IAttributeCreationPoints points, List<TraitGroup> groups) {
     List<TraitGroupCost> priorizedGroups = new ArrayList<>(traitGroups.length);
     for (int groupIndex = 0; groupIndex < groups.size(); groupIndex++) {
-      priorizedGroups.add(new TraitGroupCost(groups.get(groupIndex), points.getCounts()[groupIndex]));
+      priorizedGroups.add(new TraitGroupCost(groups.get(groupIndex), getFreeDots(points, groupIndex, groups.get(groupIndex))));
     }
     return priorizedGroups;
   }
