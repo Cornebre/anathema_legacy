@@ -92,7 +92,15 @@ class WyldArsenalTables {
       return weights != null ? weights : super.getColumnWeights();
     }
 
+    /** Like the standard sheet's names: underlined while empty, plain text once filled. */
     PdfPCell textCell(Font font, String text) {
+      boolean empty = text == null || text.trim().isEmpty();
+      return TableEncodingUtilities.createContentCellTable(BaseColor.BLACK, empty ? " " : text, font, 0.5f,
+              empty ? Rectangle.BOTTOM : Rectangle.NO_BORDER, Element.ALIGN_LEFT);
+    }
+
+    /** Tags keep their line, as in the standard weapon list. */
+    PdfPCell tagsCell(Font font, String text) {
       return TableEncodingUtilities.createContentCellTable(BaseColor.BLACK, text, font, 0.5f, Rectangle.BOTTOM, Element.ALIGN_LEFT);
     }
 
@@ -102,6 +110,10 @@ class WyldArsenalTables {
 
     PdfPCell finalCell(Font font, String text) {
       return createFinalValueCell(font, text);
+    }
+
+    PdfPCell centeredCell(Font font, String text) {
+      return createFinalValueCell(font, text, Element.ALIGN_CENTER);
     }
 
     PdfPCell emptyValue(Font font) {
@@ -131,34 +143,6 @@ class WyldArsenalTables {
       }
     }
     return false;
-  }
-
-  @SuppressWarnings("unchecked")
-  static Table<GraceRow> graceSummary(final Resources resources, final IWyldCombatModel model) {
-    GraceRow[] rows = new GraceRow[ShapingGrace.values().length];
-    for (int i = 0; i < rows.length; i++) {
-      rows[i] = new GraceRow(ShapingGrace.values()[i]);
-    }
-    IStatsGroup<GraceRow>[] groups = new IStatsGroup[]{
-            new Group<GraceRow>(resources, "Grace", 1, 1.3f) {
-              @Override
-              public void addContent(PdfPTable table, Font font, GraceRow row) {
-                table.addCell(textCell(font, resources.getString(row.grace.name())));
-              }
-            },
-            new Group<GraceRow>(resources, "Base", 1) {
-              @Override
-              public void addContent(PdfPTable table, Font font, GraceRow row) {
-                table.addCell(finalCell(font, model.hasGrace(row.grace) ? String.valueOf(model.getShapingRoll(row.grace)) : null));
-              }
-            },
-            new Group<GraceRow>(resources, "Damage", 1) {
-              @Override
-              public void addContent(PdfPTable table, Font font, GraceRow row) {
-                table.addCell(finalCell(font, model.hasGrace(row.grace) ? String.valueOf(model.getBaseDamage(row.grace)) : null));
-              }
-            }};
-    return new Table<>(groups, rows, rows.length);
   }
 
   @SuppressWarnings("unchecked")
@@ -222,16 +206,22 @@ class WyldArsenalTables {
                 }
               }
             },
+            new Group<IWeaponStats>(resources, "Rate", 1, 0.9f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
+                table.addCell(weapon == null || graceOf(weapon) == null ? emptyFinal(font) : finalCell(font, weapon.getRate() == null ? null : String.valueOf(weapon.getRate())));
+              }
+            },
             new Group<IWeaponStats>(resources, "Range", 1, 0.9f) {
               @Override
               public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
-                table.addCell(finalCell(font, weapon == null || weapon.getRange() == null ? null : String.valueOf(weapon.getRange())));
+                table.addCell(weapon == null ? emptyFinal(font) : finalCell(font, weapon.getRange() == null ? null : String.valueOf(weapon.getRange())));
               }
             },
             new Group<IWeaponStats>(resources, "Tags", 1, 1.3f) {
               @Override
               public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
-                table.addCell(textCell(font, weapon == null ? " " : tags(resources, weapon)));
+                table.addCell(tagsCell(font, weapon == null ? " " : tags(resources, weapon)));
               }
             }};
     return new Table<>(groups, slice, lines);
@@ -248,33 +238,45 @@ class WyldArsenalTables {
     }
     rows[graces.length] = new GraceRow(null);
     IStatsGroup<GraceRow>[] groups = new IStatsGroup[]{
-            new Group<GraceRow>(resources, "Grace", 1, 0.72f) {
+            new Group<GraceRow>(resources, "Grace", 1, 0.84f) {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 table.addCell(textCell(font, resources.getString(row.getName().getId())));
               }
             },
-            new Group<GraceRow>(resources, "Soak", 1, 1.4f) {
+            new Group<GraceRow>(resources, "Base", 1, 0.73f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, GraceRow row) {
+                table.addCell(finalCell(font, row.grace != null && model.hasGrace(row.grace) ? String.valueOf(model.getShapingRoll(row.grace)) : null));
+              }
+            },
+            new Group<GraceRow>(resources, "Damage", 1, 0.73f) {
+              @Override
+              public void addContent(PdfPTable table, Font font, GraceRow row) {
+                table.addCell(finalCell(font, row.grace != null && model.hasGrace(row.grace) ? String.valueOf(model.getBaseDamage(row.grace)) : null));
+              }
+            },
+            new Group<GraceRow>(resources, "Soak", 1, 1.0f) {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 if (row.grace == null) {
                   table.addCell(finalCell(font, null));
                 } else {
                   int base = model.getShapingSoak(row.grace);
-                  table.addCell(finalCell(font, base + " / " + (base + armourSoak)));
+                  table.addCell(centeredCell(font, base + " / " + (base + armourSoak)));
                 }
               }
             },
-            new Group<GraceRow>(resources, "DV", 1, 1.4f) {
+            new Group<GraceRow>(resources, "DV", 1, 1.0f) {
               @Override
               public void addContent(PdfPTable table, Font font, GraceRow row) {
                 if (row.grace == null) {
                   int heart = model.getHeartDefence();
-                  table.addCell(finalCell(font, heart + " / " + Math.max(0, heart + mobility)));
+                  table.addCell(centeredCell(font, heart + " / " + Math.max(0, heart + mobility)));
                 } else if (!model.hasGrace(row.grace)) {
                   table.addCell(emptyFinal(font));
                 } else {
-                  table.addCell(finalCell(font, model.getShapingDefence(row.grace) + " / " + model.getShapingDefence(row.grace, weaponDefence)));
+                  table.addCell(centeredCell(font, model.getShapingDefence(row.grace) + " / " + model.getShapingDefence(row.grace, weaponDefence)));
                 }
               }
             }};
@@ -285,7 +287,7 @@ class WyldArsenalTables {
   @SuppressWarnings("unchecked")
   static Table<IArmourStats> armours(final Resources resources, IArmourStats[] armours, int lines) {
     IStatsGroup<IArmourStats>[] groups = new IStatsGroup[]{
-            new Group<IArmourStats>(resources, "Armour", 1, 3f) {
+            new Group<IArmourStats>(resources, "Armour", 1, 4.6f) {
               @Override
               public void addContent(PdfPTable table, Font font, IArmourStats armour) {
                 table.addCell(textCell(font, armour == null ? " " : stripShaping(resources, armour.getName().getId())));
@@ -294,19 +296,34 @@ class WyldArsenalTables {
             new Group<IArmourStats>(resources, "ArmourSoak", 1) {
               @Override
               public void addContent(PdfPTable table, Font font, IArmourStats armour) {
-                table.addCell(armour == null ? finalCell(font, null) : finalCell(font, "+" + soakOf(armour)));
+                table.addCell(armour == null ? emptyValue(font) : valueCell(font, soakOf(armour)));
               }
             },
             new Group<IArmourStats>(resources, "Mobility", 1) {
               @Override
               public void addContent(PdfPTable table, Font font, IArmourStats armour) {
-                table.addCell(armour == null || armour.getMobilityPenalty() == null ? finalCell(font, null) : finalCell(font, String.valueOf(armour.getMobilityPenalty())));
+                table.addCell(armour == null ? emptyValue(font) : valueCell(font, armour.getMobilityPenalty()));
+              }
+
+              @Override
+              protected String getZeroPrefix() {
+                return "-";
               }
             },
             new Group<IArmourStats>(resources, "Fatigue", 1) {
               @Override
               public void addContent(PdfPTable table, Font font, IArmourStats armour) {
-                table.addCell(armour == null || armour.getFatigue() == null ? finalCell(font, null) : finalCell(font, String.valueOf(armour.getFatigue())));
+                table.addCell(armour == null ? emptyValue(font) : valueCell(font, armour.getFatigue()));
+              }
+
+              @Override
+              protected String getPositivePrefix() {
+                return "";
+              }
+
+              @Override
+              protected String getZeroPrefix() {
+                return "";
               }
             }};
     return new Table<>(groups, armours, lines);

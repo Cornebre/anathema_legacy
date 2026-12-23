@@ -178,18 +178,15 @@ public class WyldCombatPageEncoder implements PageEncoder {
     int rows = ShapingGrace.values().length;
     float width = bounds.width;
     float gap = width * 0.015f;
-    float summaryWidth = width * 0.115f;
-    float tableWidth = (width - summaryWidth - 2 * gap) / 2;
+    float tableWidth = (width - gap) / 2;
     float height = bounds.height - LINE_HEIGHT;
     try {
-      WyldArsenalTables.graceSummary(resources, model).encodeTable(graphics, currentSession,
-              new Bounds(bounds.x, bounds.getMinY() + LINE_HEIGHT, summaryWidth, height));
       for (int block = 0; block < 2; block++) {
         IWeaponStats[] slice = new IWeaponStats[0];
         if (weapons.length > block * rows) {
           slice = java.util.Arrays.copyOfRange(weapons, block * rows, Math.min(weapons.length, (block + 1) * rows));
         }
-        float x = bounds.x + summaryWidth + gap + block * (tableWidth + gap);
+        float x = bounds.x + block * (tableWidth + gap);
         WyldArsenalTables.weapons(resources, model, slice, rows).encodeTable(graphics, currentSession,
                 new Bounds(x, bounds.getMinY() + LINE_HEIGHT, tableWidth, height));
       }
@@ -368,7 +365,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
     int mobility = best == null || best.getMobilityPenalty() == null ? 0 : best.getMobilityPenalty();
     float width = bounds.width;
     float gap = width * 0.03f;
-    float left = width * 0.31f;
+    float left = width * 0.38f;
     float height = bounds.height - LINE_HEIGHT;
     try {
       WyldArsenalTables.panoplySummary(resources, model, soak, mobility, getBestWeaponDefence()).encodeTable(graphics, currentSession,
