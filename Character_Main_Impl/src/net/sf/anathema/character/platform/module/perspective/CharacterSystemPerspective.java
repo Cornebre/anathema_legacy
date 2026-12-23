@@ -32,7 +32,7 @@ public class CharacterSystemPerspective implements Perspective {
   @Override
   public void initContent(Container container, IApplicationModel applicationModel, Resources resources) {
     CharacterSystemModel systemModel = new CharacterSystemModel(applicationModel);
-    CharacterSystemView view = new CharacterSystemView();
+    CharacterSystemView view = new CharacterSystemView(resources);
     CharacterViewFactory viewFactory = new CharacterViewFactory(resources, applicationModel);
     CharacterStackBridge bridge = new CharacterStackSwingBridge(viewFactory, view.getStackView());
     CharacterStackPresenter stackPresenter = new CharacterStackPresenter(bridge, systemModel);

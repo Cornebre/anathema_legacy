@@ -34,3 +34,7 @@
 .character-grid-button .detail {
     -fx-font-size: 12px;
 }
+
+.character-grid-filter {
+    -fx-padding: 3px;
+}

@@ -28,7 +28,12 @@ public class ToCharacterButtonDto implements Function<DescriptiveFeatures, Chara
     String details = getDetails(templateType);
     RelativePath pathToImage = getPathToImage(templateType, casteType);
     boolean dirty = input.isDirty();
-    return new CharacterButtonDto(identifier, text, details, pathToImage, dirty);
+    String typeId = templateType.getCharacterType().getId();
+    String typeName = resources.getString("CharacterGenerator.NewCharacter." + typeId + ".Name");
+    boolean hasCaste = casteType != NULL_CASTE_TYPE;
+    String casteId = hasCaste ? casteType.getId() : null;
+    String casteName = hasCaste ? resources.getString("Caste." + casteId) : null;
+    return new CharacterButtonDto(identifier, text, details, pathToImage, dirty, typeId, typeName, casteId, casteName);
   }
 
   private String getDetails(ITemplateType templateType) {
