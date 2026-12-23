@@ -17,7 +17,7 @@ public class WyldCombatPageFactory implements PageFactory {
 
   @Override
   public PageEncoder[] create(EncoderRegistry encoderRegistry, Resources resources, PageSize pageSize) {
-    return new PageEncoder[]{new WyldCombatPageEncoder(resources, pageSize)};
+    return new PageEncoder[]{new WyldCombatPageEncoder(resources, pageSize), new AssumptionPageEncoder(resources, pageSize)};
   }
 
   @Override
