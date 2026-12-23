@@ -9,6 +9,9 @@ import net.sf.anathema.character.generic.magic.charms.special.ISubeffect;
 import net.sf.anathema.character.generic.magic.charms.special.SubEffects;
 import net.sf.anathema.character.model.charm.special.IMultipleEffectCharmConfiguration;
 import net.sf.anathema.lib.control.IChangeListener;
+import net.sf.anathema.character.generic.traits.types.AttributeType;
+import net.sf.anathema.character.library.trait.DefaultTrait;
+import net.sf.anathema.lib.util.Identifier;
 import org.jmock.example.announcer.Announcer;
 
 public class MultipleEffectCharmConfiguration implements IMultipleEffectCharmConfiguration {
@@ -21,6 +24,9 @@ public class MultipleEffectCharmConfiguration implements IMultipleEffectCharmCon
     this.charm = charm;
     this.subeffects = visited.buildSubeffects(context.getBasicCharacterContext(), context.getTraitCollection(), arbitrator, charm);
     for (ISubeffect subeffect : subeffects) {
+      if (charm.hasAttribute(new Identifier("TraitBonus"))) {
+        grantTraitBonus(context, subeffect);
+      }
       subeffect.addChangeListener(new IChangeListener() {
         @Override
         public void changeOccurred() {
@@ -28,6 +34,24 @@ public class MultipleEffectCharmConfiguration implements IMultipleEffectCharmCon
         }
       });
     }
+  }
+
+  /** With the attribute TraitBonus, an option named "A" or "AAndB" adds a free dot to each of these traits. */
+  private void grantTraitBonus(final ICharacterModelContext context, final ISubeffect subeffect) {
+    final boolean[] granted = {false};
+    subeffect.addChangeListener(new IChangeListener() {
+      @Override
+      public void changeOccurred() {
+        if (subeffect.isLearned() == granted[0]) {
+          return;
+        }
+        granted[0] = subeffect.isLearned();
+        for (String name : subeffect.getId().split("And")) {
+          DefaultTrait trait = (DefaultTrait) context.getTraitCollection().getTrait(AttributeType.valueOf(name));
+          trait.applyValueBonus(granted[0] ? 1 : -1);
+        }
+      }
+    });
   }
 
   @Override

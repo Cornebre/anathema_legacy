@@ -33,7 +33,7 @@ public abstract class AbstractFavorableTrait implements IFavorableTrait {
   }
 
   @Override
-  public final int getMaximalValue() {
+  public int getMaximalValue() {
     return getTraitRules().getAbsoluteMaximumValue();
   }
 

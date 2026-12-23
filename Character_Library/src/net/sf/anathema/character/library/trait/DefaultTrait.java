@@ -20,6 +20,8 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
 
   private final Announcer<IChangeListener> rangeControl = Announcer.to(IChangeListener.class);
   private int capModifier = 0;
+  /** Free dots granted by magic (Glorious Hero Form): part of the value and of the maximum, never paid for. */
+  private int valueBonus = 0;
   private int creationValue;
   private int experiencedValue = ITraitRules.UNEXPERIENCED;
   private final IValueChangeChecker checker;
@@ -48,6 +50,17 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
     this.creationValue = traitRules.getStartValue();
   }
 
+  public void applyValueBonus(int bonus) {
+    valueBonus += bonus;
+    rangeControl.announce().changeOccurred();
+    getCurrentValueControl().announce().valueChanged(getCurrentValue());
+  }
+
+  @Override
+  public int getMaximalValue() {
+    return Math.max(super.getMaximalValue(), getModifiedMaximalValue());
+  }
+
   @Override
   public void applyCapModifier(int modifier) {
     capModifier += modifier;
@@ -58,12 +71,12 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
 
   @Override
   public int getUnmodifiedMaximalValue() {
-    return getTraitRules().getCurrentMaximumValue(false);
+    return getTraitRules().getCurrentMaximumValue(false) + valueBonus;
   }
 
   @Override
   public int getModifiedMaximalValue() {
-    return getTraitRules().getCurrentMaximumValue(true);
+    return getTraitRules().getCurrentMaximumValue(true) + valueBonus;
   }
 
   protected void setTraitFavorization(ITraitFavorization favorization) {
@@ -130,7 +143,7 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
 
   @Override
   public int getCurrentValue() {
-    return getTraitValueStrategy().getCurrentValue(this);
+    return getTraitValueStrategy().getCurrentValue(this) + valueBonus;
   }
 
   @Override
@@ -140,12 +153,12 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
 
   @Override
   public int getCreationCalculationValue() {
-    return Math.max(getCurrentValue(), getZeroCalculationValue());
+    return Math.max(getCurrentValue() - valueBonus, getZeroCalculationValue());
   }
 
   @Override
   public int getExperiencedCalculationValue() {
-    return getTraitRules().getExperienceCalculationValue(creationValue, experiencedValue, getCurrentValue());
+    return getTraitRules().getExperienceCalculationValue(creationValue, experiencedValue, getCurrentValue() - valueBonus);
   }
 
   @Override
@@ -156,7 +169,7 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
       if (value == getCurrentValue()) {
         return;
       }
-      getTraitValueStrategy().setValue(this, value);
+      getTraitValueStrategy().setValue(this, value - valueBonus);
     }
   }
 
@@ -200,7 +213,7 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
 
   @Override
   public final int getMinimalValue() {
-    return getTraitValueStrategy().getMinimalValue(this);
+    return getTraitValueStrategy().getMinimalValue(this) + valueBonus;
   }
 
   @Override
@@ -217,4 +230,4 @@ public class DefaultTrait extends AbstractFavorableTrait implements IFavorableDe
   public int getAbsoluteMinValue() {
     return getTraitRules().getAbsoluteMinimumValue();
   }
-}
+}

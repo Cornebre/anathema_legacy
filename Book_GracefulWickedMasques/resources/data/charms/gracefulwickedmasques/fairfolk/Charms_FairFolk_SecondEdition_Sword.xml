@@ -492,7 +492,14 @@
     </cost>
     <duration duration="Permanent" />
     <charmtype type="Permanent" />
-    <repurchases limitingTrait="Sword" />
+    <options limitingTrait="Sword">
+      <option name="StrengthAndStamina" />
+      <option name="IntelligenceAndPerception" />
+      <option name="CharismaAndAppearance" />
+      <option name="Dexterity" />
+      <option name="ManipulationAndWits" />
+    </options>
+    <charmAttribute attribute="TraitBonus" />
     <charmAttribute attribute="Mutation" visualize="true" />
     <charmAttribute attribute="Native" visualize="true" />
     <charmAttribute attribute="Stackable" visualize="true" />
