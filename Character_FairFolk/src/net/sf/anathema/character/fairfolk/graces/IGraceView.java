@@ -17,6 +17,9 @@ public interface IGraceView {
   /** A bordered, initially hidden panel for the presenter to fill. */
   javax.swing.JPanel addCasteAbilityPanel(String title);
 
+  /** An initially hidden button. */
+  javax.swing.JButton addNobleButton(String label, Runnable action);
+
   void startGroup(String groupLabel);
 
   IToggleButtonTraitView<?> addGraceView(String label, int value, int maxValue, IModifiableCapTrait trait, boolean selected,

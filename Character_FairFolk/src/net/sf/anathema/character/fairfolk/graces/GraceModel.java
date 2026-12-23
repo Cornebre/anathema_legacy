@@ -1,5 +1,7 @@
 package net.sf.anathema.character.fairfolk.graces;
 
+import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
+import net.sf.anathema.character.generic.caste.ICasteType;
 import net.sf.anathema.character.fairfolk.grace.GraceLinks;
 import net.sf.anathema.character.generic.additionaltemplate.AbstractAdditionalModelAdapter;
 import net.sf.anathema.character.generic.additionaltemplate.AdditionalModelType;
@@ -14,6 +16,9 @@ import net.sf.anathema.character.fairfolk.caste.FairFolkCaste;
 import net.sf.anathema.character.library.trait.DefaultTrait;
 import net.sf.anathema.character.fairfolk.grace.GraceTemplateFactory;
 import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
+import net.sf.anathema.character.rebuild.ICharacterRebuilder;
+import net.sf.anathema.character.rebuild.IRebuildingModel;
+import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.CasteSuggestingModel;
 import net.sf.anathema.character.presenter.overview.IOverviewModel;
 import net.sf.anathema.character.presenter.overview.OverviewModelProvider;
@@ -30,7 +35,7 @@ import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, ConditionallyVisibleModel, OverviewModelProvider, CasteSuggestingModel {
+public class GraceModel extends AbstractAdditionalModelAdapter implements IGraceModel, IRebuildingModel, ConditionallyVisibleModel, OverviewModelProvider, CasteSuggestingModel {
 
   private static final int MINOR_GRACE_BONUS_COST = 5;
   private static final int MAJOR_GRACE_XP_MULTIPLIER = 3;
@@ -684,5 +689,86 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
       }
     }
     throw new IllegalArgumentException("Unknown grace: " + type.getId());
+  }
+
+  private ICharacterRebuilder rebuilder;
+
+  @Override
+  public void setRebuilder(ICharacterRebuilder rebuilder) {
+    this.rebuilder = rebuilder;
+  }
+
+  @Override
+  public ICharacterRebuilder getRebuilder() {
+    return rebuilder;
+  }
+
+  /** A commoner or heroic commoner in play can become a noble. */
+  @Override
+  public boolean canBecomeNoble() {
+    return fairFolk && !isNoble() && rebuilder != null && context.getBasicCharacterContext().isExperienced()
+            && getCommonerGrace() != null;
+  }
+
+  /** The Grace of the caste the commoner was born to. */
+  @Override
+  public GraceType getCommonerGrace() {
+    ICasteType current = context.getBasicCharacterContext().getCasteType();
+    GraceType firstMajor = null;
+    for (GraceType type : GraceLinks.PURCHASABLE) {
+      FairFolkCaste caste = casteOf(type);
+      if (caste == null) {
+        continue;
+      }
+      if (current != null && caste.getId().equals(current.getId())) {
+        return type;
+      }
+      if (firstMajor == null && isMajorGrace(type)) {
+        firstMajor = type;
+      }
+    }
+    //a commoner promoted in play already has a noble caste: its ascendant Grace
+    if (current instanceof FairFolkCaste && ((FairFolkCaste) current).isNoble()) {
+      for (GraceType type : GraceLinks.PURCHASABLE) {
+        if (casteOf(type) == ((FairFolkCaste) current).ascendantCommoner()) {
+          return type;
+        }
+      }
+    }
+    return firstMajor;
+  }
+
+  @Override
+  public FairFolkCaste getCasteOfGrace(GraceType grace) {
+    return casteOf(grace);
+  }
+
+  @Override
+  public List<ITraitType> getAbilities() {
+    List<ITraitType> abilities = new ArrayList<>();
+    for (AbilityType type : AbilityType.values()) {
+      if (context.getTraitCollection().getTrait(type) instanceof IFavorableTrait) {
+        abilities.add(type);
+      }
+    }
+    return abilities;
+  }
+
+  @Override
+  public boolean isFavoredAbility(ITraitType ability) {
+    return ((IFavorableTrait) context.getTraitCollection().getTrait(ability)).getFavorization().isFavored();
+  }
+
+  @Override
+  public boolean isAbilityOfCaste(ITraitType ability, FairFolkCaste commoner) {
+    ICasteType[] castes = ((IFavorableTrait) context.getTraitCollection().getTrait(ability)).getFavorization().getCastes();
+    if (castes != null) {
+      for (ICasteType caste : castes) {
+        if (caste != null && commoner.getId().equals(caste.getId())) {
+          return true;
+        }
+      }
+    }
+    return false;
   }
 }

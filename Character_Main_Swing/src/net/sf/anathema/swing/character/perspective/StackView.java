@@ -6,9 +6,12 @@ import net.sf.anathema.framework.swing.IView;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
+import java.util.HashMap;
+import java.util.Map;
 
 public class StackView implements IView {
 
+  private final Map<String, JComponent> components = new HashMap<>();
   private final CardLayout stack = new CardLayout();
   private final JPanel viewPanel = new JPanel(stack);
 
@@ -16,8 +19,17 @@ public class StackView implements IView {
     stack.show(viewPanel, identifier.getId());
   }
 
+  public void removeView(CharacterIdentifier identifier) {
+    JComponent component = components.remove(identifier.getId());
+    if (component != null) {
+      viewPanel.remove(component);
+    }
+  }
+
   public void addView(CharacterIdentifier identifier, IView view) {
-    viewPanel.add(view.getComponent(), identifier.getId());
+    JComponent component = view.getComponent();
+    components.put(identifier.getId(), component);
+    viewPanel.add(component, identifier.getId());
     viewPanel.revalidate();
     viewPanel.repaint();
   }

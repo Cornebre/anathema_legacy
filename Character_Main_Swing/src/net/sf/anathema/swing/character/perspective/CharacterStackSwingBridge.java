@@ -24,6 +24,11 @@ public class CharacterStackSwingBridge implements CharacterStackBridge {
   }
 
   @Override
+  public void removeViewForCharacter(CharacterIdentifier identifier) {
+    stackView.removeView(identifier);
+  }
+
+  @Override
   public void showCharacterView(CharacterIdentifier identifier) {
     stackView.showView(identifier);
   }

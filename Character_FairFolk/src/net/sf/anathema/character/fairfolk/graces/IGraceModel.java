@@ -66,4 +66,19 @@ public interface IGraceModel extends IAdditionalModel {
   boolean canInvert();
 
   void invert();
+
+  net.sf.anathema.character.rebuild.ICharacterRebuilder getRebuilder();
+
+  boolean canBecomeNoble();
+
+  net.sf.anathema.character.generic.traits.types.GraceType getCommonerGrace();
+
+  net.sf.anathema.character.fairfolk.caste.FairFolkCaste getCasteOfGrace(net.sf.anathema.character.generic.traits.types.GraceType grace);
+
+  java.util.List<net.sf.anathema.character.generic.traits.ITraitType> getAbilities();
+
+  boolean isFavoredAbility(net.sf.anathema.character.generic.traits.ITraitType ability);
+
+  boolean isAbilityOfCaste(net.sf.anathema.character.generic.traits.ITraitType ability,
+                           net.sf.anathema.character.fairfolk.caste.FairFolkCaste commoner);
 }

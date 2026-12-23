@@ -5,12 +5,14 @@ import net.sf.anathema.character.generic.framework.CharacterGenericsExtractor;
 import net.sf.anathema.character.generic.framework.ICharacterGenerics;
 import net.sf.anathema.character.model.ICharacter;
 import net.sf.anathema.character.perspective.PreloadedDescriptiveFeatures;
+import net.sf.anathema.character.perspective.CharacterReplacedListener;
 import net.sf.anathema.character.perspective.model.CharacterIdentifier;
 import net.sf.anathema.character.perspective.model.CharacterModel;
 import net.sf.anathema.character.perspective.model.CharacterPersistenceModel;
 import net.sf.anathema.character.perspective.model.ItemSystemModel;
 import net.sf.anathema.character.perspective.model.NewCharacterListener;
 import net.sf.anathema.character.platform.module.RegExCharacterPrintNameFileScanner;
+import net.sf.anathema.character.rebuild.IRebuildingModel;
 import net.sf.anathema.framework.IApplicationModel;
 import net.sf.anathema.framework.presenter.ItemReceiver;
 import net.sf.anathema.framework.presenter.action.NewItemCommand;
@@ -40,6 +42,7 @@ public class CharacterSystemModel implements ItemSystemModel {
   private Announcer<IChangeListener> becomesInexperiencedListener = Announcer.to(IChangeListener.class);
   private Announcer<NewCharacterListener> characterAddedListener = Announcer.to(NewCharacterListener.class);
   private CharacterIdentifier currentCharacter;
+  private Announcer<CharacterReplacedListener> characterReplacedListener = Announcer.to(CharacterReplacedListener.class);
   private Announcer<IChangeListener> becomesDirtyAnnouncer = Announcer.to(IChangeListener.class);
   private Announcer<IChangeListener> becomesCleanAnnouncer = Announcer.to(IChangeListener.class);
   private IChangeListener dirtyListener = new IChangeListener() {
@@ -89,7 +92,37 @@ public class CharacterSystemModel implements ItemSystemModel {
     IItem item = persistenceModel.loadItem(identifier);
     character.setItem(item);
     initCharacterListening(item);
+    offerRebuild(identifier, item);
     return item;
+  }
+
+  public void whenCharacterIsReplaced(CharacterReplacedListener listener) {
+    characterReplacedListener.addListener(listener);
+  }
+
+  private void offerRebuild(final CharacterIdentifier identifier, IItem item) {
+    ICharacter character = (ICharacter) item.getItemData();
+    for (Object additionalModel : character.getExtendedConfiguration().getAdditionalModels()) {
+      if (additionalModel instanceof IRebuildingModel) {
+        ((IRebuildingModel) additionalModel).setRebuilder(new CharacterRebuilder(persistenceModel, model,
+                modelsByIdentifier.get(identifier), new CharacterRebuilder.Replacement() {
+          @Override
+          public void replace(IItem oldItem, IItem newItem) {
+            swap(identifier, oldItem, newItem);
+          }
+        }));
+      }
+    }
+  }
+
+  private void swap(CharacterIdentifier identifier, IItem oldItem, IItem newItem) {
+    CharacterModel character = modelsByIdentifier.get(identifier);
+    oldItem.removeDirtyListener(dirtyListener);
+    character.setItem(newItem);
+    initCharacterListening(newItem);
+    offerRebuild(identifier, newItem);
+    characterReplacedListener.announce().replaced(identifier, newItem);
+    character.announceFeaturesChange();
   }
 
   private void initCharacterListening(IItem item) {
@@ -147,6 +180,7 @@ public class CharacterSystemModel implements ItemSystemModel {
         CharacterModel character = new CharacterModel(identifier, item);
         modelsByIdentifier.put(identifier, character);
         characterAddedListener.announce().added(character);
+        offerRebuild(identifier, item);
       }
     };
     new NewItemCommand(retrieveCharacterItemType(model), model, resources, receiver).execute();

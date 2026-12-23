@@ -1,6 +1,9 @@
 package net.sf.anathema.character.platform.module.perspective;
 
 import net.sf.anathema.character.perspective.CharacterGridPresenter;
+import net.sf.anathema.character.perspective.CharacterReplacedListener;
+import net.sf.anathema.character.perspective.model.CharacterIdentifier;
+import net.sf.anathema.framework.repository.IItem;
 import net.sf.anathema.character.perspective.CharacterStackBridge;
 import net.sf.anathema.character.perspective.CharacterStackPresenter;
 import net.sf.anathema.character.perspective.ShowOnSelect;
@@ -33,6 +36,13 @@ public class CharacterSystemPerspective implements Perspective {
     CharacterViewFactory viewFactory = new CharacterViewFactory(resources, applicationModel);
     CharacterStackBridge bridge = new CharacterStackSwingBridge(viewFactory, view.getStackView());
     CharacterStackPresenter stackPresenter = new CharacterStackPresenter(bridge, systemModel);
+    final CharacterStackPresenter replacingPresenter = stackPresenter;
+    systemModel.whenCharacterIsReplaced(new CharacterReplacedListener() {
+      @Override
+      public void replaced(CharacterIdentifier identifier, IItem item) {
+        replacingPresenter.replaceViewForCharacter(identifier, item);
+      }
+    });
     ShowOnSelect showOnSelect = new ShowOnSelect(stackPresenter);
     CharacterGridPresenter gridPresenter = new CharacterGridPresenter(systemModel, view.getGridView(), showOnSelect, resources);
     gridPresenter.initPresentation();

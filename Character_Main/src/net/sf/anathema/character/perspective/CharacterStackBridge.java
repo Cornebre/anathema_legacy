@@ -7,5 +7,7 @@ public interface CharacterStackBridge {
 
   void addViewForCharacter(CharacterIdentifier identifier, IItem item);
 
+  void removeViewForCharacter(CharacterIdentifier identifier);
+
   void showCharacterView(CharacterIdentifier identifier);
 }

@@ -88,6 +88,15 @@ public class GracePresenter implements Presenter {
         }
       });
     }
+    nobleButton = view.addNobleButton(resources.getString("FairFolk.Noble.Button"), new Runnable() {
+      @Override
+      public void run() {
+        NobleConversion conversion = new NobleConversionDialog(resources, model).show(nobleButton);
+        if (conversion != null) {
+          model.getRebuilder().rebuild(conversion, resources.getString("FairFolk.Noble.SpentEntry"), "before-noble.bak");
+        }
+      }
+    });
     context.getCharacterListening().addChangeListener(new DedicatedCharacterChangeAdapter() {
       @Override
       public void experiencedChanged(boolean experienced) {
@@ -108,6 +117,7 @@ public class GracePresenter implements Presenter {
     updateButtons();
   }
 
+  private javax.swing.JButton nobleButton;
   private javax.swing.JPanel casteAbilityPanel;
   private java.util.List<? extends net.sf.anathema.character.generic.traits.ITraitType> shownAbilities = new java.util.ArrayList<>();
   private final java.util.Map<net.sf.anathema.character.generic.traits.ITraitType, javax.swing.JCheckBox> abilityBoxes = new java.util.LinkedHashMap<>();
@@ -151,6 +161,7 @@ public class GracePresenter implements Presenter {
 
   private void updateButtons() {
     updateCasteAbilities();
+    nobleButton.setVisible(model.canBecomeNoble());
     if (model.offersInversion()) {
       view.setInversionEnabled(model.canInvert());
     }

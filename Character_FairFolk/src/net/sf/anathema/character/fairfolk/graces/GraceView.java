@@ -44,6 +44,20 @@ public class GraceView implements IView, IGraceView {
     inversionButton.setEnabled(enabled);
   }
 
+  @Override
+  public javax.swing.JButton addNobleButton(String label, final Runnable action) {
+    javax.swing.JButton button = new javax.swing.JButton(label);
+    button.addActionListener(new java.awt.event.ActionListener() {
+      @Override
+      public void actionPerformed(java.awt.event.ActionEvent e) {
+        action.run();
+      }
+    });
+    button.setVisible(false);
+    getComponent().add(button);
+    return button;
+  }
+
   private JPanel feedingPanel;
 
   @Override

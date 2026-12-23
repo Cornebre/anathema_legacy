@@ -58,6 +58,10 @@ public class CharacterModel {
     featuresChangeAnnouncer.addListener(listener);
   }
 
+  public void announceFeaturesChange() {
+    featuresChangeAnnouncer.announce().changeOccurred();
+  }
+
   private class AnnouncingChangeListener implements IChangeListener {
     @Override
     public void changeOccurred() {

@@ -26,6 +26,12 @@ public class CharacterStackPresenter {
     model.setCurrentCharacter(identifier);
   }
 
+  public void replaceViewForCharacter(CharacterIdentifier identifier, IItem item) {
+    bridge.removeViewForCharacter(identifier);
+    bridge.addViewForCharacter(identifier, item);
+    showCharacter(identifier);
+  }
+
   public void addViewForCharacter(CharacterIdentifier identifier) {
     IItem item = model.loadItem(identifier);
     bridge.addViewForCharacter(identifier, item);
