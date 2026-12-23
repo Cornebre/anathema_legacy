@@ -25,4 +25,7 @@ public interface IPointCostCalculator {
   int getSpellCosts(ISpell spell, IBasicCharacterData basicCharacter, IGenericTraitCollection traitCollection);
 
   int getCharmCosts(ICharm charm, IBasicCharacterData basicCharacter, IGenericTraitCollection traitCollection);
+
+  /** A Charm of another character type: double the cost of a Favored Charm, whatever its trait (core book, p. 100 and 273). */
+  int getForeignCharmCosts(ICharm charm);
 }

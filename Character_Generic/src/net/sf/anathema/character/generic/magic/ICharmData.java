@@ -21,6 +21,9 @@ public interface ICharmData extends IMagicData {
   Identified UNRESTRICTED_ATTRIBUTE = new Identifier("Unrestricted");
   Identified NO_STYLE_ATTRIBUTE = new Identifier("NoStyle");
   Identified NATIVE = new Identifier("Native");
+  /** Creation-born may never learn Fair Folk Charms with this or the Unshaped-Only keyword (Fair Folk book, p. 92). */
+  Identified ASSUMPTION = new Identifier("Assumption");
+  Identified UNSHAPED_ONLY = new Identifier("Unshaped-Only");
   String FAVORED_CASTE_PREFIX = "FavoredCaste.";
   /** Attribute (value = character type id) of a charm that opens the charms of that type to its owner. */
   Identified PARRY_BONUS_ATTRIBUTE = new Identifier("ParryBonus");

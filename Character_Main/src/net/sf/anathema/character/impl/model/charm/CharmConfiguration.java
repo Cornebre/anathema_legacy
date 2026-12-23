@@ -78,6 +78,7 @@ public class CharmConfiguration implements ICharmConfiguration {
     }
   };
   private static final String FAIR_FOLK = "FairFolk";
+  private static final String FAE_BLOODED = "FaeBlooded";
   private final CharacterTypes characterTypes;
   private final ITemplateRegistry registry;
   private ILearningCharmGroup[] martialArtsGroups;
@@ -557,8 +558,22 @@ public class CharmConfiguration implements ICharmConfiguration {
     return context.getCharmContext().getCharmLearnStrategy();
   }
 
+  /** Fae-Blooded are filed with the Fair Folk, but are Creation-born. */
+  private boolean isCreationBorn() {
+    ITemplateType template = context.getBasicCharacterContext().getTemplateType();
+    return !FAIR_FOLK.equals(template.getCharacterType().getId()) || FAE_BLOODED.equals(template.getSubType().getId());
+  }
+
+  private boolean isForRakshaOnly(ICharm charm) {
+    return FAIR_FOLK.equals(charm.getCharacterType().getId()) &&
+            (charm.hasAttribute(ICharmData.ASSUMPTION) || charm.hasAttribute(ICharmData.UNSHAPED_ONLY));
+  }
+
   @Override
   public final boolean isLearnable(ICharm charm) {
+    if (isForRakshaOnly(charm) && isCreationBorn()) {
+      return false;
+    }
     if (isAlienCharm(charm)) {
       ICasteType casteType = context.getBasicCharacterContext().getCasteType();
       if (!getCharmTemplateForCharacterType().isAllowedAlienCharms(casteType) && !isAlienAccessGranted(charm)) {
