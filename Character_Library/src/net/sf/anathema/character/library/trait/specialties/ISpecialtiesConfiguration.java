@@ -12,7 +12,10 @@ public interface ISpecialtiesConfiguration {
 
   ISubTraitContainer getSpecialtiesContainer(ITraitType traitType);
 
-  /** Grants free specialty dots beyond the usual limit; negative numbers take them back. */
+  /**
+   * Grants free specialty dots; negative numbers take them back.
+   * Those of an Ability go beyond the usual limit, those of an Attribute count towards it and open its specialties.
+   */
   void addSpecialtyBonus(ITraitType traitType, int creationDots, int dots);
 
   /** The dots taken at creation that a bonus learned at creation pays for. */

@@ -1,7 +1,6 @@
 package net.sf.anathema.character.impl.persistence;
 
 import net.sf.anathema.character.impl.model.traits.creation.FavoredIncrementChecker;
-import net.sf.anathema.character.generic.framework.ITraitReference;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
@@ -10,7 +9,6 @@ import net.sf.anathema.character.library.trait.specialties.DefaultTraitReference
 import net.sf.anathema.character.library.trait.specialties.ISpecialtiesConfiguration;
 import net.sf.anathema.character.library.trait.specialties.SubTraitReference;
 import net.sf.anathema.character.library.trait.subtrait.ISubTrait;
-import net.sf.anathema.character.library.trait.subtrait.ISubTraitContainer;
 import net.sf.anathema.character.library.trait.visitor.IAggregatedTrait;
 import net.sf.anathema.character.library.trait.visitor.IDefaultTrait;
 import net.sf.anathema.character.library.trait.visitor.ITraitVisitor;
@@ -22,13 +20,12 @@ import org.dom4j.Element;
 import java.util.List;
 
 import static net.sf.anathema.character.impl.persistence.ICharacterXmlConstants.ATTRIB_FAVORED;
-import static net.sf.anathema.character.impl.persistence.ICharacterXmlConstants.ATTRIB_NAME;
 import static net.sf.anathema.character.impl.persistence.ICharacterXmlConstants.TAG_ABILITIES;
-import static net.sf.anathema.character.impl.persistence.ICharacterXmlConstants.TAG_SPECIALTY;
 
 public class AbilityConfigurationPersister {
 
   private final TraitPersister persister = new TraitPersister();
+  private final SpecialtiesPersister specialtiesPersister = new SpecialtiesPersister();
 
   public void save(Element parent, ICoreTraitConfiguration configuration) {
     Element abilitiesElement = parent.addElement(TAG_ABILITIES);
@@ -54,7 +51,7 @@ public class AbilityConfigurationPersister {
               throw new PersistenceException("No element found for SubTrait " + subTrait.getName());
             }
             SubTraitReference reference = new SubTraitReference(subTrait);
-            saveSpecialties(specialtyConfiguration, subTraitElement, reference);
+            specialtiesPersister.save(subTraitElement, specialtyConfiguration, reference);
           }
         } catch (PersistenceException e) {
           throw new RuntimeException(e);
@@ -64,7 +61,7 @@ public class AbilityConfigurationPersister {
       @Override
       public void visitDefaultTrait(IDefaultTrait visitedTrait) {
         DefaultTraitReference reference = new DefaultTraitReference(visitedTrait);
-        saveSpecialties(specialtyConfiguration, abilityElement, reference);
+        specialtiesPersister.save(abilityElement, specialtyConfiguration, reference);
       }
     });
   }
@@ -76,13 +73,6 @@ public class AbilityConfigurationPersister {
       }
     }
     return null;
-  }
-
-  private void saveSpecialties(ISpecialtiesConfiguration specialtyConfiguration, Element abilityElement, ITraitReference reference) {
-    for (ISubTrait specialty : specialtyConfiguration.getSpecialtiesContainer(reference).getSubTraits()) {
-      Element specialtyElement = persister.saveTrait(abilityElement, TAG_SPECIALTY, specialty);
-      specialtyElement.addAttribute(ATTRIB_NAME, specialty.getName());
-    }
   }
 
   public void load(Element parent, ICoreTraitConfiguration configuration) throws PersistenceException {
@@ -109,7 +99,7 @@ public class AbilityConfigurationPersister {
             if (subTraitElement == null) {
               return;
             }
-            loadSpecialties(subTraitElement, specialtyConfiguration, new SubTraitReference(subTrait));
+            specialtiesPersister.load(subTraitElement, specialtyConfiguration, new SubTraitReference(subTrait));
           }
 
         } catch (PersistenceException e) {
@@ -120,21 +110,11 @@ public class AbilityConfigurationPersister {
       @Override
       public void visitDefaultTrait(IDefaultTrait visitedTrait) {
         try {
-          loadSpecialties(abilityElement, specialtyConfiguration, new DefaultTraitReference(visitedTrait));
+          specialtiesPersister.load(abilityElement, specialtyConfiguration, new DefaultTraitReference(visitedTrait));
         } catch (PersistenceException e) {
           throw new RuntimeException(e);
         }
       }
     });
-  }
-
-  private void loadSpecialties(Element abilityElement, ISpecialtiesConfiguration specialtyConfiguration, ITraitReference reference) throws
-          PersistenceException {
-    List<Element> specialtyElements = ElementUtilities.elements(abilityElement, TAG_SPECIALTY);
-    for (Element specialtyElement : specialtyElements) {
-      String specialtyName = specialtyElement.attributeValue(ATTRIB_NAME);
-      ISubTrait specialty = specialtyConfiguration.getSpecialtiesContainer(reference).restoreSubTrait(specialtyName);
-      persister.restoreTrait(specialtyElement, specialty);
-    }
   }
 }

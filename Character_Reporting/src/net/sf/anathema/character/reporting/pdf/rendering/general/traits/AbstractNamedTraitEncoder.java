@@ -3,7 +3,9 @@ package net.sf.anathema.character.reporting.pdf.rendering.general.traits;
 import com.itextpdf.text.pdf.PdfContentByte;
 import net.sf.anathema.character.generic.framework.resources.TraitInternationalizer;
 import net.sf.anathema.character.generic.traits.INamedGenericTrait;
+import net.sf.anathema.character.generic.character.IGenericCharacter;
 import net.sf.anathema.character.generic.traits.ITraitType;
+import net.sf.anathema.character.generic.traits.groups.IIdentifiedTraitTypeGroup;
 import net.sf.anathema.character.reporting.pdf.content.stats.IValuedTraitReference;
 import net.sf.anathema.character.reporting.pdf.content.stats.NamedGenericTraitReference;
 import net.sf.anathema.character.reporting.pdf.rendering.extent.Position;
@@ -11,6 +13,7 @@ import net.sf.anathema.character.reporting.pdf.rendering.graphics.SheetGraphics;
 import net.sf.anathema.lib.resources.Resources;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.SUBSECTION_FONT_SIZE;
@@ -30,9 +33,17 @@ public abstract class AbstractNamedTraitEncoder {
 
   protected int getLineCount(String title, float height) {
     if (title != null) {
-      height -= SUBSECTION_FONT_SIZE * 1.5f;
+      height -= getHeaderHeight();
     }
     return (int) (height / traitEncoder.getTraitHeight());
+  }
+
+  protected final float getHeaderHeight() {
+    return SUBSECTION_FONT_SIZE * 1.5f;
+  }
+
+  protected final float getLineHeight() {
+    return traitEncoder.getTraitHeight();
   }
 
   protected float drawNamedTraitSection(SheetGraphics graphics, String title, IValuedTraitReference[] traits, Position position, float width, float height, int dotCount) {
@@ -64,11 +75,21 @@ public abstract class AbstractNamedTraitEncoder {
   private final float drawSubsectionHeader(SheetGraphics graphics, String text, Position position, float width) {
     setSubsectionFont(graphics);
     graphics.drawText(text, new Position(position.x + width / 2, position.y), PdfContentByte.ALIGN_CENTER);
-    return SUBSECTION_FONT_SIZE * 1.5f;
+    return getHeaderHeight();
   }
 
   protected final void setSubsectionFont(SheetGraphics graphics) {
     graphics.setSubsectionFont();
+  }
+
+  protected final IValuedTraitReference[] getSpecialties(IGenericCharacter character, IIdentifiedTraitTypeGroup[] groups) {
+    List<IValuedTraitReference> references = new ArrayList<>();
+    for (IIdentifiedTraitTypeGroup group : groups) {
+      for (ITraitType traitType : group.getAllGroupTypes()) {
+        Collections.addAll(references, getTraitReferences(character.getSpecialties(traitType), traitType));
+      }
+    }
+    return references.toArray(new IValuedTraitReference[references.size()]);
   }
 
   protected final IValuedTraitReference[] getTraitReferences(INamedGenericTrait[] traits, ITraitType type) {

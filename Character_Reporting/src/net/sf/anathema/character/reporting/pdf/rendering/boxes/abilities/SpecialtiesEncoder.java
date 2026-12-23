@@ -1,8 +1,6 @@
 package net.sf.anathema.character.reporting.pdf.rendering.boxes.abilities;
 
 import net.sf.anathema.character.generic.character.IGenericCharacter;
-import net.sf.anathema.character.generic.traits.ITraitType;
-import net.sf.anathema.character.generic.traits.groups.IIdentifiedTraitTypeGroup;
 import net.sf.anathema.character.reporting.pdf.content.ReportSession;
 import net.sf.anathema.character.reporting.pdf.content.stats.IValuedTraitReference;
 import net.sf.anathema.character.reporting.pdf.rendering.extent.Position;
@@ -12,9 +10,7 @@ import net.sf.anathema.character.reporting.pdf.rendering.general.traits.PdfTrait
 import net.sf.anathema.character.reporting.pdf.rendering.graphics.SheetGraphics;
 import net.sf.anathema.lib.resources.Resources;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import static net.sf.anathema.character.reporting.pdf.rendering.page.IVoidStateFormatConstants.LINE_HEIGHT;
 
 public class SpecialtiesEncoder extends AbstractNamedTraitEncoder implements INamedTraitEncoder {
 
@@ -29,17 +25,19 @@ public class SpecialtiesEncoder extends AbstractNamedTraitEncoder implements INa
   public float encode(SheetGraphics graphics, ReportSession session, Position position, float width, float height) {
     IGenericCharacter character = session.getCharacter();
     String title = getResources().getString("Sheet.AbilitySubHeader.Specialties");
-    List<IValuedTraitReference> references = new ArrayList<>();
-    for (IIdentifiedTraitTypeGroup group : character.getAbilityTypeGroups()) {
-      for (ITraitType traitType : group.getAllGroupTypes()) {
-        Collections.addAll(references, getTraitReferences(character.getSpecialties(traitType), traitType));
-      }
+    IValuedTraitReference[] specialties = getSpecialties(character, character.getAbilityTypeGroups());
+    IValuedTraitReference[] attributeSpecialties = getSpecialties(character, character.getAttributeTypeGroups());
+    int abilityLines = specialtyCount > 0 ? specialtyCount : getLineCount(title, height);
+    if (attributeSpecialties.length == 0) {
+      return _drawNamedTraitSection(graphics, title, specialties, position, width, abilityLines, 3);
     }
-    IValuedTraitReference[] specialties = references.toArray(new IValuedTraitReference[references.size()]);
-    if (specialtyCount > 0) {
-      return _drawNamedTraitSection(graphics, title, specialties, position, width, specialtyCount, 3);
-    } else {
-      return drawNamedTraitSection(graphics, title, specialties, position, width, height, 3);
-    }
+    //the height includes the gap above; the gap between the sections and the second header are lost as well
+    int allLines = getLineCount(title, height + getLineHeight() - 2 * LINE_HEIGHT - getHeaderHeight());
+    int attributeLines = Math.min(attributeSpecialties.length, Math.max(0, allLines - Math.min(specialties.length, abilityLines)));
+    abilityLines = Math.min(abilityLines, allLines - attributeLines);
+    float encodedHeight = _drawNamedTraitSection(graphics, title, specialties, position, width, abilityLines, 3) + LINE_HEIGHT;
+    String attributeTitle = getResources().getString("Sheet.AbilitySubHeader.AttributeSpecialties");
+    Position attributePosition = new Position(position.x, position.y - encodedHeight);
+    return encodedHeight + _drawNamedTraitSection(graphics, attributeTitle, attributeSpecialties, attributePosition, width, attributeLines, 3);
   }
 }

@@ -127,6 +127,8 @@ public class CharmConfigurationPersister {
       Element groupElement = (Element) groupObjectElement;
       loadCharmFromConfiguration(charmConfiguration, groupElement, specialPersister);
     }
+    //the charms were learned without announcement
+    charmConfiguration.updateAttributeSpecialties();
     loadCombos(charmsElement, character.getCombos(), charmConfiguration);
     loadFilters(charmsElement, character);
   }

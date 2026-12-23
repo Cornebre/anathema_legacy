@@ -84,7 +84,7 @@ public class CoreTraitConfiguration extends AbstractTraitCollection implements I
     }
     this.backgrounds = new BackgroundConfiguration(new BackgroundArbitrator(template),
             traitTemplateCollection.getTraitTemplateFactory(), traitContext, backgroundRegistry, modelContext);
-    this.specialtyConfiguration = new SpecialtiesConfiguration(this, abilityTraitGroups, modelContext);
+    this.specialtyConfiguration = new SpecialtiesConfiguration(this, abilityTraitGroups, attributeTraitGroups, modelContext);
     getTrait(OtherTraitType.Essence).addCurrentValueListener(
             new EssenceLimitationListener(new AllTraits(), modelContext));
   }

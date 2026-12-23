@@ -114,6 +114,7 @@
           <charmtype type="Permanent" />
           <genericCharmAttribute attribute="Excellency" />
           <charmAttribute attribute="Mortal" />
+          <charmAttribute attribute="AttributeSpecialties" />
           <source source="Lunars2nd" />
      </genericCharm>
 	

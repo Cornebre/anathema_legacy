@@ -13,6 +13,7 @@ import net.sf.anathema.character.generic.template.points.AttributeGroupPriority;
 import net.sf.anathema.character.impl.generic.GenericCharacter;
 import net.sf.anathema.character.impl.model.advance.models.AbstractAdditionalSpendingModel;
 import net.sf.anathema.character.impl.model.creation.bonus.ability.AbilityCostCalculator;
+import net.sf.anathema.character.impl.model.creation.bonus.ability.AttributeSpecialtyCostCalculator;
 import net.sf.anathema.character.impl.model.creation.bonus.ability.DefaultAbilityBonusModel;
 import net.sf.anathema.character.impl.model.creation.bonus.ability.FavoredAbilityBonusModel;
 import net.sf.anathema.character.impl.model.creation.bonus.ability.FavoredAbilityPickModel;
@@ -57,6 +58,7 @@ public class BonusPointManagement implements IBonusPointManagement {
   private final AttributeCostCalculator attributeCalculator;
   private final VirtueCostCalculator virtueCalculator;
   private final BackgroundBonusPointCostCalculator backgroundCalculator;
+  private final AttributeSpecialtyCostCalculator attributeSpecialtyCalculator;
   private final MagicCostCalculator magicCalculator;
   private final IDefaultTrait willpower;
   private final BonusPointCosts cost;
@@ -84,6 +86,7 @@ public class BonusPointManagement implements IBonusPointManagement {
     this.abilityCalculator =
             new AbilityCostCalculator(traitConfiguration, creationPoints.getAbilityCreationPoints(), creationPoints.getSpecialtyCreationPoints(),
                     cost, bonusAdditionalPools);
+    this.attributeSpecialtyCalculator = new AttributeSpecialtyCostCalculator(traitConfiguration, cost, bonusAdditionalPools);
     this.attributeCalculator =
             new AttributeCostCalculator(traitConfiguration, creationPoints.getAttributeCreationPoints(), cost, bonusAdditionalPools, merits);
     this.backgroundCalculator = new BackgroundBonusPointCostCalculator(bonusAdditionalPools, traitConfiguration.getBackgrounds(), cost,
@@ -104,6 +107,7 @@ public class BonusPointManagement implements IBonusPointManagement {
     bonusAdditionalPools.reset();
     backgroundCalculator.calculateBonusPoints();
     abilityCalculator.calculateCosts();
+    attributeSpecialtyCalculator.calculateCosts();
     attributeCalculator.calculateAttributeCosts();
     virtueCalculator.calculateVirtuePoints();
     magicCalculator.calculateMagicCosts();
@@ -134,7 +138,7 @@ public class BonusPointManagement implements IBonusPointManagement {
   }
 
   private int getTotalBonusPointsSpent() {
-    return attributeCalculator.getBonusPoints() + getDefaultAbilityModel().getSpentBonusPoints() + abilityCalculator.getSpecialtyBonusPointCosts() +
+    return attributeCalculator.getBonusPoints() + getDefaultAbilityModel().getSpentBonusPoints() + getSpecialtiesModel().getSpentBonusPoints() +
             getDefaultCharmModel().getSpentBonusPoints() + getBackgroundModel().getSpentBonusPoints() + getVirtueModel().getSpentBonusPoints() +
             willpowerBonusPoints + essenceBonusPoints + bonusPointCalculator.getAdditionalModelModel().getValue();
   }
@@ -164,7 +168,7 @@ public class BonusPointManagement implements IBonusPointManagement {
   }
 
   public ISpendingModel getSpecialtiesModel() {
-    return new SpecialtyBonusModel(abilityCalculator, creationPoints);
+    return new SpecialtyBonusModel(abilityCalculator, attributeSpecialtyCalculator, creationPoints);
   }
 
   @Override

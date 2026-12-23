@@ -38,12 +38,12 @@ public class SpecialtiesContainer extends AbstractSubTraitContainer {
     return bonus.getLimit(this);
   }
 
-  void bonusChanged(int additionalDots) {
+  void bonusChanged(int additionalDots, int additionalCap) {
     if (additionalDots < 0) {
       removeExcessDots();
     }
     for (ISubTrait specialty : getSubTraits()) {
-      ((Specialty) specialty).applyCapModifier(additionalDots);
+      ((Specialty) specialty).applyCapModifier(additionalCap);
     }
     fireSubTraitValueChangedEvent();
   }
@@ -85,7 +85,7 @@ public class SpecialtiesContainer extends AbstractSubTraitContainer {
   @Override
   public ISubTrait createSubTrait(String name) {
     Specialty specialty = new Specialty(this, reference, name, traitContext);
-    specialty.applyCapModifier(bonus.getDots());
+    specialty.applyCapModifier(bonus.getCapModifier());
     return specialty;
   }
 }

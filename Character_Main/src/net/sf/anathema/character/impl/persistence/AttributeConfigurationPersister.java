@@ -6,6 +6,7 @@ import net.sf.anathema.character.library.trait.DefaultTrait;
 import net.sf.anathema.character.library.trait.ITrait;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
 import net.sf.anathema.character.library.trait.persistence.TraitPersister;
+import net.sf.anathema.character.library.trait.specialties.DefaultTraitReference;
 import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
 import net.sf.anathema.lib.exception.PersistenceException;
 import net.sf.anathema.lib.xml.ElementUtilities;
@@ -19,6 +20,7 @@ import static net.sf.anathema.character.impl.persistence.ICharacterXmlConstants.
 public class AttributeConfigurationPersister {
 
   private final TraitPersister persister = new TraitPersister();
+  private final SpecialtiesPersister specialtiesPersister = new SpecialtiesPersister();
 
   public void save(Element parent, ICoreTraitConfiguration traitConfiguration) {
     Element attributeElement = parent.addElement(TAG_ATTRIBUTES);
@@ -38,6 +40,7 @@ public class AttributeConfigurationPersister {
             ElementUtilities.addAttribute(attributeElement, ATTRIB_FAVORED, attributeTrait.getFavorization().isFavored());
           }
         }
+        specialtiesPersister.save(attributeElement, traitConfiguration.getSpecialtyConfiguration(), new DefaultTraitReference(attribute));
       }
     }
   }
@@ -58,6 +61,7 @@ public class AttributeConfigurationPersister {
       if (ElementUtilities.getBooleanAttribute(attributeElement, ATTRIB_FAVORED, false)) {
         attribute.getFavorization().setFavored(true);
       }
+      specialtiesPersister.load(attributeElement, configuration.getSpecialtyConfiguration(), new DefaultTraitReference(attribute));
     }
   }
 }

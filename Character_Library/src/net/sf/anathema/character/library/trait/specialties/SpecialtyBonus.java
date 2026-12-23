@@ -37,11 +37,17 @@ class SpecialtyBonus {
     return SpecialtiesContainer.ALLOWED_SPECIALTY_COUNT + Math.max(0, available);
   }
 
+  /** How far the bonus raises the maximum of a single specialty. */
+  int getCapModifier() {
+    return dots;
+  }
+
   void add(int additionalCreationDots, int additionalDots) {
+    int previousCapModifier = getCapModifier();
     creationDots += additionalCreationDots;
     dots += additionalDots;
     for (SpecialtiesContainer container : new ArrayList<>(containers)) {
-      container.bonusChanged(additionalDots);
+      container.bonusChanged(additionalDots, getCapModifier() - previousCapModifier);
     }
   }
 }

@@ -50,8 +50,9 @@ public class FavorableTraitContentEncoder<C extends FavorableTraitContent> exten
     float height = yPosition - bottom;
     for (INamedTraitEncoder encoder : namedTraitEncoders) {
       yPosition -= IVoidStateFormatConstants.LINE_HEIGHT;
-      yPosition -= encoder.encode(graphics, reportSession, new Position(position.x, yPosition), width, height);
-      height -= IVoidStateFormatConstants.LINE_HEIGHT;
+      float encodedHeight = encoder.encode(graphics, reportSession, new Position(position.x, yPosition), width, height);
+      yPosition -= encodedHeight;
+      height -= IVoidStateFormatConstants.LINE_HEIGHT + encodedHeight;
     }
   }
 

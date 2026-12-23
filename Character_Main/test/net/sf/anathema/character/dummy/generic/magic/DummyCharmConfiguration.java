@@ -162,6 +162,11 @@ public class DummyCharmConfiguration implements ICharmConfiguration {
     return null;
   }
 
+  @Override
+  public void updateAttributeSpecialties() {
+    // Nothing to do
+  }
+
   public void setGroups(ILearningCharmGroup... groups) {
     this.groups = groups;
   }

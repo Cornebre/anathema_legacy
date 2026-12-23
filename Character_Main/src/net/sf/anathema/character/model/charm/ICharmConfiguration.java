@@ -50,4 +50,7 @@ public interface ICharmConfiguration extends CharmFilterContainer, IExtendedChar
   ILearningCharmGroup getGroup(String characterType, String groupName);
 
   ISpecialCharm[] getSpecialCharms();
+
+  /** Opens and closes the specialties of Attributes according to the learned charms. */
+  void updateAttributeSpecialties();
 }

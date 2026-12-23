@@ -11,8 +11,6 @@ import net.sf.anathema.character.library.ITraitFavorization;
 import net.sf.anathema.character.library.trait.AbstractFavorableTraitCostCalculator;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
-import net.sf.anathema.character.library.trait.specialties.ISpecialtiesConfiguration;
-import net.sf.anathema.character.library.trait.subtrait.ISubTrait;
 import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
 
 import java.util.ArrayList;
@@ -52,7 +50,7 @@ public class AbilityCostCalculator extends AbstractFavorableTraitCostCalculator 
   }
 
   private void calculateSpecialtyCosts() {
-    IGenericSpecialty[] specialties = createGenericSpecialties();
+    IGenericSpecialty[] specialties = PaidSpecialties.collect(traitConfiguration.getSpecialtyConfiguration(), getTraits());
     specialtyDotSum = specialtyCalculator.getSpecialtyPointsSpent(specialties);
     specialtyBonusPointCosts = specialtyCalculator.getSpecialtyCosts(specialties);
     additionalPools.spendOn(specialties, costs);
@@ -63,21 +61,6 @@ public class AbilityCostCalculator extends AbstractFavorableTraitCostCalculator 
     super.clear();
     specialtyDotSum = 0;
     specialtyBonusPointCosts = 0;
-  }
-
-  private IGenericSpecialty[] createGenericSpecialties() {
-    List<IGenericSpecialty> specialties = new ArrayList<>();
-    for (IFavorableTrait ability : getTraits()) {
-      ISpecialtiesConfiguration specialtyConfiguration = traitConfiguration.getSpecialtyConfiguration();
-      int dots = -specialtyConfiguration.getFreeCreationDots(ability.getType());
-      for (ISubTrait specialty : specialtyConfiguration.getSpecialtiesContainer(ability.getType()).getSubTraits()) {
-        dots += specialty.getCalculationValue();
-      }
-      for (int index = 0; index < dots; index++) {
-        specialties.add(new GenericSpecialty(ability));
-      }
-    }
-    return specialties.toArray(new IGenericSpecialty[specialties.size()]);
   }
 
   @Override

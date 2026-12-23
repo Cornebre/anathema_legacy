@@ -5,6 +5,7 @@ import net.sf.anathema.character.dummy.generic.DummyCharacterModelContext;
 import net.sf.anathema.character.generic.traits.ITraitType;
 import net.sf.anathema.character.generic.traits.groups.IIdentifiedCasteTraitTypeGroup;
 import net.sf.anathema.character.generic.traits.groups.IIdentifiedTraitTypeGroup;
+import net.sf.anathema.character.generic.traits.groups.ITraitTypeGroup;
 import net.sf.anathema.character.generic.traits.groups.IdentifiedAttributeTypeGroup;
 import net.sf.anathema.character.generic.traits.groups.IdentifiedTraitTypeGroup;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
@@ -83,7 +84,7 @@ public class DummyCoreTraitConfiguration extends AbstractTraitCollection impleme
   @Override
   public ISpecialtiesConfiguration getSpecialtyConfiguration() {
     if (specialtyConfiguration == null) {
-      specialtyConfiguration = new SpecialtiesConfiguration(this, getAbilityTypeGroups(), new DummyCharacterModelContext());
+      specialtyConfiguration = new SpecialtiesConfiguration(this, getAbilityTypeGroups(), new ITraitTypeGroup[0], new DummyCharacterModelContext());
     }
     return specialtyConfiguration;
   }

@@ -25,6 +25,8 @@ public interface ICharmData extends IMagicData {
   /** Attribute (value = character type id) of a charm that opens the charms of that type to its owner. */
   Identified PARRY_BONUS_ATTRIBUTE = new Identifier("ParryBonus");
   Identified SPECIALTY_BONUS_ATTRIBUTE = new Identifier("SpecialtyBonus");
+  /** Attribute of a charm that opens the specialties of the Attribute it is based on, with a free one. */
+  Identified ATTRIBUTE_SPECIALTIES_ATTRIBUTE = new Identifier("AttributeSpecialties");
   Identified GRANTS_ACCESS_ATTRIBUTE = new Identifier("GrantsAccess");
 
   ICharacterType getCharacterType();

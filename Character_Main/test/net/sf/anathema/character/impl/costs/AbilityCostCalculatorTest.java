@@ -1,18 +1,23 @@
 package net.sf.anathema.character.impl.costs;
 
 import net.sf.anathema.character.dummy.generic.DummyAdditionalBonusPointManagment;
+import net.sf.anathema.character.dummy.generic.DummyCharacterModelContext;
 import net.sf.anathema.character.dummy.trait.DummyCoreTraitConfiguration;
 import net.sf.anathema.character.generic.impl.template.points.AbilityCreationPoints;
 import net.sf.anathema.character.generic.impl.template.points.FixedValueRatingCosts;
 import net.sf.anathema.character.generic.template.experience.AbilityPointCosts;
 import net.sf.anathema.character.generic.template.experience.CurrentRatingCosts;
 import net.sf.anathema.character.generic.template.points.IFavorableTraitCreationPoints;
+import net.sf.anathema.character.generic.traits.ITraitType;
+import net.sf.anathema.character.generic.traits.groups.ITraitTypeGroup;
+import net.sf.anathema.character.generic.traits.groups.TraitTypeGroup;
 import net.sf.anathema.character.generic.traits.types.AbilityType;
 import net.sf.anathema.character.impl.model.creation.bonus.ability.AbilityCostCalculator;
 import net.sf.anathema.character.library.trait.FavorableTraitCost;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
 import net.sf.anathema.character.library.trait.specialties.ISpecialtiesConfiguration;
+import net.sf.anathema.character.library.trait.specialties.SpecialtiesConfiguration;
 import net.sf.anathema.character.library.trait.subtrait.ISubTrait;
 import net.sf.anathema.character.library.trait.subtrait.ISubTraitContainer;
 import org.junit.Before;
@@ -22,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 public class AbilityCostCalculatorTest extends AbstractBonusPointTestCase {
 
@@ -272,5 +278,22 @@ public class AbilityCostCalculatorTest extends AbstractBonusPointTestCase {
     assertEquals(3, calculator.getSpecialtyBonusPointCosts());
     specialties.addSpecialtyBonus(AbilityType.Melee, -2, -2);
     assertEquals(3, melee.getCurrentDotTotal());
+  }
+
+  @Test
+  public void testAttributeSpecialtiesNeedAGrantThatCountsTowardsTheLimit() {
+    ISpecialtiesConfiguration specialties = new SpecialtiesConfiguration(traitConfiguration, new ITraitTypeGroup[0],
+            new ITraitTypeGroup[]{new TraitTypeGroup(new ITraitType[]{AbilityType.Melee})}, new DummyCharacterModelContext());
+    ISubTraitContainer container = specialties.getSpecialtiesContainer(AbilityType.Melee);
+    assertNull(container.addSubTrait("Swords"));
+    specialties.addSpecialtyBonus(AbilityType.Melee, 1, 1);
+    ISubTrait swords = container.addSubTrait("Swords");
+    swords.setCurrentValue(3);
+    swords.setCurrentValue(4);
+    assertEquals(3, swords.getCurrentValue());
+    assertEquals(3, swords.getMaximalValue());
+    assertEquals(1, specialties.getFreeCreationDots(AbilityType.Melee));
+    specialties.addSpecialtyBonus(AbilityType.Melee, -1, -1);
+    assertEquals(0, container.getSubTraits().length);
   }
 }

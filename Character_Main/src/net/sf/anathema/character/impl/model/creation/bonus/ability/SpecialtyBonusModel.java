@@ -5,11 +5,14 @@ import net.sf.anathema.character.impl.model.advance.models.AbstractSpendingModel
 
 public class SpecialtyBonusModel extends AbstractSpendingModel {
   private final IAbilityCostCalculator abilityCalculator;
+  private final AttributeSpecialtyCostCalculator attributeCalculator;
   private final ICreationPoints creationPoints;
 
-  public SpecialtyBonusModel(IAbilityCostCalculator abilityCalculator, ICreationPoints creationPoints) {
+  public SpecialtyBonusModel(IAbilityCostCalculator abilityCalculator, AttributeSpecialtyCostCalculator attributeCalculator,
+                             ICreationPoints creationPoints) {
     super("Abilities", "Specialties");
     this.abilityCalculator = abilityCalculator;
+    this.attributeCalculator = attributeCalculator;
     this.creationPoints = creationPoints;
   }
 
@@ -20,7 +23,7 @@ public class SpecialtyBonusModel extends AbstractSpendingModel {
 
   @Override
   public int getSpentBonusPoints() {
-    return abilityCalculator.getSpecialtyBonusPointCosts();
+    return abilityCalculator.getSpecialtyBonusPointCosts() + attributeCalculator.getBonusPointCosts();
   }
 
   @Override

@@ -1,12 +1,15 @@
 package net.sf.anathema.character.impl.model.advance.models;
 
 import net.sf.anathema.character.generic.traits.ITraitType;
-import net.sf.anathema.character.generic.traits.groups.ITraitTypeGroup;
 import net.sf.anathema.character.generic.traits.groups.TraitTypeGroup;
 import net.sf.anathema.character.impl.model.advance.IPointCostCalculator;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
 import net.sf.anathema.character.library.trait.specialties.ISpecialtiesConfiguration;
 import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class SpecialtyExperienceModel extends AbstractIntegerValueModel {
 
@@ -27,15 +30,17 @@ public class SpecialtyExperienceModel extends AbstractIntegerValueModel {
   private int getSpecialtyCosts() {
     int experienceCosts = 0;
     ISpecialtiesConfiguration specialtyConfiguration = configuration.getSpecialtyConfiguration();
-    for (ITraitType abilityType : getAllAbilityTypes()) {
-      IFavorableTrait ability = configuration.getFavorableTrait(abilityType);
-      experienceCosts += specialtyConfiguration.getPaidExperienceDots(abilityType) * calculator.getSpecialtyCosts(ability.getFavorization().isCasteOrFavored());
+    for (ITraitType type : getAllTypes()) {
+      IFavorableTrait trait = configuration.getFavorableTrait(type);
+      experienceCosts += specialtyConfiguration.getPaidExperienceDots(type) * calculator.getSpecialtyCosts(trait.getFavorization().isCasteOrFavored());
     }
     return experienceCosts;
   }
 
-  private ITraitType[] getAllAbilityTypes() {
-    ITraitTypeGroup[] groups = configuration.getAbilityTypeGroups();
-    return TraitTypeGroup.getAllTraitTypes(groups);
+  private List<ITraitType> getAllTypes() {
+    List<ITraitType> types = new ArrayList<>();
+    Collections.addAll(types, TraitTypeGroup.getAllTraitTypes(configuration.getAbilityTypeGroups()));
+    Collections.addAll(types, TraitTypeGroup.getAllTraitTypes(configuration.getAttributeTypeGroups()));
+    return types;
   }
 }

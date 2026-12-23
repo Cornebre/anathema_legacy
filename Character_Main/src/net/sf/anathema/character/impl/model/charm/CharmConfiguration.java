@@ -39,6 +39,7 @@ import net.sf.anathema.character.model.charm.ILearningCharmGroup;
 import net.sf.anathema.character.model.charm.special.IMultiLearnableCharmConfiguration;
 import net.sf.anathema.character.model.charm.special.IMultipleEffectCharmConfiguration;
 import net.sf.anathema.character.model.health.IHealthConfiguration;
+import net.sf.anathema.character.model.traits.ICoreTraitConfiguration;
 import net.sf.anathema.character.presenter.magic.CharacterSourceBookFilter;
 import net.sf.anathema.character.presenter.magic.EssenceLevelCharmFilter;
 import net.sf.anathema.character.presenter.magic.ObtainableCharmFilter;
@@ -83,6 +84,7 @@ public class CharmConfiguration implements ICharmConfiguration {
   private final ICharmGroupArbitrator arbitrator;
   private List<ICharmFilter> filterSet = new ArrayList<>();
   private PrerequisiteModifyingCharms prerequisiteModifyingCharms;
+  private final AttributeSpecialtyGrants attributeSpecialtyGrants = new AttributeSpecialtyGrants();
 
   public CharmConfiguration(IHealthConfiguration health, ICharacterModelContext context, CharacterTypes characterTypes, ITemplateRegistry registry,
                             ICharmProvider provider) {
@@ -498,14 +500,22 @@ public class CharmConfiguration implements ICharmConfiguration {
     addCharmLearnListener(new CharmLearnAdapter() {
       @Override
       public void charmForgotten(ICharm charm) {
+        updateAttributeSpecialties();
         fireLearnConditionsChanged();
       }
 
       @Override
       public void charmLearned(ICharm charm) {
+        updateAttributeSpecialties();
         fireLearnConditionsChanged();
       }
     });
+  }
+
+  @Override
+  public void updateAttributeSpecialties() {
+    attributeSpecialtyGrants.update(((ICoreTraitConfiguration) context.getTraitCollection()).getSpecialtyConfiguration(),
+            getLearnedCharms(false), getLearnedCharms(true));
   }
 
   private void verifyCharms() {

@@ -47,6 +47,10 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 - With `<charmAttribute attribute="TraitBonus"/>`, an option named after an Attribute (or `AAndB`) gives a free dot that also raises its maximum (Glorious Hero Form).
 - With `<charmAttribute attribute="SpecialtyBonus" value="n"/>`, an option named after an Ability (`AbilityType`) gives it `n` free specialty dots beyond the usual three (Surpassing Excellence). All Crafts share one bonus.
 
+## Attribute specialties
+- `<charmAttribute attribute="AttributeSpecialties"/>` on a charm opens the specialties of the Attribute it is based on (its first prerequisite), with one free dot that counts towards the usual three (Lunar Flawless (Attribute) Focus). Without such a charm Attributes have none.
+- The free creation specialties only pay for Abilities; Attribute ones cost bonus points as Ability ones, rounded on their own.
+
 ## Cross-type charm access
 - `<charmAttribute attribute="GrantsAccess" value="<CharacterTypeId>"/>` on a charm opens that type's charms to a character who knows it (like the Eclipse caste). If the charm is a `<subeffects>` charm, only charms whose prerequisites include a trait named like a learned sub-effect (e.g. a Yozi) open.
 

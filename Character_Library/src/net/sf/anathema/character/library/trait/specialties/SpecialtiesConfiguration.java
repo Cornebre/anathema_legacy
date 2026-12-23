@@ -36,10 +36,18 @@ public class SpecialtiesConfiguration implements ISpecialtiesConfiguration {
   private String currentName;
   private ITraitReference currentType;
 
-  public SpecialtiesConfiguration(ITraitCollection traitCollection, ITraitTypeGroup[] groups,
-                                  ICharacterModelContext context) {
+  public SpecialtiesConfiguration(ITraitCollection traitCollection, ITraitTypeGroup[] abilityGroups,
+                                  ITraitTypeGroup[] attributeGroups, ICharacterModelContext context) {
     this.context = context;
-    ITraitType[] traitTypes = TraitTypeGroup.getAllTraitTypes(groups);
+    ITraitType[] attributeTypes = TraitTypeGroup.getAllTraitTypes(attributeGroups);
+    for (ITraitType attributeType : attributeTypes) {
+      bonusByType.put(attributeType, new SpecialtyUnlock());
+    }
+    initializeTraits(traitCollection, TraitTypeGroup.getAllTraitTypes(abilityGroups));
+    initializeTraits(traitCollection, attributeTypes);
+  }
+
+  private void initializeTraits(ITraitCollection traitCollection, ITraitType[] traitTypes) {
     for (ITrait trait : traitCollection.getTraits(traitTypes)) {
       trait.accept(new ITraitVisitor() {
         @Override

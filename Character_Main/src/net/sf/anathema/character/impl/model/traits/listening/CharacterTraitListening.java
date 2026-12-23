@@ -65,7 +65,6 @@ public class CharacterTraitListening {
   private void initAbilityListening() {
     ITraitTypeGroup[] groups = traitConfiguration.getAbilityTypeGroups();
     ITraitType[] allAbilityTypes = TraitTypeGroup.getAllTraitTypes(groups);
-    ISpecialtiesConfiguration specialtyConfiguration = traitConfiguration.getSpecialtyConfiguration();
     for (ITraitType traitType : allAbilityTypes) {
       IFavorableTrait ability = traitConfiguration.getFavorableTrait(traitType);
       listening.addTraitListening(ability);
@@ -75,23 +74,28 @@ public class CharacterTraitListening {
           listening.fireCharacterChanged();
         }
       });
-      specialtyConfiguration.getSpecialtiesContainer(traitType).addSubTraitListener(new ISubTraitListener() {
-        @Override
-        public void subTraitRemoved(ISubTrait specialty) {
-          listening.fireCharacterChanged();
-        }
-
-        @Override
-        public void subTraitAdded(ISubTrait specialty) {
-          listening.fireCharacterChanged();
-        }
-
-        @Override
-        public void subTraitValueChanged() {
-          listening.fireCharacterChanged();
-        }
-      });
+      initSpecialtyListening(traitType);
     }
+  }
+
+  private void initSpecialtyListening(ITraitType traitType) {
+    ISpecialtiesConfiguration specialtyConfiguration = traitConfiguration.getSpecialtyConfiguration();
+    specialtyConfiguration.getSpecialtiesContainer(traitType).addSubTraitListener(new ISubTraitListener() {
+      @Override
+      public void subTraitRemoved(ISubTrait specialty) {
+        listening.fireCharacterChanged();
+      }
+
+      @Override
+      public void subTraitAdded(ISubTrait specialty) {
+        listening.fireCharacterChanged();
+      }
+
+      @Override
+      public void subTraitValueChanged() {
+        listening.fireCharacterChanged();
+      }
+    });
   }
 
   private void initAttributeListening() {
@@ -99,6 +103,7 @@ public class CharacterTraitListening {
     ITraitType[] allAttributeTypes = TraitTypeGroup.getAllTraitTypes(groups);
     for (ITraitType traitType : allAttributeTypes) {
       IFavorableTrait attribute = traitConfiguration.getFavorableTrait(traitType);
+      initSpecialtyListening(traitType);
       listening.addTraitListening(attribute);
       attribute.getFavorization().addFavorableStateChangedListener(new IFavorableStateChangedListener() {
         @Override
