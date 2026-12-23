@@ -4,6 +4,7 @@ import net.sf.anathema.character.generic.magic.ICharm;
 import net.sf.anathema.character.generic.magic.charms.ICharmIdMap;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharm;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfiguration;
+import net.sf.anathema.character.generic.template.experience.IExperiencePointCosts;
 import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.charmtree.presenter.CharmFilterContainer;
 import net.sf.anathema.charmtree.presenter.view.ICharmGroupArbitrator;
@@ -19,7 +20,10 @@ public interface ICharmConfiguration extends CharmFilterContainer, IExtendedChar
 
   ICharacterType[] getCharacterTypes(boolean includeAlienTypes);
 
-  /** Whether a learned charm of this character gives access to the (alien) charm. */
+  /** The experience costs of the character type the charm belongs to. */
+  IExperiencePointCosts getNativeExperienceCosts(ICharm charm);
+
+  /** Whether a learned charm or an option of this character gives access to the (alien) charm. */
   boolean isAlienAccessGranted(ICharm charm);
 
   boolean hasGrantedAlienAccess();

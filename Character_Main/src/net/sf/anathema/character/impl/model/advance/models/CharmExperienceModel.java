@@ -3,7 +3,11 @@ package net.sf.anathema.character.impl.model.advance.models;
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.impl.model.advance.SorceryFocus;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterOptions;
+import net.sf.anathema.character.generic.impl.magic.MartialArtsUtilities;
 import net.sf.anathema.character.generic.magic.ICharm;
+import net.sf.anathema.character.impl.model.advance.CostAnalyzer;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfiguration;
 import net.sf.anathema.character.impl.model.advance.IPointCostCalculator;
 import net.sf.anathema.character.model.ICharacter;
@@ -41,8 +45,12 @@ public class CharmExperienceModel extends AbstractIntegerValueModel {
     ICharmConfiguration charmConfiguration = character.getCharms();
     Set<ICharm> charmsCalculated = new HashSet<>();
     for (ICharm charm : charmConfiguration.getLearnedCharms(true)) {
-      int charmCosts = calculateCharmCost(charmConfiguration, charm, charmsCalculated);
-      if (charmConfiguration.isAlienCharm(charm)) {
+      boolean atRakshaCost = isBoughtAtRakshaCost(charm);
+      int baseCost = atRakshaCost ?
+              charmConfiguration.getNativeExperienceCosts(charm).getCharmCosts(charm, new CostAnalyzer(basicCharacter, traitConfiguration)) :
+              calculator.getCharmCosts(charm, basicCharacter, traitConfiguration);
+      int charmCosts = calculateCharmCost(charmConfiguration, charm, baseCost, charmsCalculated);
+      if (charmConfiguration.isAlienCharm(charm) && !atRakshaCost) {
         charmCosts *= 2;
       }
       experienceCosts += SorceryFocus.charmCost(
@@ -52,9 +60,16 @@ public class CharmExperienceModel extends AbstractIntegerValueModel {
     return experienceCosts;
   }
 
-  private int calculateCharmCost(ICharmConfiguration charmConfiguration, ICharm charm, Set<ICharm> charmsCalculated) {
+  /** An option of non-raksha with Graces; raksha pay that cost anyway. */
+  private boolean isBoughtAtRakshaCost(ICharm charm) {
+    ICharacterOptions options =
+            CharacterOptions.of(character.getExtendedConfiguration().getAdditionalModel(CharacterOptions.TEMPLATE_ID));
+    return options != null && options.isFairFolkCharmCostUsed() && "FairFolk".equals(charm.getCharacterType().getId()) &&
+            !MartialArtsUtilities.isMartialArtsCharm(charm);
+  }
+
+  private int calculateCharmCost(ICharmConfiguration charmConfiguration, ICharm charm, int charmCost, Set<ICharm> charmsCalculated) {
     ISpecialCharmConfiguration specialCharm = charmConfiguration.getSpecialCharmConfiguration(charm);
-    int charmCost = calculator.getCharmCosts(charm, basicCharacter, traitConfiguration);
     if (specialCharm != null) {
       int timesLearnedWithExperience = specialCharm.getCurrentLearnCount() - specialCharm.getCreationLearnCount();
       int specialCharmCost = timesLearnedWithExperience * charmCost;

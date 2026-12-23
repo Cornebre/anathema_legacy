@@ -4,6 +4,7 @@ import com.google.common.base.Functions;
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.caste.ICasteType;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.GlobalCharacterChangeAdapter;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharmLearnStrategy;
 import net.sf.anathema.character.generic.impl.magic.MartialArtsUtilities;
@@ -23,6 +24,7 @@ import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfi
 import net.sf.anathema.character.generic.template.ICharacterTemplate;
 import net.sf.anathema.character.generic.template.ITemplateRegistry;
 import net.sf.anathema.character.generic.template.ITemplateType;
+import net.sf.anathema.character.generic.template.experience.IExperiencePointCosts;
 import net.sf.anathema.character.generic.template.magic.ICharmTemplate;
 import net.sf.anathema.character.generic.template.magic.IMagicTemplate;
 import net.sf.anathema.character.generic.template.magic.IUniqueCharmType;
@@ -75,7 +77,9 @@ public class CharmConfiguration implements ICharmConfiguration {
       return getGroup(charm);
     }
   };
+  private static final String FAIR_FOLK = "FairFolk";
   private final CharacterTypes characterTypes;
+  private final ITemplateRegistry registry;
   private ILearningCharmGroup[] martialArtsGroups;
   private final ICharacterModelContext context;
   private final Announcer<IChangeListener> control = Announcer.to(IChangeListener.class);
@@ -90,6 +94,7 @@ public class CharmConfiguration implements ICharmConfiguration {
     this.context = context;
     this.provider = provider;
     this.characterTypes = characterTypes;
+    this.registry = registry;
     List<ICharacterType> allCharacterTypes = new ArrayList<>();
     ICharmTemplate nativeCharmTemplate = getNativeCharmTemplate(registry);
     this.arbitrator = new ArbitratorForAlienAndExclusiveCharms(nativeCharmTemplate, context, new ArbitratorForAlienAndExclusiveCharms.AlienAccess() {
@@ -378,6 +383,11 @@ public class CharmConfiguration implements ICharmConfiguration {
   }
 
   @Override
+  public IExperiencePointCosts getNativeExperienceCosts(ICharm charm) {
+    return registry.getDefaultTemplate(charm.getCharacterType()).getExperienceCost();
+  }
+
+  @Override
   public boolean isAlienAccessGranted(ICharm charm) {
     return isAccessGranted(charm.getCharacterType(), charm);
   }
@@ -388,6 +398,9 @@ public class CharmConfiguration implements ICharmConfiguration {
 
   /** A learned charm opens a character type; if it is a multi-effect charm, only to the charms of the Yozi (or other trait) its learned effects name. */
   private boolean isAccessGranted(ICharacterType type, ICharm charm) {
+    if (FAIR_FOLK.equals(type.getId()) && CharacterOptions.fairFolkCharmsAllowed(context)) {
+      return true;
+    }
     for (ICharm learned : getLearnedCharms(true)) {
       if (!type.getId().equals(learned.getAttributeValue(ICharmData.GRANTS_ACCESS_ATTRIBUTE))) {
         continue;
@@ -417,6 +430,9 @@ public class CharmConfiguration implements ICharmConfiguration {
   @Override
   public String getAlienAccessSignature() {
     StringBuilder signature = new StringBuilder();
+    if (CharacterOptions.fairFolkCharmsAllowed(context)) {
+      signature.append("option>").append(FAIR_FOLK).append(';');
+    }
     for (ICharm learned : getLearnedCharms(true)) {
       String grantedType = learned.getAttributeValue(ICharmData.GRANTS_ACCESS_ATTRIBUTE);
       if (grantedType == null) {

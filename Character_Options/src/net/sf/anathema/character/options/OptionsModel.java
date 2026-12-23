@@ -15,19 +15,28 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private boolean meritsFlawsEnabled = false;
   private boolean mutationsEnabled = false;
   private boolean gracesEnabled = false;
+  private boolean fairFolkCharmsChosen = false;
+  private boolean fairFolkCharmCostChosen = false;
   private boolean majorGraceLocked = DEFAULT_MAJOR_GRACE_LOCKED;
 
   private int firstAttributeDotCost = DEFAULT_FIRST_ATTRIBUTE_DOT_COST;
   private final boolean raksha;
   private final boolean commonerFairFolk;
+  private final boolean faeBlooded;
 
-  public OptionsModel(boolean raksha, boolean commonerFairFolk) {
+  public OptionsModel(boolean raksha, boolean commonerFairFolk, boolean faeBlooded) {
     this.raksha = raksha;
+    this.faeBlooded = faeBlooded;
     this.commonerFairFolk = commonerFairFolk;
   }
 
   boolean isRaksha() {
     return raksha;
+  }
+
+  /** Fair Folk Charms are the Fae-Blooded's own: they need no permission to learn them. */
+  boolean isFaeBlooded() {
+    return faeBlooded;
   }
 
   boolean isCommonerFairFolk() {
@@ -99,6 +108,40 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   public void setGracesEnabled(boolean value) {
     if (value != gracesEnabled) {
       gracesEnabled = value;
+      fireChange();
+    }
+  }
+
+  @Override
+  public boolean isFairFolkCharmsAllowed() {
+    return gracesEnabled && fairFolkCharmsChosen;
+  }
+
+  /** The box as ticked by the player; without effect while Graces are off. */
+  public boolean isFairFolkCharmsChosen() {
+    return fairFolkCharmsChosen;
+  }
+
+  public void setFairFolkCharmsChosen(boolean value) {
+    if (value != fairFolkCharmsChosen) {
+      fairFolkCharmsChosen = value;
+      fireChange();
+    }
+  }
+
+  @Override
+  public boolean isFairFolkCharmCostUsed() {
+    return gracesEnabled && fairFolkCharmCostChosen;
+  }
+
+  /** The box as ticked by the player; without effect while Graces are off. */
+  public boolean isFairFolkCharmCostChosen() {
+    return fairFolkCharmCostChosen;
+  }
+
+  public void setFairFolkCharmCostChosen(boolean value) {
+    if (value != fairFolkCharmCostChosen) {
+      fairFolkCharmCostChosen = value;
       fireChange();
     }
   }

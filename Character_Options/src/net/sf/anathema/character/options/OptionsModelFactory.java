@@ -12,8 +12,10 @@ public class OptionsModelFactory implements IAdditionalModelFactory {
     ITemplateType type = context.getBasicCharacterContext().getTemplateType();
     String subType = type.getSubType().getId();
     //Fae-Blooded are filed with the Fair Folk, but are not raksha
-    boolean raksha = "FairFolk".equals(type.getCharacterType().getId()) && !"FaeBlooded".equals(subType);
+    boolean fairFolk = "FairFolk".equals(type.getCharacterType().getId());
+    boolean faeBlooded = fairFolk && "FaeBlooded".equals(subType);
+    boolean raksha = fairFolk && !faeBlooded;
     boolean commoner = raksha && ("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
-    return new OptionsModel(raksha, commoner);
+    return new OptionsModel(raksha, commoner, faeBlooded);
   }
 }

@@ -47,6 +47,11 @@ public final class CharacterOptions {
     return options != null && options.isGracesEnabled();
   }
 
+  public static boolean fairFolkCharmsAllowed(ICharacterModelContext context) {
+    ICharacterOptions options = find(context);
+    return options != null && options.isFairFolkCharmsAllowed();
+  }
+
   public static boolean majorGraceLocked(ICharacterModelContext context) {
     ICharacterOptions options = find(context);
     return options == null ? ICharacterOptions.DEFAULT_MAJOR_GRACE_LOCKED : options.isMajorGraceLocked();
