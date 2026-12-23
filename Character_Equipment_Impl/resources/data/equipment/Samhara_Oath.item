@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 0,
+        "damage": 8,
+        "damageTypeString": "Bashing",
+        "defence": 2,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Adjuration used as a shaping weapon, Graceful Wicked Masques p133 (Staff-shaping).",
+  "name": "Samhara Oath",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 1
+  }
+}

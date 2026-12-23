@@ -1,0 +1,29 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 1,
+        "damage": 16,
+        "damageTypeString": "Bashing",
+        "defence": 1,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Adjuration used as a shaping weapon, Graceful Wicked Masques p133 (Staff-shaping).",
+  "name": "Sthiti Oath",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 2
+  }
+}

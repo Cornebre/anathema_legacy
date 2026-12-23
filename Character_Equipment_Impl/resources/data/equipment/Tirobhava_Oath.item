@@ -1,0 +1,28 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 2,
+        "damage": 16,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "StaffShaping"
+        ],
+        "minimumDamage": 0,
+        "name": "Staff",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Adjuration used as a shaping weapon, Graceful Wicked Masques p133 (Staff-shaping).",
+  "name": "Tirobhava Oath",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 4
+  }
+}

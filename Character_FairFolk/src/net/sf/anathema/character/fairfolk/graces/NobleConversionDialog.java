@@ -100,7 +100,12 @@ class NobleConversionDialog {
     }
     Window window = SwingUtilities.getWindowAncestor(parent);
     pane.createDialog(window, resources.getString("FairFolk.Noble.Title")).setVisible(true);
-    return pane.getValue() == confirm ? createConversion() : null;
+    if (pane.getValue() != confirm) {
+      return null;
+    }
+    JOptionPane.showMessageDialog(window, resources.getString("FairFolk.Noble.GapingReminder"),
+            resources.getString("FairFolk.Noble.Title"), JOptionPane.INFORMATION_MESSAGE);
+    return createConversion();
   }
 
   private JPanel panel(String titleKey) {

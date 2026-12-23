@@ -1,0 +1,29 @@
+{
+  "statsByRuleSet": {
+    "SecondEdition": [
+      {
+        "accuracy": 2,
+        "damage": 12,
+        "damageTypeString": "Bashing",
+        "defence": 0,
+        "rate": 2,
+        "speed": 5,
+        "inflictsNoDamage": false,
+        "tags": [
+          "SwordShaping",
+          "Piercing"
+        ],
+        "minimumDamage": 0,
+        "name": "Sword",
+        "type": "Melee Weapon"
+      }
+    ]
+  },
+  "description": "Behemoth used as a shaping weapon, Graceful Wicked Masques p134-135 (Sword-shaping).",
+  "name": "Daikaiju",
+  "composition": "None",
+  "cost": {
+    "costType": "Resources",
+    "costValue": 3
+  }
+}

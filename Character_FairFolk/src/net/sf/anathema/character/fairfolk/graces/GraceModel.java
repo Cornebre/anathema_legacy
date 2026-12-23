@@ -67,8 +67,6 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     }
     this.allGraces = graces.toArray(new IFavorableDefaultTrait[graces.size()]);
     this.casteAbilities = new CasteAbilityChoice(context);
-    String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
-    boolean noble = fairFolk && !("Commoner".equals(subType) || "HeroicCommoner".equals(subType));
     if (fairFolk) {
       initMajorGraceSynchronisation();
     }
@@ -234,7 +232,8 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
 
   @Override
   public int getMajorGraceCount() {
-    return fairFolk ? MajorGraceChecker.maximum(getGrace(GraceType.Heart).getCurrentValue(), true) : 1;
+    //a commoner only gains a second one by becoming a noble
+    return fairFolk && isNoble() ? MajorGraceChecker.maximum(getGrace(GraceType.Heart).getCurrentValue(), true) : 1;
   }
 
   @Override
@@ -323,19 +322,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
     if (!canAddFeedingGrace(grace)) {
       return;
     }
-    // a commoner's second feeding Grace is also Major (its experience cost is entered by hand in the experience list)
-    boolean secondForCommoner = fairFolk && !isNoble() && creationFeeding.size() + openedFeeding.size() == 1;
     openedFeeding.add(type);
-    if (secondForCommoner && !isMajorGrace(type)) {
-      final IFavorableDefaultTrait trait = getGrace(type);
-      MajorGraceChecker.forced(new Runnable() {
-        @Override
-        public void run() {
-          trait.getFavorization().setFavored(true);
-        }
-      });
-      requestNobleCasteInPlay();
-    }
     notifyFeedingChange();
   }
 
@@ -348,36 +335,6 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   @Override
   public void setMajorGrace(ITraitType grace, boolean major) {
     getGrace(grace).getFavorization().setFavored(major);
-    requestNobleCasteInPlay();
-  }
-
-  /** A commoner who gains a second Major Grace in play becomes a noble: the caste follows. */
-  private void requestNobleCasteInPlay() {
-    if (!fairFolk || !context.getBasicCharacterContext().isExperienced() || getChosenMajorGraces() != 2 || currentNobleCaste() != null) {
-      return;
-    }
-    List<FairFolkCaste> majors = new ArrayList<>();
-    for (GraceType type : GraceLinks.PURCHASABLE) {
-      FairFolkCaste caste = casteOf(type);
-      if (caste != null && getGrace(type).getFavorization().isFavored()) {
-        majors.add(caste);
-      }
-    }
-    // the Grace the character already had stays the ascendant one
-    String currentId = context.getBasicCharacterContext().getCasteType() == null ? null : context.getBasicCharacterContext().getCasteType().getId();
-    FairFolkCaste first = majors.get(0);
-    FairFolkCaste second = majors.get(1);
-    if (second.name().equals(currentId)) {
-      first = majors.get(1);
-      second = majors.get(0);
-    }
-    List<FairFolkCaste> candidates = FairFolkCaste.noblesOf(first, second);
-    if (!candidates.isEmpty()) {
-      requestedCasteId = candidates.get(0).name();
-      for (IChangeListener listener : new ArrayList<>(visibilityListeners)) {
-        listener.changeOccurred();
-      }
-    }
   }
 
   @Override
@@ -589,7 +546,7 @@ public class GraceModel extends AbstractAdditionalModelAdapter implements IGrace
   private boolean isNoble() {
     String subType = context.getBasicCharacterContext().getTemplateType().getSubType().getId();
     boolean nobleTemplate = !"Commoner".equals(subType) && !"HeroicCommoner".equals(subType);
-    return nobleTemplate || getGrace(GraceType.Heart).getCurrentValue() >= 3;
+    return nobleTemplate;
   }
 
   @Override

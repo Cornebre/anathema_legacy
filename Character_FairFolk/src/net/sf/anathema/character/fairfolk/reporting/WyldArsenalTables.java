@@ -155,7 +155,7 @@ class WyldArsenalTables {
                 table.addCell(textCell(font, grace == null ? " " : resources.getString("FairFolk.Wyld.Short." + grace.name())));
               }
             },
-            new Group<IWeaponStats>(resources, "Weapon", 1, 4.0f) {
+            new Group<IWeaponStats>(resources, "Weapon", 1, 3.6f) {
               @Override
               public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
                 table.addCell(textCell(font, weapon == null ? " " : weaponName(resources, weapon)));
@@ -180,7 +180,7 @@ class WyldArsenalTables {
                 }
               }
             },
-            new Group<IWeaponStats>(resources, "Damage", 2, 0.8f, 1f) {
+            new Group<IWeaponStats>(resources, "Damage", 2, 1.2f, 1f) {
               @Override
               public void addContent(PdfPTable table, Font font, IWeaponStats weapon) {
                 ShapingGrace grace = weapon == null ? null : graceOf(weapon);

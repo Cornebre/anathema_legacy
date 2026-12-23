@@ -23,7 +23,7 @@ public class MajorGraceChecker implements IIncrementChecker {
 
   private static final ThreadLocal<Boolean> FORCED = new ThreadLocal<>();
 
-  /** A commoner's second feeding Grace becomes Major whatever the Heart says: the checker is bypassed for that one change. */
+  /** Reloading a character: a saved Major Grace is restored whatever the Heart says at that moment. */
   public static void forced(Runnable change) {
     FORCED.set(Boolean.TRUE);
     try {
