@@ -159,6 +159,17 @@ public class WyldCombatModel extends AbstractAdditionalModelAdapter implements I
   }
 
   @Override
+  public int getJoinShapingBattle() {
+    int sum = 0;
+    for (GraceType grace : GraceType.values()) {
+      if (context.getTraitCollection().getFavorableTrait(grace).isCasteOrFavored()) {
+        sum += value(grace);
+      }
+    }
+    return sum;
+  }
+
+  @Override
   public int getDisplayMaximum() {
     int maximum = 5;
     for (GraceType grace : GraceType.values()) {

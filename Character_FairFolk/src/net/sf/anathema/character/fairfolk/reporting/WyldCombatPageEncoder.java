@@ -43,7 +43,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 10;
-  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 2 + 5 + (9f + 1f) * 10 + 14;
+  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 2 + 5 + (8f + 1f) * 10 + 16;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -216,7 +216,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
           {"Aim", "3", "-1"}, {"Guard", "3", "None"}, {"Miscellaneous", "5", "Varies"}, {"Inactive", "5", "Special"}};
   private static final String[] ATTACK_EVENTS = {"DeclareAttack", "DeclareDefence", "AttackRoll", "AttackReroll", "SubtractPenalties", "DefenceReroll",
           "CalculateRawDamage", "ApplySoak", "RollDamage", "ApplyDamage"};
-  private static final float SMALL_LINE = 9f;
+  private static final float SMALL_LINE = 8f;
 
   /** Like the combat box of the main sheet: Join Shaping Battle, the order of shaping attack events and the common shaping actions (with those of one Grace). */
   private void encodeCombat(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
@@ -224,7 +224,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
     float y = bounds.getMaxY() - LINE_HEIGHT;
     put(graphics, text("FairFolk.Wyld.Action.JoinShapingBattle"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
     float labelWidth = graphics.getTextMetrics().getDefaultTextWidth(text("FairFolk.Wyld.Action.JoinShapingBattle"));
-    graphics.createBox(new Bounds(bounds.x + labelWidth + 6, y - 2, 18, LINE_HEIGHT - 1)).outlineTotalType();
+    Bounds valueBox = new Bounds(bounds.x + labelWidth + 6, y - 2, 18, LINE_HEIGHT - 1);
+    graphics.createBox(valueBox).outlineTotalType();
+    put(graphics, String.valueOf(model.getJoinShapingBattle()), valueBox.getCenterX(), y, PdfContentByte.ALIGN_CENTER);
     float boxTop = y - 5;
     float boxHeight = boxTop - bounds.y;
     float gap = 6;

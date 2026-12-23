@@ -52,6 +52,9 @@ public interface IWyldCombatModel extends IAdditionalModel {
   /** Number of dots or squares to draw for a Grace: at least 5, more if a Grace is higher. */
   int getDisplayMaximum();
 
+  /** Join Shaping Battle dice pool: the sum of the feeding (Major) Graces. */
+  int getJoinShapingBattle();
+
   /** Whether the character has this Grace at all. */
   boolean hasGrace(ShapingGrace grace);
 }
