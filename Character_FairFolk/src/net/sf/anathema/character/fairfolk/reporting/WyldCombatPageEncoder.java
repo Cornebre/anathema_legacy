@@ -5,7 +5,11 @@ import com.itextpdf.text.Chunk;
 import com.itextpdf.text.Font;
 import com.itextpdf.text.Phrase;
 import com.itextpdf.text.DocumentException;
+import com.itextpdf.text.Rectangle;
 import com.itextpdf.text.pdf.PdfContentByte;
+import com.itextpdf.text.pdf.PdfPTable;
+import net.sf.anathema.character.reporting.pdf.rendering.graphics.TableCell;
+import net.sf.anathema.character.reporting.pdf.rendering.graphics.TableList;
 import net.sf.anathema.character.fairfolk.wyld.IWyldCombatModel;
 import net.sf.anathema.character.fairfolk.wyld.ShapingGrace;
 import net.sf.anathema.character.fairfolk.wyld.WyldCombatTemplate;
@@ -43,7 +47,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 10;
-  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 2 + 5 + 9.5f * 10 + 25;
+  private static final float ACTIONS_HEIGHT = 108;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -230,54 +234,68 @@ public class WyldCombatPageEncoder implements PageEncoder {
     graphics.createBox(valueBox).outlineTotalType();
     put(graphics, String.valueOf(model.getJoinShapingBattle()), valueBox.getCenterX(), y, PdfContentByte.ALIGN_CENTER);
     float boxTop = y - 5;
-    float boxHeight = boxTop - bounds.y - BOTTOM_GAP;
-    float gap = 6;
-    float leftWidth = width * 0.34f;
-    box(graphics, bounds.x, bounds.y + BOTTOM_GAP, leftWidth, boxHeight);
-    box(graphics, bounds.x + leftWidth + gap, bounds.y + BOTTOM_GAP, width - leftWidth - gap, boxHeight);
-    // order of shaping attack events
-    float x = bounds.x + 4;
-    float ty = boxTop - LINE_HEIGHT + 2;
-    put(graphics, text("FairFolk.Wyld.OrderOfEvents"), x, ty, PdfContentByte.ALIGN_LEFT);
-    int number = 1;
+    Bounds tableBounds = new Bounds(bounds.x, bounds.y + BOTTOM_GAP, width, boxTop - bounds.y - BOTTOM_GAP);
+    PdfPTable table = new PdfPTable(new float[]{1f, 0.05f, 1.9f});
+    table.setWidthPercentage(100);
+    table.addCell(new TableCell(createEventList(graphics), Rectangle.BOX));
+    table.addCell(new TableCell(new Phrase(" ", graphics.createTextFont()), Rectangle.NO_BORDER));
+    table.addCell(new TableCell(createCommonActions(graphics, model), Rectangle.BOX));
+    graphics.createSimpleColumn(tableBounds).withElement(table).encode();
+  }
+
+  /** Built like the Order of Attack Events of the main sheet. */
+  private PdfPTable createEventList(SheetGraphics graphics) {
+    TableList list = new TableList(graphics.createCommentFont());
+    list.addHeader(new Chunk(text("FairFolk.Wyld.OrderOfEvents"), graphics.createTextFont()), true);
+    list.addHeader(new Chunk("\n", graphics.createCommentFont()), false);
     for (String event : ATTACK_EVENTS) {
-      ty -= EVENT_STEP;
-      graphics.drawComment(number++ + ". " + text("FairFolk.Wyld.Event." + event), new Position(x, ty), PdfContentByte.ALIGN_LEFT);
+      list.addItem(text("FairFolk.Wyld.Event." + event));
     }
-    // common shaping actions
-    float cx = bounds.x + leftWidth + gap + 4;
-    float cw = width - leftWidth - gap - 8;
-    float rightX = cx + cw * 0.46f;
-    ty = boxTop - LINE_HEIGHT + 2;
-    put(graphics, text("FairFolk.Wyld.CommonActions"), cx, ty, PdfContentByte.ALIGN_LEFT);
-    ty -= ACTION_STEP + 2;
-    float headerY = ty;
-    graphics.drawComment(text("FairFolk.Wyld.Action"), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
-    graphics.drawComment(text("FairFolk.Wyld.Speed"), new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
-    graphics.drawComment(text("FairFolk.Wyld.DefenceValue"), new Position(cx + cw * 0.36f, ty), PdfContentByte.ALIGN_LEFT);
-    graphics.drawComment(text("FairFolk.Wyld.GraceAction"), new Position(rightX, ty), PdfContentByte.ALIGN_LEFT);
-    graphics.drawComment(text("FairFolk.Wyld.Grace"), new Position(rightX + cw * 0.30f, ty), PdfContentByte.ALIGN_LEFT);
-    graphics.drawComment(text("FairFolk.Wyld.Dice"), new Position(rightX + cw * 0.42f, ty), PdfContentByte.ALIGN_LEFT);
-    for (String[] action : COMMON_ACTIONS) {
-      ty -= ACTION_STEP;
-      graphics.drawComment(text("FairFolk.Wyld.Action." + action[0]), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
-      graphics.drawComment(action[1], new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
-      graphics.drawComment(action[2], new Position(cx + cw * 0.36f, ty), PdfContentByte.ALIGN_LEFT);
-    }
-    ty = headerY;
+    list.addCell(new TableCell(new Phrase(" ", graphics.createCommentFont()), Rectangle.NO_BORDER));
+    list.addCell(new TableCell(new Phrase(" ", graphics.createCommentFont()), Rectangle.NO_BORDER));
+    return list.getTable();
+  }
+
+  /** Built like the Common Actions of the main sheet, with the actions of one Grace next to it. */
+  private PdfPTable createCommonActions(SheetGraphics graphics, IWyldCombatModel model) {
+    PdfPTable table = new PdfPTable(new float[]{5f, 1.5f, 1.5f, 1f, 5f, 1.5f, 1.5f});
+    table.setWidthPercentage(100);
+    TableCell header = actionCell(new Phrase(text("FairFolk.Wyld.CommonActions"), graphics.createTextFont()));
+    header.setColspan(7);
+    table.addCell(header);
+    String[] titles = {text("FairFolk.Wyld.Action"), text("FairFolk.Wyld.Speed"), text("FairFolk.Wyld.DefenceValue"), " ",
+            text("FairFolk.Wyld.GraceAction"), text("FairFolk.Wyld.Grace"), text("FairFolk.Wyld.Dice")};
+    java.util.List<String[]> rows = new java.util.ArrayList<>();
+    rows.add(titles);
+    rows.add(new String[]{" ", " ", " ", " ", " ", " ", " "});
+    java.util.List<String[]> graceRows = new java.util.ArrayList<>();
     for (ShapingGrace grace : ShapingGrace.values()) {
       int pool = model.getEntanglementPool(grace);
       if (pool >= 0) {
-        ty -= ACTION_STEP;
-        graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Entanglement", grace.name(), model.hasGrace(grace) ? "(" + pool + ")" : "-");
+        graceRows.add(new String[]{text("FairFolk.Wyld.Action.Entanglement"), text(grace.name()), model.hasGrace(grace) ? "(" + pool + ")" : "-"});
       }
     }
-    ty -= ACTION_STEP;
-    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Survey", "Ring", "(" + model.getSurveyPool() + ")");
-    ty -= ACTION_STEP;
-    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
-    ty -= ACTION_STEP;
-    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
+    graceRows.add(new String[]{text("FairFolk.Wyld.Action.Survey"), text("Ring"), "(" + model.getSurveyPool() + ")"});
+    graceRows.add(new String[]{text("FairFolk.Wyld.Action.Hide"), text("Staff"), "(" + model.getHidePool() + ")"});
+    graceRows.add(new String[]{text("FairFolk.Wyld.Action.Slide"), text("Ring"), "(" + model.getSlidePool() + ")"});
+    int count = Math.max(COMMON_ACTIONS.length, graceRows.size());
+    for (int index = 0; index < count; index++) {
+      String[] common = index < COMMON_ACTIONS.length ? COMMON_ACTIONS[index] : new String[]{null, " ", " "};
+      String[] grace = index < graceRows.size() ? graceRows.get(index) : new String[]{" ", " ", " "};
+      rows.add(new String[]{common[0] == null ? " " : text("FairFolk.Wyld.Action." + common[0]), common[1], common[2], " ", grace[0], grace[1], grace[2]});
+    }
+    for (String[] row : rows) {
+      for (String cell : row) {
+        table.addCell(actionCell(new Phrase(cell, graphics.createCommentFont())));
+      }
+    }
+    return table;
+  }
+
+  private TableCell actionCell(Phrase phrase) {
+    TableCell cell = new TableCell(phrase, Rectangle.NO_BORDER);
+    cell.setPadding(0);
+    return cell;
   }
 
   private void box(SheetGraphics graphics, float x, float y, float width, float height) {
