@@ -1,0 +1,722 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Staff. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.PeerlessWaysOfTheStaff" exalt="FairFolk" group="StaffCombat">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="1m" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RejectionOfSociety" exalt="FairFolk" group="StaffCombat">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.PeerlessWaysOfTheStaff" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m, 1wp" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AwakenedDreamManufacture" exalt="FairFolk" group="StaffWyldlifeBirthing">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 0g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ShapeForgedServant" exalt="FairFolk" group="StaffWyldlifeBirthing">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.AwakenedDreamManufacture" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PoppetIntegratingSpirit" exalt="FairFolk" group="StaffWyldlifeBirthing">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ShapeForgedServant" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1xp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-Basic" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheHeartGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ShapeForgedServant" />
+    </prerequisite>
+    <cost>
+      <essence cost="15m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheCupGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheRingGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheStaffGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheSwordGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheWayGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="0" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GapingVirtueMouth" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ForgingTheCupGrace" />
+      <charmReference id="FairFolk.ForgingTheRingGrace" />
+      <charmReference id="FairFolk.ForgingTheStaffGrace" />
+      <charmReference id="FairFolk.ForgingTheSwordGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.IronNightmareMuzzle" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.GapingVirtueMouth" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m, 1g" type="Supplemental" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Crippling" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EcstaticReproductionStyle" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="4" />
+      <charmReference id="FairFolk.GapingVirtueMouth" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 5g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="4" turntype="DramaticAction" />
+    </charmtype>
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AkshataSexualMethodology" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="4" />
+      <charmReference id="FairFolk.GapingVirtueMouth" />
+    </prerequisite>
+    <cost>
+      <essence cost="40m, 5g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheArcaneRedoubt" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="25m, 3g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheFountainhead" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheRingGrace" />
+      <charmReference id="FairFolk.ForgingTheArcaneRedoubt" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 2g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheGlory" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheCupGrace" />
+      <charmReference id="FairFolk.ForgingTheArcaneRedoubt" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 2g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheStronghold" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheSwordGrace" />
+      <charmReference id="FairFolk.ForgingTheArcaneRedoubt" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 2g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheThroneRoom" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheStaffGrace" />
+      <charmReference id="FairFolk.ForgingTheArcaneRedoubt" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 2g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ForgingTheBeacon" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Way" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ForgingTheWayGrace" />
+      <charmReference id="FairFolk.ForgingTheArcaneRedoubt" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 2g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GreatWorksOfTheGrace" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.ForgingTheHeartGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 3g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <subeffects bpCost="7">
+      <subeffect name="Cup" />
+      <subeffect name="Ring" />
+      <subeffect name="Staff" />
+      <subeffect name="Sword" />
+      <subeffect name="Way" />
+    </subeffects>
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnshapedGraceTransformation" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.GreatWorksOfTheGrace" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 3g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <subeffects bpCost="7">
+      <subeffect name="Cup" />
+      <subeffect name="Ring" />
+      <subeffect name="Staff" />
+      <subeffect name="Sword" />
+      <subeffect name="Way" />
+    </subeffects>
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BehemothForgingMeditation" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.UnshapedGraceTransformation.Subeffects.Sword" />
+    </prerequisite>
+    <cost>
+      <essence cost="20m, 3g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="Training" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExtinctionOfDesire" exalt="FairFolk" group="StaffGraceForging">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.UnshapedGraceTransformation.Subeffects.Ring" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.OathGossamer" exalt="FairFolk" group="StaffSocietyForging">
+    <prerequisite>
+      <trait id="Staff" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4g" />
+    </cost>
+    <duration duration="OneCentury" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EightCornerRingBinding" exalt="FairFolk" group="StaffSocietyForging">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.OathGossamer" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g per raksha" />
+    </cost>
+    <duration duration="OneCentury" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.Beguilement" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m, 1wp, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="5m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SpiteSummoningMalediction" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.Beguilement" />
+    </prerequisite>
+    <cost>
+      <essence cost="3g" />
+    </cost>
+    <duration duration="OneStory" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Illusion" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="Touch" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TaintedCreatureCommand" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.ShapeForgedServant" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PrinceAndPauperApproach" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.Beguilement" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m" />
+    </cost>
+    <duration duration="OneStory" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Emotion" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UndetectableLie" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.SpiteSummoningMalediction" />
+      <charmReference id="FairFolk.TaintedCreatureCommand" />
+      <charmReference id="FairFolk.PrinceAndPauperApproach" />
+    </prerequisite>
+    <cost>
+      <essence cost="7m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m, 1wp, 3g" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.VeilOfGlamour" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.Beguilement" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1+g" />
+    </cost>
+    <duration duration="PerSuccess" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaped-Only" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MonstrousConceit" exalt="FairFolk" group="StaffDomination">
+    <prerequisite>
+      <trait id="Staff" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.UndetectableLie" />
+      <charmReference id="FairFolk.VeilOfGlamour" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.FuriouslyStallingDestiny" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="9" />
+    </charmtype>
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Counterattack" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DeeperIntoTroubleTechnique" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.FuriouslyStallingDestiny" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="UntilNextAttack" />
+    <charmtype type="Supplemental" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.LaughingMonsterStance" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.DeeperIntoTroubleTechnique" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m" />
+    </cost>
+    <duration duration="OneShapingBattle" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnitaryBeingForge" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.LaughingMonsterStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ShufflingThePieces" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.UnitaryBeingForge" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.InauspiciousMomentForAttack" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="2" />
+      <charmReference id="FairFolk.LaughingMonsterStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m per target" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SubtleHammer" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.InauspiciousMomentForAttack" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ThievesFallOut" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="2" />
+      <charmReference id="FairFolk.LaughingMonsterStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1wp" />
+    </cost>
+    <duration duration="FiveActions" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PoisonedWhispers" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.ThievesFallOut" />
+    </prerequisite>
+    <cost>
+      <essence cost="8m" />
+    </cost>
+    <duration duration="UntilNextAction" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DancingWindMonsterTransformation" exalt="FairFolk" group="StaffLaughingMonster">
+    <prerequisite>
+      <trait id="Staff" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.ShufflingThePieces" />
+      <charmReference id="FairFolk.SubtleHammer" />
+      <charmReference id="FairFolk.PoisonedWhispers" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m" />
+    </cost>
+    <duration duration="OneShapingBattle" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>
