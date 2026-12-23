@@ -19,6 +19,10 @@ processResources {
     String versionDate = new java.text.SimpleDateFormat('MM/dd/yy').format(new Date())
     String versionString = rootProject.ext.versionString
     String versionName = version_name
+    // Gradle does not see the filter's tokens: without these the files keep an old version
+    inputs.property('versionString', versionString)
+    inputs.property('versionName', versionName)
+    inputs.property('versionDate', versionDate)
     // work-around for filter corrupting binary resources
     from("./resources") {
         include '**/*.properties'
