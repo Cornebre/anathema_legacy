@@ -13,8 +13,10 @@ public class Mutations {
     mutations.add(new Mutation(id, type));
   }
 
-  public void add(String id, MutationType type, IExaltedSourceBook book, int page) {
-    mutations.add(new Mutation(id, type, book, page));
+  public Mutation add(String id, MutationType type, IExaltedSourceBook book, int page) {
+    Mutation mutation = new Mutation(id, type, book, page);
+    mutations.add(mutation);
+    return mutation;
   }
 
   public List<IMutation> asList() {

@@ -135,7 +135,7 @@ public class MutationViewLearnProperties extends AbstractMagicLearnProperties im
     String typeString = getResources().getString("Mutations.Type." + mutation.getType().getId());
     String mutationString = getResources().getString("Mutations.Mutation."
             + mutation.getId());
-    return (showType ? "(" + typeString + ") " : "") + mutationString;
+    return showType ? "(" + typeString + ") " + mutationString.replace(" (" + typeString + ")", "") : mutationString;
   }
 
   @Override

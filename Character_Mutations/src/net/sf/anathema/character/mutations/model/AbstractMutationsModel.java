@@ -1,5 +1,6 @@
 package net.sf.anathema.character.mutations.model;
 
+import net.sf.anathema.character.library.quality.presenter.IQualitySelection;
 import net.sf.anathema.character.generic.framework.additionaltemplate.listening.ICharacterChangeListener;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterModelContext;
 import net.sf.anathema.character.library.quality.model.AbstractQualityModel;
@@ -20,14 +21,34 @@ public abstract class AbstractMutationsModel extends AbstractQualityModel<IMutat
       return false;
     }
     boolean prerequisitesFulfilled = quality.prerequisitesFulfilled(getSelectedQualities());
-    return super.isSelectable(quality) && prerequisitesFulfilled;
+    return canTakeAnother(quality) && prerequisitesFulfilled;
+  }
+
+  private boolean canTakeAnother(IMutation mutation) {
+    int count = 0;
+    for (IQualitySelection<IMutation> selection : getSelectedQualities()) {
+      if (!isActive(selection)) {
+        continue;
+      }
+      if (selection.getQuality() == mutation) {
+        count++;
+      } else if (selection.getQuality().getExclusionGroup().equals(mutation.getExclusionGroup())) {
+        return false;
+      }
+    }
+    return count < mutation.getMaximumCount();
+  }
+
+  @Override
+  protected boolean isRepeatable(IMutation mutation) {
+    return mutation.getMaximumCount() > 1;
   }
 
   @Override
   public IMutation[] getAvailableQualities() {
     ArrayList<IMutation> availableMutations = new ArrayList<>();
     for (IMutation Mutation : allMutations) {
-      if (isSelected(Mutation)) {
+      if (!canTakeAnother(Mutation)) {
         continue;
       }
       availableMutations.add(Mutation);
@@ -44,6 +65,17 @@ public abstract class AbstractMutationsModel extends AbstractQualityModel<IMutat
     }
     throw new IllegalArgumentException("No Mutation found for id \""
             + MutationId + "\".");
+  }
+
+  /** Some ids exist at two levels, told apart by their type. */
+  @Override
+  public IMutation getMutationById(String id, String typeId) {
+    for (IMutation mutation : allMutations) {
+      if (mutation.getId().equals(id) && mutation.getType().getId().equals(typeId)) {
+        return mutation;
+      }
+    }
+    return getMutationById(id);
   }
 
   @Override

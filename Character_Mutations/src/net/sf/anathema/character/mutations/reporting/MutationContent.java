@@ -14,7 +14,9 @@ import net.sf.anathema.lib.resources.Resources;
 import net.sf.anathema.lib.util.Identified;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class MutationContent extends AbstractSubBoxContent implements ListSubBoxContent {
 
@@ -42,10 +44,16 @@ public class MutationContent extends AbstractSubBoxContent implements ListSubBox
       return printMutations;
     }
     IMutationsModel model = getMutationModel();
+    Map<String, Integer> counts = new LinkedHashMap<>();
     IQualitySelection<IMutation>[] mutations = model.getSelectedQualities();
     for (IQualitySelection<IMutation> mutation : mutations) {
       Identified quality = mutation.getQuality();
-      printMutations.add(getResources().getString("Mutations.Mutation." + quality.getId()));
+      String name = getResources().getString("Mutations.Mutation." + quality.getId());
+      Integer count = counts.get(name);
+      counts.put(name, count == null ? 1 : count + 1);
+    }
+    for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+      printMutations.add(entry.getValue() == 1 ? entry.getKey() : entry.getKey() + " x" + entry.getValue());
     }
     return printMutations;
   }

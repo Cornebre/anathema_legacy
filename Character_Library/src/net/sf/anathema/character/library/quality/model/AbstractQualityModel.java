@@ -111,6 +111,10 @@ public abstract class AbstractQualityModel<Q extends IQuality> implements IQuali
     if (!selection.isCreationActive() && !selection.isExperienceActive()) {
       return;
     }
+    if (isRepeatable(selection.getQuality())) {
+      addQuality(selection);
+      return;
+    }
     for (IQualitySelection<Q> existingSelection : getSelectedQualities()) {
       if (existingSelection.getQuality() == selection.getQuality()) {
         checkForReplacement(selection, existingSelection);
@@ -119,6 +123,11 @@ public abstract class AbstractQualityModel<Q extends IQuality> implements IQuali
       }
     }
     addQuality(selection);
+  }
+
+  /** Whether the same quality may be held several times. */
+  protected boolean isRepeatable(Q quality) {
+    return false;
   }
 
   private void checkForReacquiredQuality(IQualitySelection<Q> selection, IQualitySelection<Q> existingSelection) {

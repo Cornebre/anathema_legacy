@@ -14,10 +14,13 @@ public class Mutation extends Quality implements IMutation {
   private final IExaltedSourceBook source;
   private final Integer page;
   private final int cost;
+  private int maximumCount = 1;
+  private String exclusionGroup;
 
   public Mutation(String id, MutationType type, IExaltedSourceBook book, Integer page) {
     super(id, type);
     this.cost = mapCost(type);
+    this.exclusionGroup = id;
     this.source = book;
     this.page = page;
   }
@@ -28,6 +31,26 @@ public class Mutation extends Quality implements IMutation {
 
   public Mutation(String id) {
     this(id, MutationType.Pox, null, null);
+  }
+
+  public Mutation repeatable(int maximum) {
+    this.maximumCount = maximum;
+    return this;
+  }
+
+  public Mutation exclusive(String group) {
+    this.exclusionGroup = group;
+    return this;
+  }
+
+  @Override
+  public int getMaximumCount() {
+    return maximumCount;
+  }
+
+  @Override
+  public String getExclusionGroup() {
+    return exclusionGroup;
   }
 
   private static int mapCost(MutationType type) {

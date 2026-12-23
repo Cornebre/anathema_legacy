@@ -1,5 +1,7 @@
 package net.sf.anathema.character.mutations.persistence;
 
+import static net.sf.anathema.character.library.quality.persistence.IQualityPersistenceXmlConstants.ATTRIB_TYPE;
+import static net.sf.anathema.character.library.quality.persistence.IQualityPersistenceXmlConstants.TAG_CATEGORIZATION;
 import net.sf.anathema.character.library.quality.model.QualitySelection;
 import net.sf.anathema.character.library.quality.persistence.AbstractQualityPersister;
 import net.sf.anathema.character.library.quality.presenter.IQualityModel;
@@ -45,7 +47,15 @@ public class MutationPersister extends AbstractQualityPersister<IMutation> {
     int value = ElementUtilities.getRequiredIntAttrib(element, ATTRIB_VALUE);
     boolean creationActive = ElementUtilities.getBooleanAttribute(element, ATTRIB_CREATION_ACTIVE, true);
     boolean experienceActive = ElementUtilities.getBooleanAttribute(element, ATTRIB_EXPERIENCE_ACTIVE, false);
-    model.addQualitySelection(new QualitySelection<>(mutationModel.getMutationById(giftId), value, creationActive, experienceActive));
+    model.addQualitySelection(new QualitySelection<>(getMutation(mutationModel, element, giftId), value, creationActive, experienceActive));
+  }
+
+  private IMutation getMutation(IMutationsModel model, Element element, String id) {
+    Element categorization = element.element(TAG_CATEGORIZATION);
+    if (categorization == null) {
+      return model.getMutationById(id);
+    }
+    return model.getMutationById(id, categorization.attributeValue(ATTRIB_TYPE));
   }
 
   @Override

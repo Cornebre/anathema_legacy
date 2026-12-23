@@ -112,7 +112,7 @@ public class MutationsPresenter implements Presenter {
         String typeString = sorterResources.getString("Mutations.Type." + mutation.getType().getId());
         String mutationString = sorterResources.getString("Mutations.Mutation."
                                                           + mutation.getId());
-        return "(" + typeString + ") " + mutationString;
+        return "(" + typeString + ") " + mutationString.replace(" (" + typeString + ")", "");
       }
     };
   }

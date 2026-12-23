@@ -12,4 +12,10 @@ public interface IMutation extends IQuality {
   Integer getPage();
 
   int getCost();
+
+  /** How often this mutation may be selected. */
+  int getMaximumCount();
+
+  /** Only one mutation of a group may be selected, such as one level of a variable mutation. */
+  String getExclusionGroup();
 }

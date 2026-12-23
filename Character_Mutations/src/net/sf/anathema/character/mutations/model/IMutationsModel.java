@@ -16,4 +16,6 @@ public interface IMutationsModel extends IQualityModel<IMutation> {
   void addOverviewChangedListener(IChangeListener listener);
 
   void addCharacterChangeListener(ICharacterChangeListener listener);
+
+  IMutation getMutationById(String id, String typeId);
 }
