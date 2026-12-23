@@ -67,9 +67,12 @@ class MutationEffects {
   }
 
   List<String> health() {
-    int zero = bonus("Large", 1) + bonus("Huge", 1) + bonus("Giant", 1) + bonus("Gargantuan", 2) + bonus("Miniscule", -1);
-    int one = bonus("Huge", 1) + bonus("Giant", 2) + bonus("Gargantuan", 4) + bonus("Tiny", -1) + bonus("Miniscule", -1);
-    int two = bonus("Giant", 2) + bonus("Gargantuan", 4) + bonus("Small", -1) + bonus("Tiny", -1) + bonus("Miniscule", -2);
+    int zero = bonus("Large", 1) + bonus("Huge", 1) + bonus("Giant", 1) + bonus("Gargantuan", 2) + bonus("Miniscule", -1)
+            + bonus("SupernaturalFortitudeAffliction", 1) + bonus("SupernaturalFortitudeAbomination", 2);
+    int one = bonus("Huge", 1) + bonus("Giant", 2) + bonus("Gargantuan", 4) + bonus("Tiny", -1) + bonus("Miniscule", -1)
+            + bonus("SupernaturalFortitudePox", 1);
+    int two = bonus("Giant", 2) + bonus("Gargantuan", 4) + bonus("Small", -1) + bonus("Tiny", -1) + bonus("Miniscule", -2)
+            + bonus("SupernaturalFortitudeBlight", 2);
     List<String> lines = new ArrayList<>();
     levels(lines, "-0", zero);
     levels(lines, "-1", one);
@@ -142,7 +145,7 @@ class MutationEffects {
   List<String> attacks() {
     List<String> lines = new ArrayList<>();
     boolean talons = has("TalonsTusksHorns");
-    boolean claws = has("Claws");
+    boolean claws = has("Claws") || has("StoneHands");
     boolean quills = has("Quills");
     boolean hooves = has("Hooves") || has("GreatHooves");
     if (talons || claws || quills) {

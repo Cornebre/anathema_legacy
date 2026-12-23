@@ -23,6 +23,7 @@ public class MutationProvider {
   public static final IExaltedSourceBook CompassWyld = new SourceBook("CompassWyld");
   public static final IExaltedSourceBook LandsOfCreation = new SourceBook("LandsOfCreation");
   public static final IExaltedSourceBook Lunars2nd = new SourceBook("Lunars2nd");
+  public static final IExaltedSourceBook ScrollHeroes = new SourceBook("ScrollHeroes");
   public static final IExaltedSourceBook SecondEdition = new SourceBook("SecondEdition");
 
   public static IMutation[] getMutations(IMutationRules rules) {
@@ -47,7 +48,80 @@ public class MutationProvider {
     addDeficiencies(mutations);
     addDebilities(mutations);
     addDeformities(mutations);
+    addScrollOfHeroes(mutations);
     return mutations.asList();
+  }
+
+  /** God-Blooded mutations (pages = printed page numbers); those already in other books are not repeated. */
+  private static void addScrollOfHeroes(Mutations mutations) {
+    mutations.add("AttributeReallocation", Pox, ScrollHeroes, 130);
+    mutations.add("DeceptiveFrailty", Pox, ScrollHeroes, 131);
+    mutations.add("DynasticInheritance", Pox, ScrollHeroes, 131);
+    mutations.add("FetterSense", Pox, ScrollHeroes, 131);
+    mutations.add("NightEyes", Pox, ScrollHeroes, 131);
+    mutations.add("StoneHands", Pox, ScrollHeroes, 131);
+    mutations.add("EssenceAbundancePox", Pox, ScrollHeroes, 136);
+    mutations.add("SupernaturalQuicknessPox", Pox, ScrollHeroes, 136);
+    mutations.add("SupernaturalFortitudePox", Pox, ScrollHeroes, 136);
+    mutations.add("BeastSpeak", Affliction, ScrollHeroes, 131);
+    mutations.add("BreedTrue", Affliction, ScrollHeroes, 131);
+    mutations.add("Deathsight", Affliction, ScrollHeroes, 132);
+    mutations.add("HereditaryPosition", Affliction, ScrollHeroes, 132);
+    mutations.add("MaterialResonance", Affliction, ScrollHeroes, 133);
+    mutations.add("NaturalExorcist", Affliction, ScrollHeroes, 133);
+    mutations.add("EssenceAbundanceAffliction", Affliction, ScrollHeroes, 136);
+    mutations.add("SupernaturalQuicknessAffliction", Affliction, ScrollHeroes, 136);
+    mutations.add("SupernaturalFortitudeAffliction", Affliction, ScrollHeroes, 136);
+    mutations.add("CasteAffinity", Blight, ScrollHeroes, 133);
+    mutations.add("ChildOfTheWaters", Blight, ScrollHeroes, 133);
+    mutations.add("Deathwalker", Blight, ScrollHeroes, 133);
+    mutations.add("ElementalPuissance", Blight, ScrollHeroes, 133);
+    mutations.add("GodBloodedProdigy", Blight, ScrollHeroes, 134);
+    mutations.add("HealingFactor", Blight, ScrollHeroes, 134);
+    mutations.add("Immortality", Blight, ScrollHeroes, 134);
+    mutations.add("PossessionImmunity", Blight, ScrollHeroes, 134);
+    mutations.add("SpiritShift", Blight, ScrollHeroes, 134);
+    mutations.add("EssenceAbundanceBlight", Blight, ScrollHeroes, 136);
+    mutations.add("SupernaturalQuicknessBlight", Blight, ScrollHeroes, 136);
+    mutations.add("SupernaturalFortitudeBlight", Blight, ScrollHeroes, 136);
+    mutations.add("ElementalRejuvenation", Abomination, ScrollHeroes, 134);
+    mutations.add("EssenceAttack", Abomination, ScrollHeroes, 134);
+    mutations.add("GodBody", Abomination, ScrollHeroes, 135);
+    mutations.add("GreatMien", Abomination, ScrollHeroes, 135);
+    mutations.add("NaturalImmunity", Abomination, ScrollHeroes, 135);
+    mutations.add("PerfectHealingFactor", Abomination, ScrollHeroes, 136);
+    mutations.add("WyldWalk", Abomination, ScrollHeroes, 136);
+    mutations.add("WyldWard", Abomination, ScrollHeroes, 136);
+    mutations.add("EssenceAbundanceAbomination", Abomination, ScrollHeroes, 136);
+    mutations.add("SupernaturalQuicknessAbomination", Abomination, ScrollHeroes, 136);
+    mutations.add("SupernaturalFortitudeAbomination", Abomination, ScrollHeroes, 136);
+    mutations.add("LimitedManifestation", Deficiency, ScrollHeroes, 136);
+    mutations.add("TooPerfect", Deficiency, ScrollHeroes, 137);
+    mutations.add("TwistedSense", Deficiency, ScrollHeroes, 137);
+    mutations.add("VisibleCasteMark", Deficiency, ScrollHeroes, 138);
+    mutations.add("CrippledEssenceDeficiency", Deficiency, ScrollHeroes, 140);
+    mutations.add("ErraticTemperamentDeficiency", Deficiency, ScrollHeroes, 140);
+    mutations.add("NaturalEnmityDeficiency", Deficiency, ScrollHeroes, 140);
+    mutations.add("VulnerabilityDeficiency", Deficiency, ScrollHeroes, 141);
+    mutations.add("BehavioralArchetype", Debility, ScrollHeroes, 138);
+    mutations.add("DemonSpectreMeat", Debility, ScrollHeroes, 138);
+    mutations.add("InvoluntaryMedium", Debility, ScrollHeroes, 138);
+    mutations.add("Oathsworn", Debility, ScrollHeroes, 138);
+    mutations.add("UnnaturalBeing", Debility, ScrollHeroes, 138);
+    mutations.add("BeastFormHumanoid", Debility, ScrollHeroes, 138);
+    mutations.add("CrippledEssenceDebility", Debility, ScrollHeroes, 140);
+    mutations.add("ErraticTemperamentDebility", Debility, ScrollHeroes, 140);
+    mutations.add("NaturalEnmityDebility", Debility, ScrollHeroes, 140);
+    mutations.add("VulnerabilityDebility", Debility, ScrollHeroes, 141);
+    mutations.add("BeastForm", Deformity, ScrollHeroes, 138);
+    mutations.add("DenizenOfBeyond", Deformity, ScrollHeroes, 139);
+    mutations.add("TheGreatCurse", Deformity, ScrollHeroes, 139);
+    mutations.add("TooHuman", Deformity, ScrollHeroes, 139);
+    mutations.add("WanderingPo", Deformity, ScrollHeroes, 139);
+    mutations.add("CrippledEssenceDeformity", Deformity, ScrollHeroes, 140);
+    mutations.add("ErraticTemperamentDeformity", Deformity, ScrollHeroes, 140);
+    mutations.add("NaturalEnmityDeformity", Deformity, ScrollHeroes, 140);
+    mutations.add("VulnerabilityDeformity", Deformity, ScrollHeroes, 141);
   }
 
   private static void addDeformities(Mutations mutations) {
@@ -183,4 +257,4 @@ public class MutationProvider {
     mutations.add("ThirdEye", Pox, Lunars2nd, 207);
     mutations.add("WolfsPace", Pox, Lunars2nd, 207);
   }
-}
+}
