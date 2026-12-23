@@ -4,6 +4,9 @@ import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.character.IGenericTraitCollection;
 import net.sf.anathema.character.generic.framework.additionaltemplate.model.IBasicTrait;
 import net.sf.anathema.character.generic.magic.ICharm;
+import net.sf.anathema.character.generic.magic.IMagic;
+import net.sf.anathema.character.generic.magic.charms.MartialArtsLevel;
+import net.sf.anathema.character.generic.template.experience.ICostAnalyzer;
 import net.sf.anathema.character.generic.magic.ISpell;
 import net.sf.anathema.character.generic.template.experience.CurrentRatingCosts;
 import net.sf.anathema.character.generic.template.experience.IExperiencePointCosts;
@@ -100,5 +103,25 @@ public class ExperiencePointCostCalculator implements IPointCostCalculator {
   @Override
   public int getCharmCosts(ICharm charm, IBasicCharacterData basicCharacter, IGenericTraitCollection traitCollection) {
     return costs.getCharmCosts(charm, new CostAnalyzer(basicCharacter, traitCollection));
+  }
+
+  @Override
+  public int getForeignCharmCosts(ICharm charm) {
+    return 2 * costs.getCharmCosts(charm, new ICostAnalyzer() {
+      @Override
+      public boolean isOccultFavored() {
+        return true;
+      }
+
+      @Override
+      public MartialArtsLevel getMartialArtsLevel(ICharm foreignCharm) {
+        return null;
+      }
+
+      @Override
+      public boolean isMagicFavored(IMagic magic) {
+        return true;
+      }
+    });
   }
 }

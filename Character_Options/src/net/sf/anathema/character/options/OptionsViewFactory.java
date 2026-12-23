@@ -17,9 +17,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
+import java.util.ArrayList;
+import java.util.List;
 
 public class OptionsViewFactory implements IAdditionalViewFactory {
 
+  private static final int SUB_OPTION_INDENT = 20;
   private static final Dimension SPINNER_SIZE = new Dimension(70, new JSpinner().getPreferredSize().height);
 
   @Override
@@ -52,12 +55,35 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
         }
       });
     } else {
+      final List<JCheckBox> gracesOnly = new ArrayList<>();
       addCheckBox(leftColumn, row++, resources.getString("Options.GracesEnabled"), options.isGracesEnabled(), new BooleanConsumer() {
         @Override
         public void accept(boolean value) {
           options.setGracesEnabled(value);
+          for (JCheckBox box : gracesOnly) {
+            box.setEnabled(value);
+          }
         }
       });
+      if (!options.isFaeBlooded()) {
+        gracesOnly.add(addCheckBox(leftColumn, row++, SUB_OPTION_INDENT, resources.getString("Options.FairFolkCharmsAllowed"),
+                options.isFairFolkCharmsChosen(), new BooleanConsumer() {
+                  @Override
+                  public void accept(boolean value) {
+                    options.setFairFolkCharmsChosen(value);
+                  }
+                }));
+      }
+      gracesOnly.add(addCheckBox(leftColumn, row++, SUB_OPTION_INDENT, resources.getString("Options.FairFolkCharmCost"),
+              options.isFairFolkCharmCostChosen(), new BooleanConsumer() {
+                @Override
+                public void accept(boolean value) {
+                  options.setFairFolkCharmCostChosen(value);
+                }
+              }));
+      for (JCheckBox box : gracesOnly) {
+        box.setEnabled(options.isGracesEnabled());
+      }
     }
     if (options.isCommonerFairFolk()) {
       addRow(leftColumn, row++, resources.getString("Options.FirstAttributeDotCost"),
@@ -117,7 +143,11 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
     panel.add(spinner, spinnerConstraints);
   }
 
-  private void addCheckBox(JPanel panel, int row, String label, boolean selected, final BooleanConsumer consumer) {
+  private void addCheckBox(JPanel panel, int row, String label, boolean selected, BooleanConsumer consumer) {
+    addCheckBox(panel, row, 0, label, selected, consumer);
+  }
+
+  private JCheckBox addCheckBox(JPanel panel, int row, int indent, String label, boolean selected, final BooleanConsumer consumer) {
     final JCheckBox checkBox = new JCheckBox(label, selected);
     checkBox.addActionListener(new java.awt.event.ActionListener() {
       @Override
@@ -129,9 +159,10 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
     constraints.gridx = 0;
     constraints.gridy = row;
     constraints.gridwidth = 2;
-    constraints.insets = new Insets(8, 8, 0, 8);
+    constraints.insets = new Insets(8, 8 + indent, 0, 8);
     constraints.anchor = GridBagConstraints.WEST;
     panel.add(checkBox, constraints);
+    return checkBox;
   }
 
   private JSpinner createSpinner(int value, int min, int max, final IntConsumer consumer) {

@@ -15,6 +15,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
   private static final String ATTRIB_MERITS = "meritsFlawsEnabled";
   private static final String ATTRIB_MUTATIONS = "mutationsEnabled";
   private static final String ATTRIB_GRACES = "gracesEnabled";
+  private static final String ATTRIB_FAIR_FOLK_CHARMS = "fairFolkCharmsAllowed";
+  private static final String ATTRIB_FAIR_FOLK_COST = "fairFolkCharmCost";
   private static final String ATTRIB_GRACE_LOCK = "majorGraceLocked";
 
   @Override
@@ -30,6 +32,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         element.addAttribute(ATTRIB_MERITS, String.valueOf(options.isMeritsFlawsEnabled()));
         element.addAttribute(ATTRIB_MUTATIONS, String.valueOf(options.isMutationsEnabled()));
         element.addAttribute(ATTRIB_GRACES, String.valueOf(options.isGracesEnabled()));
+        element.addAttribute(ATTRIB_FAIR_FOLK_CHARMS, String.valueOf(options.isFairFolkCharmsChosen()));
+        element.addAttribute(ATTRIB_FAIR_FOLK_COST, String.valueOf(options.isFairFolkCharmCostChosen()));
         element.addAttribute(ATTRIB_GRACE_LOCK, String.valueOf(options.isMajorGraceLocked()));
       }
 
@@ -48,6 +52,8 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         //Absent in older files: saved mutations, which are loaded first, have then switched the option on
         options.setMutationsEnabled(mutations == null ? options.isMutationsEnabled() : Boolean.parseBoolean(mutations));
         options.setGracesEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_GRACES)));
+        options.setFairFolkCharmsChosen(Boolean.parseBoolean(element.attributeValue(ATTRIB_FAIR_FOLK_CHARMS)));
+        options.setFairFolkCharmCostChosen(Boolean.parseBoolean(element.attributeValue(ATTRIB_FAIR_FOLK_COST)));
         String locked = element.attributeValue(ATTRIB_GRACE_LOCK);
         options.setMajorGraceLocked(locked == null ? options.isMajorGraceLocked() : Boolean.parseBoolean(locked));
       }

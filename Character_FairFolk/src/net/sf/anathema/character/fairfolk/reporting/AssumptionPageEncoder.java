@@ -56,7 +56,7 @@ class AssumptionPageEncoder implements PageEncoder {
   @Override
   public void encode(Sheet sheet, SheetGraphics graphics, ReportSession session) throws DocumentException {
     AssumptionModel model = (AssumptionModel) session.getCharacter().getAdditionalModel(AssumptionTemplate.ID);
-    if (model == null || model.getForms().isEmpty()) {
+    if (model == null || model.getForms().isEmpty() || !model.isTabVisible()) {
       return;
     }
     float height = (pageConfiguration.getContentHeight() - (ROWS - 1) * PADDING) / ROWS;

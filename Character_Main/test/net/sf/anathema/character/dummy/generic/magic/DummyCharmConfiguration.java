@@ -5,6 +5,7 @@ import net.sf.anathema.character.generic.magic.charms.ICharmGroup;
 import net.sf.anathema.character.generic.magic.charms.ICharmIdMap;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharm;
 import net.sf.anathema.character.generic.magic.charms.special.ISpecialCharmConfiguration;
+import net.sf.anathema.character.generic.template.experience.IExperiencePointCosts;
 import net.sf.anathema.character.generic.type.ICharacterType;
 import net.sf.anathema.character.model.charm.ICharmConfiguration;
 import net.sf.anathema.character.model.charm.ICharmLearnListener;
@@ -21,6 +22,11 @@ public class DummyCharmConfiguration implements ICharmConfiguration {
   private ICharm[] charms = new ICharm[0];
 
   private ILearningCharmGroup[] groups;
+
+  @Override
+  public IExperiencePointCosts getNativeExperienceCosts(ICharm charm) {
+    throw new NotYetImplementedException();
+  }
 
   @Override
   public void addLearnableListener(IChangeListener listener) {
