@@ -8,9 +8,18 @@ import net.sf.anathema.lib.control.IChangeListener;
 
 public interface ISpecialtiesConfiguration {
 
-  ISubTraitContainer getSpecialtiesContainer(ITraitReference reference);
+  SpecialtiesContainer getSpecialtiesContainer(ITraitReference reference);
 
   ISubTraitContainer getSpecialtiesContainer(ITraitType traitType);
+
+  /** Grants free specialty dots beyond the usual limit; negative numbers take them back. */
+  void addSpecialtyBonus(ITraitType traitType, int creationDots, int dots);
+
+  /** The dots taken at creation that a bonus learned at creation pays for. */
+  int getFreeCreationDots(ITraitType traitType);
+
+  /** The dots taken in play, without those a bonus pays for. */
+  int getPaidExperienceDots(ITraitType traitType);
 
   ITraitReference[] getAllTraits();
   

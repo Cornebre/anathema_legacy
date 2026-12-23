@@ -475,7 +475,34 @@
     </cost>
     <duration duration="Permanent" />
     <charmtype type="Permanent" />
-    <repurchases limitingTrait="Sword" />
+    <options limitingTrait="Sword">
+      <option name="Archery" />
+      <option name="MartialArts" />
+      <option name="Melee" />
+      <option name="Thrown" />
+      <option name="War" />
+      <option name="Integrity" />
+      <option name="Performance" />
+      <option name="Presence" />
+      <option name="Resistance" />
+      <option name="Survival" />
+      <option name="Craft" />
+      <option name="Investigation" />
+      <option name="Lore" />
+      <option name="Medicine" />
+      <option name="Occult" />
+      <option name="Athletics" />
+      <option name="Awareness" />
+      <option name="Dodge" />
+      <option name="Larceny" />
+      <option name="Stealth" />
+      <option name="Bureaucracy" />
+      <option name="Linguistics" />
+      <option name="Ride" />
+      <option name="Sail" />
+      <option name="Socialize" />
+    </options>
+    <charmAttribute attribute="SpecialtyBonus" value="2" />
     <charmAttribute attribute="Mutation" visualize="true" />
     <charmAttribute attribute="Native" visualize="true" />
     <charmAttribute attribute="Stackable" visualize="true" />

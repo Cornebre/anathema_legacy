@@ -8,21 +8,20 @@ import net.sf.anathema.character.library.trait.DefaultTrait;
 import net.sf.anathema.character.library.trait.FriendlyValueChangeChecker;
 import net.sf.anathema.character.library.trait.TraitType;
 import net.sf.anathema.character.library.trait.rules.TraitRules;
-import net.sf.anathema.character.library.trait.subtrait.AbstractSubTraitContainer;
 
 public class Specialty extends DefaultTrait implements ISpecialty {
 
   private final String subTraitName;
-  private final AbstractSubTraitContainer container;
+  private final SpecialtiesContainer container;
   private final ITraitReference reference;
 
   public Specialty(
-      AbstractSubTraitContainer container,
+      SpecialtiesContainer container,
       ITraitReference reference,
       String specialtyName,
       ITraitContext context) {
     super(new TraitRules(new TraitType("Specialty"),
-        SimpleTraitTemplate.createStaticLimitedTemplate(0, 3),
+        SimpleTraitTemplate.createStaticLimitedTemplate(0, SpecialtiesContainer.ALLOWED_SPECIALTY_COUNT),
         context.getLimitationContext()), context, new FriendlyValueChangeChecker());
     this.container = container;
     this.reference = reference;
@@ -47,7 +46,7 @@ public class Specialty extends DefaultTrait implements ISpecialty {
   @Override
   public void setCurrentValue(int value) {
     int increment = value - getCurrentValue();
-    if (container.getCurrentDotTotal() + increment <= SpecialtiesContainer.ALLOWED_SPECIALTY_COUNT) {
+    if (increment <= 0 || container.getCurrentDotTotal() + increment <= container.getLimit()) {
       super.setCurrentValue(value);
     }
     else {

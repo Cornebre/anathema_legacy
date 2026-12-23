@@ -50,7 +50,7 @@ public abstract class AbstractNamedTraitEncoder {
       String name = internationalizer.getSheetName(trait);
       Position traitPosition = new Position(position.x, position.y - height);
       int value = trait.getValue();
-      traitEncoder.encodeWithText(graphics, name, traitPosition, width, value, dotCount);
+      traitEncoder.encodeWithText(graphics, name, traitPosition, width, value, Math.max(value, dotCount));
       height += traitEncoder.getTraitHeight();
     }
     for (int index = traits.length; index < lineCount; index++) {

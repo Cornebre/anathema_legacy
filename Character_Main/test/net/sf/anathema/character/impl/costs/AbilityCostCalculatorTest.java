@@ -12,6 +12,9 @@ import net.sf.anathema.character.impl.model.creation.bonus.ability.AbilityCostCa
 import net.sf.anathema.character.library.trait.FavorableTraitCost;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
 import net.sf.anathema.character.library.trait.favorable.IFavorableTrait;
+import net.sf.anathema.character.library.trait.specialties.ISpecialtiesConfiguration;
+import net.sf.anathema.character.library.trait.subtrait.ISubTrait;
+import net.sf.anathema.character.library.trait.subtrait.ISubTraitContainer;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -250,5 +253,24 @@ public class AbilityCostCalculatorTest extends AbstractBonusPointTestCase {
         assertEmptyCosts(calculator, ability);
       }
     }
+  }
+
+  @Test
+  public void testSpecialtyBonusRaisesTheLimitAndIsFree() {
+    ISpecialtiesConfiguration specialties = traitConfiguration.getSpecialtyConfiguration();
+    ISubTraitContainer melee = specialties.getSpecialtiesContainer(AbilityType.Melee);
+    ISubTrait swords = melee.addSubTrait("Swords");
+    swords.setCurrentValue(3);
+    swords.setCurrentValue(4);
+    assertEquals(3, swords.getCurrentValue());
+    specialties.addSpecialtyBonus(AbilityType.Melee, 2, 2);
+    swords.setCurrentValue(5);
+    assertEquals(5, melee.getCurrentDotTotal());
+    AbilityCostCalculator calculator =
+            new AbilityCostCalculator(traitConfiguration, new AbilityCreationPoints(3, 10, 10), 0, costs, additionalBonusPointManagment);
+    calculator.calculateCosts();
+    assertEquals(3, calculator.getSpecialtyBonusPointCosts());
+    specialties.addSpecialtyBonus(AbilityType.Melee, -2, -2);
+    assertEquals(3, melee.getCurrentDotTotal());
   }
 }

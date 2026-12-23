@@ -28,7 +28,8 @@ import java.util.Set;
 public class SpecialtiesConfiguration implements ISpecialtiesConfiguration {
 
   private final Map<ITraitType, ISubTraitContainer> specialtiesByType = new HashMap<>();
-  private final Map<ITraitReference, ISubTraitContainer> specialtiesByTrait = new HashMap<>();
+  private final Map<ITraitType, SpecialtyBonus> bonusByType = new HashMap<>();
+  private final Map<ITraitReference, SpecialtiesContainer> specialtiesByTrait = new HashMap<>();
   private final Announcer<IChangeListener> control = Announcer.to(IChangeListener.class);
   private final Announcer<ITraitReferencesChangeListener> traitControl = Announcer.to(ITraitReferencesChangeListener.class);
   private final ICharacterModelContext context;
@@ -98,13 +99,33 @@ public class SpecialtiesConfiguration implements ISpecialtiesConfiguration {
   }
 
   private SpecialtiesContainer addSpecialtiesContainer(ITraitReference reference) {
-    SpecialtiesContainer specialtiesContainer = new SpecialtiesContainer(reference, context.getTraitContext());
+    SpecialtiesContainer specialtiesContainer = new SpecialtiesContainer(reference, context.getTraitContext(), getBonus(reference.getTraitType()));
     specialtiesByTrait.put(reference, specialtiesContainer);
     return specialtiesContainer;
   }
 
+  private SpecialtyBonus getBonus(ITraitType traitType) {
+    return bonusByType.computeIfAbsent(traitType, type -> new SpecialtyBonus());
+  }
+
   @Override
-  public ISubTraitContainer getSpecialtiesContainer(ITraitReference trait) {
+  public void addSpecialtyBonus(ITraitType traitType, int creationDots, int dots) {
+    getBonus(traitType).add(creationDots, dots);
+  }
+
+  @Override
+  public int getFreeCreationDots(ITraitType traitType) {
+    return Math.min(getBonus(traitType).getCreationDots(), getSpecialtiesContainer(traitType).getCreationDotTotal());
+  }
+
+  @Override
+  public int getPaidExperienceDots(ITraitType traitType) {
+    int freeDots = getBonus(traitType).getDots() - getFreeCreationDots(traitType);
+    return Math.max(0, getSpecialtiesContainer(traitType).getExperienceDotTotal() - freeDots);
+  }
+
+  @Override
+  public SpecialtiesContainer getSpecialtiesContainer(ITraitReference trait) {
     return specialtiesByTrait.get(trait);
   }
 

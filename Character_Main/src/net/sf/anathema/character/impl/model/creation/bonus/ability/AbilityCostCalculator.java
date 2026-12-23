@@ -69,10 +69,12 @@ public class AbilityCostCalculator extends AbstractFavorableTraitCostCalculator 
     List<IGenericSpecialty> specialties = new ArrayList<>();
     for (IFavorableTrait ability : getTraits()) {
       ISpecialtiesConfiguration specialtyConfiguration = traitConfiguration.getSpecialtyConfiguration();
+      int dots = -specialtyConfiguration.getFreeCreationDots(ability.getType());
       for (ISubTrait specialty : specialtyConfiguration.getSpecialtiesContainer(ability.getType()).getSubTraits()) {
-        for (int index = 0; index < specialty.getCalculationValue(); index++) {
-          specialties.add(new GenericSpecialty(ability));
-        }
+        dots += specialty.getCalculationValue();
+      }
+      for (int index = 0; index < dots; index++) {
+        specialties.add(new GenericSpecialty(ability));
       }
     }
     return specialties.toArray(new IGenericSpecialty[specialties.size()]);

@@ -24,6 +24,7 @@ public interface ICharmData extends IMagicData {
   String FAVORED_CASTE_PREFIX = "FavoredCaste.";
   /** Attribute (value = character type id) of a charm that opens the charms of that type to its owner. */
   Identified PARRY_BONUS_ATTRIBUTE = new Identifier("ParryBonus");
+  Identified SPECIALTY_BONUS_ATTRIBUTE = new Identifier("SpecialtyBonus");
   Identified GRANTS_ACCESS_ATTRIBUTE = new Identifier("GrantsAccess");
 
   ICharacterType getCharacterType();

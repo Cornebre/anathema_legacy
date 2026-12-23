@@ -133,8 +133,7 @@ public class AbilityConfigurationPersister {
     List<Element> specialtyElements = ElementUtilities.elements(abilityElement, TAG_SPECIALTY);
     for (Element specialtyElement : specialtyElements) {
       String specialtyName = specialtyElement.attributeValue(ATTRIB_NAME);
-      ISubTraitContainer specialtiesContainer = specialtyConfiguration.getSpecialtiesContainer(reference);
-      ISubTrait specialty = specialtiesContainer.addSubTrait(specialtyName);
+      ISubTrait specialty = specialtyConfiguration.getSpecialtiesContainer(reference).restoreSubTrait(specialtyName);
       persister.restoreTrait(specialtyElement, specialty);
     }
   }

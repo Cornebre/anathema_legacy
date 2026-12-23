@@ -35,7 +35,7 @@ public abstract class AbstractSubTraitContainer implements ISubTraitContainer {
     subTraitListeners.announce().subTraitAdded(subTrait);
   }
 
-  private void fireSubTraitValueChangedEvent() {
+  protected final void fireSubTraitValueChangedEvent() {
     subTraitListeners.announce().subTraitValueChanged();
   }
 

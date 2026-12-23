@@ -45,6 +45,7 @@ Branch `java21-port-5.1.3` is the working branch. (`java21-port` is an older att
 ## Charm options that raise Attributes
 - `<options limitingTrait="Sword"><option name="X"/>...</options>` is a multi-purchase charm: each option once, full cost each, at most as many as the trait's rating (names: `<charmId>.Subeffects.X`).
 - With `<charmAttribute attribute="TraitBonus"/>`, an option named after an Attribute (or `AAndB`) gives a free dot that also raises its maximum (Glorious Hero Form).
+- With `<charmAttribute attribute="SpecialtyBonus" value="n"/>`, an option named after an Ability (`AbilityType`) gives it `n` free specialty dots beyond the usual three (Surpassing Excellence). All Crafts share one bonus.
 
 ## Cross-type charm access
 - `<charmAttribute attribute="GrantsAccess" value="<CharacterTypeId>"/>` on a charm opens that type's charms to a character who knows it (like the Eclipse caste). If the charm is a `<subeffects>` charm, only charms whose prerequisites include a trait named like a learned sub-effect (e.g. a Yozi) open.
