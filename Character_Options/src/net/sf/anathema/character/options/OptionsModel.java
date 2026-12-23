@@ -17,6 +17,29 @@ public class OptionsModel extends AbstractAdditionalModelAdapter implements ICha
   private boolean gracesEnabled = false;
   private boolean majorGraceLocked = DEFAULT_MAJOR_GRACE_LOCKED;
 
+  private int firstAttributeDotCost = DEFAULT_FIRST_ATTRIBUTE_DOT_COST;
+  private final boolean commonerFairFolk;
+
+  public OptionsModel(boolean commonerFairFolk) {
+    this.commonerFairFolk = commonerFairFolk;
+  }
+
+  boolean isCommonerFairFolk() {
+    return commonerFairFolk;
+  }
+
+  @Override
+  public int getFirstAttributeDotCost() {
+    return firstAttributeDotCost;
+  }
+
+  public void setFirstAttributeDotCost(int value) {
+    if (value != firstAttributeDotCost) {
+      firstAttributeDotCost = value;
+      fireChange();
+    }
+  }
+
   @Override
   public String getTemplateId() {
     return OptionsTemplate.ID;

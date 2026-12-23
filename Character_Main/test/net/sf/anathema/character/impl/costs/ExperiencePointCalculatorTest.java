@@ -13,7 +13,12 @@ import static org.mockito.Mockito.when;
 public class ExperiencePointCalculatorTest {
 
   private IExperiencePointCosts experienceCosts = mock(IExperiencePointCosts.class);
-  private ExperiencePointCostCalculator calculator = new ExperiencePointCostCalculator(experienceCosts);
+  private ExperiencePointCostCalculator calculator = new ExperiencePointCostCalculator(experienceCosts, new ExperiencePointCostCalculator.FirstAttributeDotCost() {
+    @Override
+    public int value() {
+      return 5;
+    }
+  });
 
   @Test
   public void testEssenceCosts() throws Exception {

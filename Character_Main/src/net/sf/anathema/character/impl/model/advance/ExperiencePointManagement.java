@@ -1,5 +1,7 @@
 package net.sf.anathema.character.impl.model.advance;
 
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.ICharacterOptions;
+import net.sf.anathema.character.generic.framework.additionaltemplate.model.CharacterOptions;
 import net.sf.anathema.character.generic.additionaltemplate.ModelBonuses;
 import net.sf.anathema.character.generic.IBasicCharacterData;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
@@ -29,7 +31,7 @@ public class ExperiencePointManagement implements IExperiencePointManagement {
     this.character = character;
     this.basicCharacter = character.getCharacterContext().getBasicCharacterContext();
     this.traitConfiguration = character.getTraitConfiguration();
-    this.calculator = new ExperiencePointCostCalculator(character.getCharacterTemplate().getExperienceCost());
+    this.calculator = new ExperiencePointCostCalculator(character.getCharacterTemplate().getExperienceCost(), firstAttributeDotCost(character));
   }
 
   private IValueModel<Integer> getAbilityModel() {
@@ -79,6 +81,21 @@ public class ExperiencePointManagement implements IExperiencePointManagement {
 
   private IValueModel<Integer> getSpellModel() {
     return new SpellExperienceModel(character, calculator, basicCharacter, traitConfiguration);
+  }
+
+  private static ExperiencePointCostCalculator.FirstAttributeDotCost firstAttributeDotCost(final ICharacter character) {
+    return new ExperiencePointCostCalculator.FirstAttributeDotCost() {
+      @Override
+      public int value() {
+        for (IAdditionalModel model : character.getExtendedConfiguration().getAdditionalModels()) {
+          ICharacterOptions options = CharacterOptions.of(model);
+          if (options != null) {
+            return options.getFirstAttributeDotCost();
+          }
+        }
+        return ICharacterOptions.DEFAULT_FIRST_ATTRIBUTE_DOT_COST;
+      }
+    };
   }
 
   @Override

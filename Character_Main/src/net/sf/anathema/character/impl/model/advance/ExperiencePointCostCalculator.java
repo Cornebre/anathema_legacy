@@ -18,8 +18,16 @@ public class ExperiencePointCostCalculator implements IPointCostCalculator {
 
   private final IExperiencePointCosts costs;
 
-  public ExperiencePointCostCalculator(IExperiencePointCosts costs) {
+  /** Read on each use: the option can change while the character is open. */
+  public interface FirstAttributeDotCost {
+    int value();
+  }
+
+  private final FirstAttributeDotCost firstAttributeDotCost;
+
+  public ExperiencePointCostCalculator(IExperiencePointCosts costs, FirstAttributeDotCost firstAttributeDotCost) {
     this.costs = costs;
+    this.firstAttributeDotCost = firstAttributeDotCost;
   }
 
   protected int getTraitRatingCosts(IBasicTrait trait, CurrentRatingCosts ratingCosts) {
@@ -51,7 +59,17 @@ public class ExperiencePointCostCalculator implements IPointCostCalculator {
 
   @Override
   public int getAttributeCosts(ITrait attribute, boolean favored) {
-    return getTraitRatingCosts((IDefaultTrait) attribute, costs.getAttributeCosts(favored));
+    return getTraitRatingCosts((IDefaultTrait) attribute, withFirstDot(costs.getAttributeCosts(favored)));
+  }
+
+  /** The templates give no price for raising an Attribute from 0: it is a per-character option. */
+  private CurrentRatingCosts withFirstDot(final CurrentRatingCosts ratingCosts) {
+    return new CurrentRatingCosts() {
+      @Override
+      public int getRatingCosts(int currentRating) {
+        return currentRating > 0 ? ratingCosts.getRatingCosts(currentRating) : firstAttributeDotCost.value();
+      }
+    };
   }
 
   @Override

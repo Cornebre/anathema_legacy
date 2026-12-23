@@ -6,7 +6,12 @@ public interface ICharacterOptions {
   int DEFAULT_MAXIMUM_BACKGROUND_LEVEL = 5;
   boolean DEFAULT_MAJOR_GRACE_LOCKED = true;
 
+  int DEFAULT_FIRST_ATTRIBUTE_DOT_COST = 5;
+
   int getMaximumOverdrive();
+
+  /** Experience cost of raising an Attribute from 0, which only commoner Fair Folk can have. */
+  int getFirstAttributeDotCost();
 
   int getMaximumBackgroundLevel();
 

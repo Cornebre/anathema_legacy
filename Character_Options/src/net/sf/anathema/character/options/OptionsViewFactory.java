@@ -60,6 +60,15 @@ public class OptionsViewFactory implements IAdditionalViewFactory {
         }
       });
     }
+    if (options.isCommonerFairFolk()) {
+      addRow(leftColumn, row++, resources.getString("Options.FirstAttributeDotCost"),
+              createSpinner(options.getFirstAttributeDotCost(), 1, 99, new IntConsumer() {
+                @Override
+                public void accept(int value) {
+                  options.setFirstAttributeDotCost(value);
+                }
+              }));
+    }
     addCheckBox(leftColumn, row++, resources.getString("Options.MeritsFlawsEnabled"), options.isMeritsFlawsEnabled(), new BooleanConsumer() {
       @Override
       public void accept(boolean value) {

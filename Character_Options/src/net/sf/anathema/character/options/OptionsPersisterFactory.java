@@ -11,6 +11,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
   private static final String TAG_OPTIONS = "Options";
   private static final String ATTRIB_MAX_OVERDRIVE = "maximumOverdrive";
   private static final String ATTRIB_MAX_BACKGROUND = "maximumBackgroundLevel";
+  private static final String ATTRIB_FIRST_ATTRIBUTE_DOT = "firstAttributeDotCost";
   private static final String ATTRIB_MERITS = "meritsFlawsEnabled";
   private static final String ATTRIB_MUTATIONS = "mutationsEnabled";
   private static final String ATTRIB_GRACES = "gracesEnabled";
@@ -25,6 +26,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         Element element = parent.addElement(TAG_OPTIONS);
         element.addAttribute(ATTRIB_MAX_OVERDRIVE, String.valueOf(options.getMaximumOverdrive()));
         element.addAttribute(ATTRIB_MAX_BACKGROUND, String.valueOf(options.getMaximumBackgroundLevel()));
+        element.addAttribute(ATTRIB_FIRST_ATTRIBUTE_DOT, String.valueOf(options.getFirstAttributeDotCost()));
         element.addAttribute(ATTRIB_MERITS, String.valueOf(options.isMeritsFlawsEnabled()));
         element.addAttribute(ATTRIB_MUTATIONS, String.valueOf(options.isMutationsEnabled()));
         element.addAttribute(ATTRIB_GRACES, String.valueOf(options.isGracesEnabled()));
@@ -40,6 +42,7 @@ public class OptionsPersisterFactory implements IAdditionalPersisterFactory {
         OptionsModel options = (OptionsModel) model;
         options.setMaximumOverdrive(read(element, ATTRIB_MAX_OVERDRIVE, options.getMaximumOverdrive()));
         options.setMaximumBackgroundLevel(read(element, ATTRIB_MAX_BACKGROUND, options.getMaximumBackgroundLevel()));
+        options.setFirstAttributeDotCost(read(element, ATTRIB_FIRST_ATTRIBUTE_DOT, options.getFirstAttributeDotCost()));
         options.setMeritsFlawsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MERITS)));
         options.setMutationsEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_MUTATIONS)));
         options.setGracesEnabled(Boolean.parseBoolean(element.attributeValue(ATTRIB_GRACES)));
