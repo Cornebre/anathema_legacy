@@ -580,4 +580,98 @@
     <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
+  <charm id="FairFolk.WyldCommunion" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="3" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m" />
+    </cost>
+    <duration duration="OneSceneOrTale" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SpiritFlayingMeditation" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WyldCommunion" />
+    </prerequisite>
+    <cost>
+      <essence cost="1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple">
+      <special speed="5" />
+    </charmtype>
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BeingNonbeingApproach" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.SpiritFlayingMeditation" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple">
+      <special speed="3" />
+    </charmtype>
+    <dreaming cost="1m" type="Simple (Speed 3)" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AllConsumingGodMonsterStance" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.SpiritFlayingMeditation" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 1wp" />
+    </cost>
+    <duration duration="OneTale" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="Stance-type" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.NatureEliminatingKnife" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.AllConsumingGodMonsterStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ChimeraExultation" exalt="FairFolk" group="RingGodMonster">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.BeingNonbeingApproach" />
+      <charmReference id="FairFolk.NatureEliminatingKnife" />
+    </prerequisite>
+    <cost>
+      <essence cost="1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
 </charmlist>

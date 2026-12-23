@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Sword. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.ScourgingWindRaid" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencySword" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1wp" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="3m, 1wp" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Illusion" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DreamSacrificingMethod" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ScourgingWindRaid" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="10" />
+    </charmtype>
+    <dreaming cost="1wp, 1+g" type="Reflexive (Step 10)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnparalleledTerrorTechnique" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencySword" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="1m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Poison" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PincerOfTranscendentTimeAndFate" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencySword" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="ExtraAction" />
+    <dreaming cost="2m" type="Extra Action" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EndlessArmiesOfTheStorm" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.PincerOfTranscendentTimeAndFate" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="5m, 1wp" type="Extra Action" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HostSummoningGloryOfCommand" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="1m" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SunderingTheGatesOfDeath" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.HostSummoningGloryOfCommand" />
+    </prerequisite>
+    <cost>
+      <essence cost="5g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="4m, 1wp" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Illusion" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TransientWorkOfFleshAndBone" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.HostSummoningGloryOfCommand" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 2g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <dreaming cost="3m, 1g" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RadianceOfTheInvincibleWarrior" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmAttributeRequirement attribute="ExcellencySword" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="9" />
+    </charmtype>
+    <dreaming cost="2m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Counterattack" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WaypointSealingTechnique" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="1" />
+      <charmReference id="FairFolk.RadianceOfTheInvincibleWarrior" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1wp" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m, 1wp" type="Reflexive" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Compulsion" visualize="true" />
+    <charmAttribute attribute="Emotion" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.UnconquerableTruth" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.RadianceOfTheInvincibleWarrior" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="3m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RarefiedAirOfInevitableVictory" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.SunderingTheGatesOfDeath" />
+      <charmReference id="FairFolk.RadianceOfTheInvincibleWarrior" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DefiningTheParametersOfBattle" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.UnconquerableTruth" />
+      <charmReference id="FairFolk.RarefiedAirOfInevitableVictory" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="2" />
+    </charmtype>
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AllInclusiveNightmareDefense" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="2" />
+      <charmAttributeRequirement attribute="ExcellencySword" count="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="9" />
+    </charmtype>
+    <dreaming cost="3m" type="Reflexive (Step 9)" duration="Instant" />
+    <charmAttribute attribute="Counterattack" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TensionBuildingWarriorsAdvance" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="2" />
+      <charmReference id="FairFolk.AllInclusiveNightmareDefense" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="3m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-Basic" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.FearsomeMien" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="5m, 1wp" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Emotion" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PeerlessWaysOfTheSword" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="1m" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RejectionOfConflict" exalt="FairFolk" group="SwordCombat">
+    <prerequisite>
+      <trait id="Sword" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.PeerlessWaysOfTheSword" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m, 1wp" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.FantasticGrotesquerieShell" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limit="20" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HundredHandStyle" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.MillipedeMind" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GraceOfTheInfiniteRevolvingSpheres" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HarmoniousPrimordialSpirit" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="3" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.LongArmTechnique" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1g" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GossamerWingFlight" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Glamour" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HidingTheWyldsTouch" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Social" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ArmamentOfFlesh" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limitingTrait="Sword" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SurpassingExcellence" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limitingTrait="Sword" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GloriousHeroForm" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limitingTrait="Sword" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Native" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RacingDragonSpeed" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <repurchases limitingTrait="Sword" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <charmAttribute attribute="Stackable" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.RootOfThePerfectedLotus" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="2" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BulbOfThePerfectedLotus" exalt="FairFolk" group="SwordMutation">
+    <prerequisite>
+      <trait id="Heart" value="4" />
+      <trait id="Sword" value="6" />
+      <essence value="6" />
+      <charmReference id="FairFolk.RootOfThePerfectedLotus" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AegisOfAMartialDestiny" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="1" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="OneStory" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="1m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AntagonistNamingTechnique" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.AegisOfAMartialDestiny" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive">
+      <special primaryStep="1" />
+    </charmtype>
+    <dreaming cost="2m" type="Simple (Speed 3)" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Emotion" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ThematicStuntingMethodology" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="2" />
+      <essence value="1" />
+      <charmReference id="FairFolk.AegisOfAMartialDestiny" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.WorldDevouringWarlordStance" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.AntagonistNamingTechnique" />
+      <charmReference id="FairFolk.ThematicStuntingMethodology" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <dreaming cost="6m" type="Simple (Speed 3)" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Form-type" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Stance-type" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.GatheringTheCrows" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WorldDevouringWarlordStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m" type="Reflexive" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="War" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ArmySupportingBehemothInvocation" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.WorldDevouringWarlordStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m" type="Reflexive" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="War" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.AvatarOfWar" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.GatheringTheCrows" />
+      <charmReference id="FairFolk.ArmySupportingBehemothInvocation" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m" type="Reflexive (Step 9)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="War" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.HarmonyOfFortuneAndHate" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="4" />
+      <essence value="3" />
+      <charmReference id="FairFolk.WorldDevouringWarlordStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m, 1g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m" type="Reflexive" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="War" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.PreemptiveDeclarationOfVictory" exalt="FairFolk" group="SwordWarlord">
+    <prerequisite>
+      <trait id="Sword" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.AvatarOfWar" />
+      <charmReference id="FairFolk.HarmonyOfFortuneAndHate" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="-" type="Permanent" duration="Permanent" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="War" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

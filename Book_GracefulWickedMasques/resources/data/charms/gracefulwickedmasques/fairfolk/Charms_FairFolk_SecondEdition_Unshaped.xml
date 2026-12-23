@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fair Folk charms: Unshaped. Main entry = Waking form (Scroll of Errata); <dreaming> = Dreaming form. Source: Graceful Wicked Masques ch. 6 with Scroll of Errata ch. 9 corrections. -->
+<charmlist xmlns="http://anathema.sourceforge.net/charms">
+  <charm id="FairFolk.TheGatewayOfSundraprisha" exalt="FairFolk" group="UnshapedGeneral">
+    <prerequisite>
+      <trait id="Heart" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="0m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Obvious" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ReflectedGlory" exalt="FairFolk" group="UnshapedGeneral">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.EcstaticReproductionStyle" />
+      <charmReference id="FairFolk.AkshataSexualMethodology" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Unshaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.FathersCommandingVoice" exalt="FairFolk" group="UnshapedGeneral">
+    <prerequisite>
+      <trait id="Ring" value="5" />
+      <essence value="5" />
+      <charmReference id="FairFolk.ReflectedGlory" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Unshaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ExtravagantBirthdayReward" exalt="FairFolk" group="UnshapedGeneral">
+    <prerequisite>
+      <trait id="Ring" value="6" />
+      <essence value="5" />
+      <charmReference id="FairFolk.FathersCommandingVoice" />
+    </prerequisite>
+    <cost>
+      <essence cost="10m, 2wp" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Unshaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BehemothGuidingGhostWhisper" exalt="FairFolk" group="UnshapedGeneral">
+    <prerequisite>
+      <trait id="Sword" value="5" />
+      <essence value="5" />
+      <charmReference id="FairFolk.ReflectedGlory" />
+    </prerequisite>
+    <cost>
+      <essence cost="5+m, 1wp, 1+g" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <charmAttribute attribute="Unshaped-Only" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+</charmlist>

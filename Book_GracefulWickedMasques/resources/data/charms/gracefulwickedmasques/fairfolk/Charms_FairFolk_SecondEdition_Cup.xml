@@ -693,4 +693,175 @@
     <source source="GracefulWickedMasques" />
     <source source="ScrollErrata" />
   </charm>
+  <charm id="FairFolk.ElusiveObjectOfDesire" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="2" />
+      <essence value="1" />
+    </prerequisite>
+    <cost>
+      <essence cost="3m" />
+    </cost>
+    <duration duration="Indefinite" />
+    <charmtype type="Reflexive" />
+    <dreaming cost="3m" type="Reflexive (Step 2)" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.ArtOfCorrosion" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="3" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ElusiveObjectOfDesire" />
+    </prerequisite>
+    <cost>
+      <essence cost="5m, 1wp, 1g" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Reflexive" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SpiritTwistingObsessionStance" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.ArtOfCorrosion" />
+    </prerequisite>
+    <cost>
+      <essence cost="6m" />
+    </cost>
+    <duration duration="OneScene" />
+    <charmtype type="Simple" />
+    <dreaming cost="6m" type="Simple" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Form-type" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <charmAttribute attribute="Stance-type" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.SubtleBreathOfRuin" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="5" />
+      <essence value="2" />
+      <charmReference id="FairFolk.SpiritTwistingObsessionStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="2m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="3m, 1wp" type="Supplemental" duration="One tale" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Shaping" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.InsidiousDistractionTechnique" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.SubtleBreathOfRuin" />
+    </prerequisite>
+    <cost>
+      <essence cost="4m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="5m" type="Simple" duration="Until next action" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Poison" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EncouragingFutileStruggle" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="4" />
+      <essence value="2" />
+      <charmReference id="FairFolk.SpiritTwistingObsessionStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="5m, 1wp" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.BrilliantGlintingLure" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="4" />
+      <essence value="4" />
+      <charmReference id="FairFolk.EncouragingFutileStruggle" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m" type="Reflexive" duration="One shaping action" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <charmAttribute attribute="Mutation" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.DecayingPrinciples" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="5" />
+      <essence value="2" />
+      <charmReference id="FairFolk.SpiritTwistingObsessionStance" />
+    </prerequisite>
+    <cost>
+      <essence cost="1m" />
+    </cost>
+    <duration duration="Instant" />
+    <charmtype type="Supplemental" />
+    <dreaming cost="2m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Combo-OK" visualize="true" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.TwistingSpiralOfCollapse" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="5" />
+      <essence value="3" />
+      <charmReference id="FairFolk.DecayingPrinciples" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="2+m, 1wp" type="Reflexive" duration="One tale" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
+  <charm id="FairFolk.EulogyForGreatnessLost" exalt="FairFolk" group="CupObsession">
+    <prerequisite>
+      <trait id="Cup" value="5" />
+      <essence value="4" />
+      <charmReference id="FairFolk.InsidiousDistractionTechnique" />
+      <charmReference id="FairFolk.BrilliantGlintingLure" />
+      <charmReference id="FairFolk.TwistingSpiralOfCollapse" />
+    </prerequisite>
+    <cost>
+      <essence cost="-" />
+    </cost>
+    <duration duration="Permanent" />
+    <charmtype type="Permanent" />
+    <dreaming cost="3m" type="Supplemental" duration="Instant" />
+    <charmAttribute attribute="Echo" visualize="true" />
+    <source source="GracefulWickedMasques" />
+    <source source="ScrollErrata" />
+  </charm>
 </charmlist>
