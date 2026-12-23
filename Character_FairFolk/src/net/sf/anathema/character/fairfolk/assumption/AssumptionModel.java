@@ -71,7 +71,7 @@ public class AssumptionModel extends AbstractAdditionalModelAdapter implements C
     return MutationProvider.getMutations(new IMutationRules() {
       @Override
       public boolean acceptMutation(IMutation mutation) {
-        return true;
+        return !mutation.isRestricted();
       }
     });
   }

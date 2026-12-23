@@ -25,6 +25,9 @@ public abstract class AbstractMutationsModel extends AbstractQualityModel<IMutat
   }
 
   private boolean canTakeAnother(IMutation mutation) {
+    if (!mutation.isAllowedFor(getContext().getBasicCharacterContext().getTemplateType().getSubType().getId())) {
+      return false;
+    }
     int count = 0;
     for (IQualitySelection<IMutation> selection : getSelectedQualities()) {
       if (!isActive(selection)) {

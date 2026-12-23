@@ -1,5 +1,8 @@
 package net.sf.anathema.character.mutations.model;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 import net.sf.anathema.character.generic.rules.IExaltedSourceBook;
 import net.sf.anathema.character.library.quality.model.Quality;
 import net.sf.anathema.character.library.quality.model.QualityPrerequisite;
@@ -16,6 +19,7 @@ public class Mutation extends Quality implements IMutation {
   private final int cost;
   private int maximumCount = 1;
   private String exclusionGroup;
+  private final Set<String> subTypes = new HashSet<>();
 
   public Mutation(String id, MutationType type, IExaltedSourceBook book, Integer page) {
     super(id, type);
@@ -36,6 +40,22 @@ public class Mutation extends Quality implements IMutation {
   public Mutation repeatable(int maximum) {
     this.maximumCount = maximum;
     return this;
+  }
+
+  /** Restricts the mutation to these template sub types. */
+  public Mutation only(String... allowedSubTypes) {
+    Collections.addAll(subTypes, allowedSubTypes);
+    return this;
+  }
+
+  @Override
+  public boolean isAllowedFor(String subType) {
+    return subTypes.isEmpty() || subTypes.contains(subType);
+  }
+
+  @Override
+  public boolean isRestricted() {
+    return !subTypes.isEmpty();
   }
 
   public Mutation exclusive(String group) {
