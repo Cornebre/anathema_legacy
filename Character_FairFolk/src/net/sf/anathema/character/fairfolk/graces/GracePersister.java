@@ -1,5 +1,6 @@
 package net.sf.anathema.character.fairfolk.graces;
 
+import net.sf.anathema.character.fairfolk.grace.MajorGraceChecker;
 import net.sf.anathema.character.generic.additionaltemplate.IAdditionalModel;
 import net.sf.anathema.character.generic.framework.additionaltemplate.persistence.IAdditionalPersister;
 import net.sf.anathema.character.library.trait.IFavorableDefaultTrait;
@@ -49,7 +50,7 @@ public class GracePersister implements IAdditionalPersister {
       String id = element.attributeValue(ATTRIB_ID);
       for (IFavorableDefaultTrait grace : graceModel.getAllGraces()) {
         if (grace.getType().getId().equals(id)) {
-          grace.getFavorization().setFavored(Boolean.parseBoolean(element.attributeValue(ATTRIB_MAJOR)));
+          restoreMajor(grace, Boolean.parseBoolean(element.attributeValue(ATTRIB_MAJOR)));
           grace.setCreationValue(Integer.parseInt(element.attributeValue(ATTRIB_CREATION)));
           grace.setExperiencedValue(Integer.parseInt(element.attributeValue(ATTRIB_EXPERIENCED)));
           graceModel.restoreFeeding(grace.getType(), Boolean.parseBoolean(element.attributeValue(ATTRIB_FEEDING_BASE)),
@@ -60,5 +61,15 @@ public class GracePersister implements IAdditionalPersister {
     if (casteAbilities != null) {
       graceModel.restoreCasteAbilities(casteAbilities);
     }
+  }
+
+  /** The saved state wins over the limit on Major Graces, which depends on values not yet loaded or earned in play. */
+  private void restoreMajor(final IFavorableDefaultTrait grace, final boolean major) {
+    MajorGraceChecker.forced(new Runnable() {
+      @Override
+      public void run() {
+        grace.getFavorization().setFavored(major);
+      }
+    });
   }
 }
