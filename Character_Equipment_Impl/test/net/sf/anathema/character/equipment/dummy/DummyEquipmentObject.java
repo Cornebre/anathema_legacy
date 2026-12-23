@@ -1,6 +1,7 @@
 package net.sf.anathema.character.equipment.dummy;
 
 import net.sf.anathema.character.equipment.ItemCost;
+import net.sf.anathema.character.equipment.ItemQuality;
 import net.sf.anathema.character.equipment.MagicalMaterial;
 import net.sf.anathema.character.equipment.MaterialComposition;
 import net.sf.anathema.character.equipment.character.model.IEquipmentItem;
@@ -125,5 +126,20 @@ public class DummyEquipmentObject extends AbstractStats implements IEquipmentIte
   @Override
   public String getTitle() {
 	return getTemplateId();
+  }
+
+  @Override
+  public boolean canHaveQuality() {
+    return false;
+  }
+
+  @Override
+  public ItemQuality getQuality() {
+    return null;
+  }
+
+  @Override
+  public void setQuality(ItemQuality quality) {
+    //nothing to do
   }
 }
