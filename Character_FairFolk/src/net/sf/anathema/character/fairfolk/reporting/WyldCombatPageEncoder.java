@@ -43,7 +43,7 @@ public class WyldCombatPageEncoder implements PageEncoder {
   private static final int ROWS = ShapingGrace.values().length;
   private static final float GRACE_HEIGHT = 80;
   private static final float ARSENAL_HEIGHT = LINE_HEIGHT * (ROWS + 3) + 10;
-  private static final float ACTIONS_HEIGHT = LINE_HEIGHT * 9 + 12;
+  private static final float ACTIONS_HEIGHT = 150;
   private static final float PANOPLY_HEIGHT = LINE_HEIGHT * (ROWS + 4) + 12;
   private static final float HEALTH_HEIGHT = LINE_HEIGHT * ROWS + 22;
   private static final int SQUARE = 6;
@@ -97,10 +97,10 @@ public class WyldCombatPageEncoder implements PageEncoder {
         encodeGenericCharms(g, b);
       }
     });
-    top += encodeBox(graphics, session, top, ACTIONS_HEIGHT, 2, 0, new Section("FairFolk.Wyld.Actions") {
+    top += encodeBox(graphics, session, top, ACTIONS_HEIGHT, 2, 0, new Section("FairFolk.Wyld.Combat") {
       @Override
       void encode(SheetGraphics g, IWyldCombatModel m, Bounds b) {
-        encodeActions(g, m, b);
+        encodeCombat(g, m, b);
       }
     }) + PADDING;
     // the rest of the page: the Dreaming forms of the learned charms
@@ -212,41 +212,75 @@ public class WyldCombatPageEncoder implements PageEncoder {
   }
 
   private static final String[][] COMMON_ACTIONS = {
-          {"Activate", "Varies", "Varies"}, {"AttuneGrace", "6", "-"}, {"JoinShapingBattle", "Special", "-"}, {"Journey", "3", "-"},
-          {"ReadyShapingWeapon", "5", "-"}};
+          {"AttuneGrace", "6", "-"}, {"ReadyShapingWeapon", "5", "-"}, {"Journey", "3", "-"}, {"Aim", "3", "-1"}, {"Guard", "3", "None"},
+          {"Inactive", "5", "Special"}};
+  private static final String[] ATTACK_EVENTS = {"DeclareAttack", "DeclareDefence", "AttackRoll", "AttackReroll", "SubtractPenalties", "DefenceReroll",
+          "CalculateRawDamage", "ApplySoak", "RollDamage", "ApplyDamage"};
+  private static final float SMALL_LINE = 9.5f;
 
-  /** Like the common actions of the main sheet: the basic shaping combat actions, and the actions that belong to one Grace. */
-  private void encodeActions(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
+  /** Like the combat box of the main sheet: Join Shaping Battle, the order of shaping attack events and the common shaping actions (with those of one Grace). */
+  private void encodeCombat(SheetGraphics graphics, IWyldCombatModel model, Bounds bounds) {
     float width = bounds.width;
     float y = bounds.getMaxY() - LINE_HEIGHT;
-    put(graphics, text("FairFolk.Wyld.Action"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Speed"), bounds.x + width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.DefenceValue"), bounds.x + width * 0.31f, y, PdfContentByte.ALIGN_LEFT);
-    float rightX = bounds.x + width * 0.42f;
-    put(graphics, text("FairFolk.Wyld.GraceAction"), rightX, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Grace"), rightX + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text("FairFolk.Wyld.Dice"), rightX + width * 0.30f, y, PdfContentByte.ALIGN_LEFT);
-    float top = y;
-    for (String[] action : COMMON_ACTIONS) {
-      y -= LINE_HEIGHT;
-      put(graphics, text("FairFolk.Wyld.Action." + action[0]), bounds.x, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, action[1], bounds.x + width * 0.24f, y, PdfContentByte.ALIGN_LEFT);
-      put(graphics, action[2], bounds.x + width * 0.31f, y, PdfContentByte.ALIGN_LEFT);
+    put(graphics, text("FairFolk.Wyld.Action.JoinShapingBattle"), bounds.x, y, PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.JoinShapingBattleRule"), new Position(bounds.x + width * 0.24f, y), PdfContentByte.ALIGN_LEFT);
+    float boxTop = y - 5;
+    float boxHeight = boxTop - bounds.y;
+    float gap = 6;
+    float leftWidth = width * 0.34f;
+    box(graphics, bounds.x, bounds.y, leftWidth, boxHeight);
+    box(graphics, bounds.x + leftWidth + gap, bounds.y, width - leftWidth - gap, boxHeight);
+    // order of shaping attack events
+    float x = bounds.x + 4;
+    float ty = boxTop - LINE_HEIGHT + 2;
+    put(graphics, text("FairFolk.Wyld.OrderOfEvents"), x, ty, PdfContentByte.ALIGN_LEFT);
+    int number = 1;
+    for (String event : ATTACK_EVENTS) {
+      ty -= SMALL_LINE + 1.5f;
+      graphics.drawComment(number++ + ". " + text("FairFolk.Wyld.Event." + event), new Position(x, ty), PdfContentByte.ALIGN_LEFT);
     }
-    y = top;
+    // common shaping actions
+    float cx = bounds.x + leftWidth + gap + 4;
+    float cw = width - leftWidth - gap - 8;
+    float rightX = cx + cw * 0.46f;
+    ty = boxTop - LINE_HEIGHT + 2;
+    put(graphics, text("FairFolk.Wyld.CommonActions"), cx, ty, PdfContentByte.ALIGN_LEFT);
+    ty -= SMALL_LINE + 2;
+    float headerY = ty;
+    graphics.drawComment(text("FairFolk.Wyld.Action"), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.Speed"), new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.DefenceValue"), new Position(cx + cw * 0.36f, ty), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.GraceAction"), new Position(rightX, ty), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.Grace"), new Position(rightX + cw * 0.30f, ty), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text("FairFolk.Wyld.Dice"), new Position(rightX + cw * 0.42f, ty), PdfContentByte.ALIGN_LEFT);
+    for (String[] action : COMMON_ACTIONS) {
+      ty -= SMALL_LINE + 1.5f;
+      graphics.drawComment(text("FairFolk.Wyld.Action." + action[0]), new Position(cx, ty), PdfContentByte.ALIGN_LEFT);
+      graphics.drawComment(action[1], new Position(cx + cw * 0.27f, ty), PdfContentByte.ALIGN_LEFT);
+      graphics.drawComment(action[2], new Position(cx + cw * 0.36f, ty), PdfContentByte.ALIGN_LEFT);
+    }
+    ty = headerY;
     for (ShapingGrace grace : ShapingGrace.values()) {
       int pool = model.getEntanglementPool(grace);
       if (pool >= 0) {
-        y -= LINE_HEIGHT;
-        graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Entanglement", grace.name(), model.hasGrace(grace) ? "(" + pool + ")" : "-");
+        ty -= SMALL_LINE + 1.5f;
+        graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Entanglement", grace.name(), model.hasGrace(grace) ? "(" + pool + ")" : "-");
       }
     }
-    y -= LINE_HEIGHT;
-    graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Survey", "Ring", "(" + model.getSurveyPool() + ")");
-    y -= LINE_HEIGHT;
-    graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
-    y -= LINE_HEIGHT;
-    graceAction(graphics, rightX, width, y, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
+    ty -= SMALL_LINE + 1.5f;
+    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Survey", "Ring", "(" + model.getSurveyPool() + ")");
+    ty -= SMALL_LINE + 1.5f;
+    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Hide", "Staff", "(" + model.getHidePool() + ")");
+    ty -= SMALL_LINE + 1.5f;
+    graceAction(graphics, rightX, cw, ty, "FairFolk.Wyld.Action.Slide", "Ring", "(" + model.getSlidePool() + ")");
+  }
+
+  private void box(SheetGraphics graphics, float x, float y, float width, float height) {
+    PdfContentByte content = graphics.getDirectContent();
+    content.setLineWidth(0.75f);
+    content.setColorStroke(BaseColor.BLACK);
+    content.rectangle(x, y, width, height);
+    content.stroke();
   }
 
   private static final GraceType[] EXCELLENCY_GRACES = {GraceType.Cup, GraceType.Ring, GraceType.Staff, GraceType.Sword, GraceType.Way, GraceType.Heart};
@@ -282,9 +316,9 @@ public class WyldCombatPageEncoder implements PageEncoder {
   }
 
   private void graceAction(SheetGraphics graphics, float x, float width, float y, String nameKey, String grace, String pool) {
-    put(graphics, text(nameKey), x, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, text(grace), x + width * 0.22f, y, PdfContentByte.ALIGN_LEFT);
-    put(graphics, pool, x + width * 0.30f, y, PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text(nameKey), new Position(x, y), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(text(grace), new Position(x + width * 0.30f, y), PdfContentByte.ALIGN_LEFT);
+    graphics.drawComment(pool, new Position(x + width * 0.42f, y), PdfContentByte.ALIGN_LEFT);
   }
 
   /** The Dreaming form of every learned charm that has one, as a table like the normal charm list; empty lines follow for charms to add by hand. */
